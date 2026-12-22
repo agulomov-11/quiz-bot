@@ -23,6 +23,12 @@ Kompyuter yonganda o'zi yoqilishi uchun: `deploy/windows/enable-autostart.ps1`.
 - Har o'qituvchi faqat o'z sinflarini ko'radi. Bot egasi boshqalarda nechta sinf va bola borligini ko'radi, ismlar va natijalarni emas.
 - AI hisobidan pul egasidan ketadi, shuning uchun taklif qilingan o'qituvchiga kunlik chegara bor (`ai_per_teacher`).
 
+## Tayyor testlar, ballar
+- **Tayyor testlar:** `kitoblar/` papkasidagi 1-sinf matematika testlari (30 ta mavzu). «📚 Tayyor testlar» → «Hammasini qo'shish». Ular yopiq
+  qo'shiladi, mavzu o'tilgach, testni ochib «Bolalarga ochish» ni bosasiz.
+- **Ball:** bitta to'g'ri javob 1 ball, har testdan eng yaxshi natija olinadi. O'quv yili 1-sentabrdan. «Bolalar» bo'limida har bolaning
+  bali, ustiga bossangiz oylar bo'yicha va har bir testi ko'rinadi. Bola faqat o'z balini ko'radi.
+
 ## Savollar fayli
 Word (.docx) va TXT:
 ```

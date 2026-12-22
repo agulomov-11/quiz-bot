@@ -45,6 +45,7 @@ p { margin: 0 0 10px; }
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; margin-bottom: 10px;
   text-align: left; border: 0; border-radius: 18px; background: var(--card);
 }
+.item:disabled { color: inherit; cursor: default; }
 .item > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .item b { display: block; }
 .item small { color: var(--muted); font-size: 15px; }
@@ -74,6 +75,13 @@ p { margin: 0 0 10px; }
 .opt.bad { border-color: var(--bad); background: var(--bad-bg); }
 .opt.good i { background: var(--good); } .opt.bad i { background: var(--bad); }
 .opt.dim { opacity: .45; }
+.ask.sum { font-size: 40px; padding: 30px 12px; font-variant-numeric: tabular-nums; }
+.party { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 9; }
+.party i { position: absolute; left: var(--x); top: var(--y); font-style: normal; font-size: var(--s); animation: fly 1.3s cubic-bezier(.15,.7,.4,1) forwards; }
+.party b { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font-size: 110px; line-height: 1; animation: cheer 1.2s ease-out forwards; }
+@keyframes fly { 60% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+@keyframes cheer { 0% { transform: scale(0) rotate(-25deg); } 35% { transform: scale(1.2) rotate(8deg); } 55%, 80% { transform: none; opacity: 1; } to { transform: translateY(-60px); opacity: 0; } }
+.points { display: flex; justify-content: center; gap: 8px; font-size: 22px; font-weight: 800; }
 .say { min-height: 30px; margin: 4px 0; text-align: center; font-size: 20px; font-weight: 700; }
 .end-screen { text-align: center; padding-top: 26px; }
 .end-screen .stars { font-size: 62px; }
@@ -114,7 +122,8 @@ textarea { resize: vertical; }
 const tg = window.Telegram && window.Telegram.WebApp;
 const app = document.getElementById('app');
 const COLORS = ['#e2574c', '#2f7de1', '#8a4fd0', '#c9820a', '#13897b', '#c23b86'];
-const PRAISE = ["Barakalla! 🎉", "Zo'r! 👏", "To'g'ri! 🌟", "Ajoyib! 🚀"];
+const PRAISE = [["Barakalla!", "🥳"], ["Zo'r!", "🤩"], ["To'g'ri!", "🌟"], ["Ajoyib!", "🚀"], ["Qoyil!", "👏"], ["Aqllisan!", "🦉"]];
+const MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
 const MAX_FILE = 5 * 1024 * 1024;
 
 if (tg) {
@@ -151,6 +160,7 @@ function show(onBack, ...nodes) {
   // Telegram tashqarisida yoki eski versiyada sahifadagi tugma ishlaydi
   const own = onBack && !(tg && tg.isVersionAtLeast('6.1')) ? el('button', { class: 'link', onclick: goBack }, '← Orqaga') : null;
   app.replaceChildren(...[own, ...nodes].filter(Boolean));
+  document.querySelectorAll('.party').forEach(p => p.remove());
   scrollTo(0, 0);
 }
 function goBack() {
@@ -165,6 +175,16 @@ function ask(text, yes) {
   else if (confirm(text)) yes();
 }
 const waiting = text => show(null, el('div', { class: 'wait' }, el('div', {}, '🎈'), text));
+
+/** Quvonch: katta emoji va sochilgan yulduzchalar. Bosishga xalaqit bermaydi, o'zi yo'qoladi. */
+function party(big, count) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rnd = (a, b) => a + Math.random() * (b - a), bits = ['⭐', '🎉', '🎈', '✨', '💛', '🎊'];
+  const box = el('div', { class: 'party', 'aria-hidden': 'true' }, big && el('b', {}, big), Array.from({ length: count }, (_, i) =>
+    el('i', { style: `--x:${rnd(35, 60)}%;--y:${rnd(28, 40)}%;--s:${rnd(20, 38)}px;--dx:${rnd(-190, 190)}px;--dy:${rnd(-230, 330)}px;--r:${rnd(-260, 260)}deg` }, bits[i % bits.length])));
+  document.body.append(box);
+  setTimeout(() => box.remove(), 1400);
+}
 
 /** Serverga so'rov. Xato bo'lsa Error, matni foydalanuvchi uchun. */
 async function call(action, data = {}, ms = 20000) {
@@ -219,7 +239,7 @@ function childHome() {
   const many = new Set(home.tests.map(t => t.class)).size > 1;
   const nodes = home.tests.flatMap((t, i) => [many && (i === 0 || home.tests[i - 1].class !== t.class) && el('h2', {}, t.class), el('button', { class: 'item', onclick: () => play(t.id) },
     el('span', {}, el('b', {}, t.title), el('small', {}, t.count + ' ta savol')), t.stars ? starRow(t.stars) : el('span', { class: 'end' }, '▶️'))]).filter(Boolean);
-  show(null, el('h1', {}, 'Salom, ' + home.name.split(' ')[0] + '! 👋'),
+  show(null, el('h1', {}, 'Salom, ' + home.name.split(' ')[0] + '! 👋'), home.points > 0 && el('div', { class: 'card points' }, `🏅 ${home.points} ball`),
     ...(nodes.length ? nodes : [el('div', { class: 'card' }, el('p', {}, "Hozircha test yo'q. O'qituvchi yangi test ochsa, shu yerda chiqadi. 🎈"))]),
     el('button', { class: 'link', onclick: nameForm }, "Ismni o'zgartirish"));
 }
@@ -262,7 +282,12 @@ function question(g) {
       options.forEach((o, k) => { o.style.borderColor = ''; o.classList.add(k === r.correct ? 'good' : k === r.picked ? 'bad' : 'dim'); });
       options[r.correct].firstChild.textContent = '✓';
       if (!right) options[r.picked].firstChild.textContent = '✕';
-      say.textContent = right ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "Hechqisi yo'q, to'g'risi yashil 💚";
+      g.streak = right ? (g.streak || 0) + 1 : 0;
+      if (right) {
+        const [word, face] = PRAISE[Math.floor(Math.random() * PRAISE.length)], hot = g.streak >= 3;
+        say.textContent = hot ? `🔥 Ketma-ket ${g.streak} ta to'g'ri!` : `${word} ${face}`;
+        party(hot ? '🔥' : face, hot ? 30 : 18);
+      } else say.textContent = "Hechqisi yo'q, to'g'risi yashil 💚";
       buzz(right ? 'success' : 'error');
       fill.style.width = 100 * (g.n + 1) / total + '%';
       g.score = r.score;
@@ -278,7 +303,7 @@ function question(g) {
   }
   show(() => ask("Testdan chiqasanmi? Keyin shu joydan davom etasan.", goHome),
     el('div', { class: 'bar' }, fill), el('div', { class: 'row muted' }, el('span', {}, `Savol ${g.n + 1} / ${total}`), el('span', {}, `⭐ ${g.score}`)),
-    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : '') }, q.q), ...options, say, next);
+    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : /^[\d\s+−×:()]+= \?$/.test(q.q) && q.q.length < 16 ? ' sum' : '') }, q.q), ...options, say, next);
 }
 
 function finish(g, r) {
@@ -288,6 +313,7 @@ function finish(g, r) {
     el('h1', {}, ['', "Yaxshi urinish! Yana bir bor yechib ko'r 💪", 'Juda yaxshi! 👏', 'Sen zo\'rsan! 🏆'][r.stars]),
     el('p', { class: 'score' }, `${total} tadan ${r.score} ta to'g'ri`)),
     btn('Boshqa testlar', goHome, 'main'), btn('Yana yechish 🔄', () => play(g.testId)));
+  if (r.stars > 1) party(r.stars === 3 ? '🏆' : null, 45);
 }
 
 // ---------- O'qituvchi ----------
@@ -299,19 +325,35 @@ function teacherHome() {
     el('button', { role: 'tab', 'aria-selected': String(tab === id), onclick: () => { tab = id; teacherHome(); } }, text)));
   if (tab === 'children') {
     const row = c => el('button', { class: 'item', onclick: () => openChild(c.id, goHome) },
-      el('span', {}, el('b', {}, c.name), el('small', {}, c.username ? '@' + c.username : 'username yo\'q')), el('span', { class: 'end' }, c.solved + ' ta test'));
+      el('span', {}, el('b', {}, c.name), el('small', {}, c.tests ? `${c.tests} ta test, ${c.percent}% to'g'ri` : 'Hali test yechmagan')), el('span', { class: 'end' }, `🏅 ${c.points}`));
     const out = home.children.filter(c => c.blocked);
-    return show(null, pickClass, tabs, ...(home.children.length ? home.children.filter(c => !c.blocked).map(row)
+    return show(null, pickClass, tabs, home.children.length > 0 && el('p', { class: 'muted' }, "🏅 O'quv yili bali: bitta to'g'ri javob 1 ball, har testdan eng yaxshi natija."), ...(home.children.length ? home.children.filter(c => !c.blocked).sort((a, b) => b.points - a.points).map(row)
       : [el('div', { class: 'card' }, el('p', {}, "Hali hech kim kirmagan. Sinf havolasini ota-onalar guruhiga yuboring."))]),
       home.bot && btn('🔗 Sinf havolasini ulashish', () => share(home.class.name + ' testlari', 's' + home.class.code)),
       out.length > 0 && el('h2', {}, "Ro'yxatdan chiqarilganlar"), ...out.map(row));
   }
-  show(null, pickClass, tabs, btn('+ Yangi test', newTest, 'main'), el('div', { style: 'height:16px' }),
+  show(null, pickClass, tabs, btn('+ Yangi test', newTest, 'main'), btn('📚 Tayyor testlar', openLibrary), el('div', { style: 'height:16px' }),
     ...(home.tests.length ? home.tests.map(t => el('button', { class: 'item', onclick: () => openTest(t.id) },
       el('span', {}, el('b', {}, t.title), el('small', {}, `${t.count} ta savol, ${t.solved} bola yechdi`)),
       el('span', { class: 'tag' + (t.published ? ' on' : '') }, t.published ? 'Ochiq' : 'Yopiq')))
-      : [el('div', { class: 'card' }, el('p', {}, "Hali test yo'q. Fayldan yuklang yoki AI tuzib bersin."))]));
+      : [el('div', { class: 'card' }, el('p', {}, "Hali test yo'q. «Tayyor testlar» dan qo'shing, fayldan yuklang yoki AI tuzib bersin."))]));
 }
+
+/** kitoblar/ papkasidagi testlar. Qo'shilgani sinfda yopiq turadi, o'qituvchi mavzu o'tilganda ochadi. */
+const openLibrary = () => open(async () => {
+  const { library } = await call('library', { class: home.class.id });
+  const add = keys => async () => { home = await call('library_add', { class: home.class.id, keys }); teacherHome(); };
+  return () => {
+    const left = library.filter(t => !t.added).map(t => t.key);
+    const all = left.length > 0 && btn(`Hammasini qo'shish (${left.length} ta)`, () => act(all, add(left)), 'main');
+    show(goHome, el('h1', {}, 'Tayyor testlar 📚'), el('p', { class: 'muted' }, "Testlar sinfingizga yopiq holda qo'shiladi. Mavzuni o'tgach, testni ochib, «Bolalarga ochish» ni bosing."), all,
+      ...library.flatMap((t, i) => {
+        const row = el('button', { class: 'item', disabled: t.added, onclick: () => act(row, add([t.key])) },
+          el('span', {}, el('b', {}, t.title), el('small', {}, t.count + ' ta savol')), el('span', { class: 'tag' + (t.added ? ' on' : '') }, t.added ? "Qo'shilgan" : "+ Qo'shish"));
+        return [(i === 0 || library[i - 1].group !== t.group) && el('h2', {}, t.group), row];
+      }));
+  };
+}, goHome);
 
 function classList() {
   const nameBox = (title, value, work) => {
@@ -491,11 +533,13 @@ const openResults = t => open(async () => {
 }, () => testMenu(t));
 
 const openChild = (id, onBack) => open(async () => {
-  const { child, attempts } = await call('child', { class: home.class.id, child: id });
+  const { child, attempts, year } = await call('child', { class: home.class.id, child: id });
   return () => {
     const block = btn(child.blocked ? "Ro'yxatga qaytarish" : "Ro'yxatdan chiqarish", () => ask(child.blocked ? `${child.name} qaytarilsinmi?` : `${child.name} endi testlarga kira olmaydi. Chiqarilsinmi?`,
       () => act(block, async () => { home = await call('block', { class: home.class.id, child: id, on: !child.blocked }); teacherHome(); })), child.blocked ? '' : 'danger');
-    show(onBack, el('h1', {}, child.name),
+    show(onBack, el('h1', {}, child.name), child.username && el('p', { class: 'muted' }, '@' + child.username),
+      year.tests > 0 && el('div', { class: 'card' }, el('p', { class: 'points' }, `🏅 ${year.points} ball`), el('p', { class: 'muted' }, `O'quv yilida ${year.tests} ta test yechdi, ${year.percent}% to'g'ri.`),
+        Object.entries(year.months).map(([m, p]) => el('div', { class: 'row' }, el('span', {}, MONTHS[+m.slice(5) - 1]), el('b', {}, '+' + p)))),
       ...(attempts.length ? attempts.map(a => {
         const box = el('div', { class: 'card', hidden: '' });
         const row = el('button', { class: 'item', 'aria-expanded': 'false', onclick: () => act(row, async () => {

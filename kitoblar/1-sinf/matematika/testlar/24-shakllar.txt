@@ -1,0 +1,91 @@
+Mavzu: 24. Shakllar
+Bo'lim: Masala, shakl, o'lchov
+
+1. ⚽ To'p qaysi shaklga o'xshaydi?
+A) Kvadrat
+B) Doira
+C) Uchburchak
+Javob: B
+
+2. 🔺 Bu qaysi shakl?
+A) To'rtburchak
+B) Uchburchak
+C) Doira
+Javob: B
+
+3. 🟦 Bu qaysi shakl?
+A) Kvadrat
+B) Uchburchak
+C) Doira
+Javob: A
+
+4. Uchburchakning nechta tomoni bor?
+A) 4
+B) 3
+C) 5
+Javob: B
+
+5. To'rtburchakning nechta burchagi bor?
+A) 3
+B) 4
+C) 5
+Javob: B
+
+6. Qaysi shaklning burchagi yo'q?
+A) Kvadrat
+B) Doira
+C) Uchburchak
+Javob: B
+
+7. Hamma tomoni teng to'rtburchak nima deyiladi?
+A) Kvadrat
+B) Doira
+C) Uchburchak
+Javob: A
+
+8. Eng kichik geometrik shakl qaysi?
+A) Kvadrat
+B) Doira
+C) Nuqta
+Javob: C
+
+9. 🔺🟦🔺🔴🔺 Nechta uchburchak bor?
+A) 1
+B) 3
+C) 2
+Javob: B
+
+10. 🔴🟦🔴🔺🟦🔴🔴 Nechta doira bor?
+A) 6
+B) 2
+C) 4
+Javob: C
+
+11. Beshburchakning nechta tomoni bor?
+A) 4
+B) 5
+C) 6
+Javob: B
+
+12. Doiraning cheti qanday chiziq?
+A) Yopiq
+B) Ochiq
+Javob: A
+
+13. 2 ta uchburchakning hammasi bo'lib nechta tomoni bor?
+A) 5
+B) 6
+C) 7
+Javob: B
+
+14. Kvadratni burchakdan burchakka kessak, nechta uchburchak chiqadi?
+A) 1
+B) 2
+C) 4
+Javob: B
+
+15. Bitta uchburchak va bitta kvadratning hammasi bo'lib nechta burchagi bor?
+A) 5
+B) 7
+C) 6
+Javob: B

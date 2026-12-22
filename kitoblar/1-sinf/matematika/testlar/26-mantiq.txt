@@ -1,0 +1,92 @@
+Mavzu: 26. Mantiq va qatorlar 🧩
+Bo'lim: Masala, shakl, o'lchov
+
+1. 🔴🔵🔴🔵🔴 Keyin nima keladi?
+A) 🔵
+B) 🟢
+C) 🔴
+Javob: A
+
+2. 🍎🍎🍌🍎🍎 Keyin nima keladi?
+A) 🍎
+B) 🍌
+C) 🍇
+Javob: B
+
+3. 1, 2, 3, 4, □. Keyingi son qaysi?
+A) 5
+B) 7
+C) 3
+Javob: A
+
+4. 2, 4, 6, 8, □. Keyingi son qaysi?
+A) 8
+B) 12
+C) 10
+Javob: C
+
+5. 10, 20, 30, □. Keyingi son qaysi?
+A) 50
+B) 31
+C) 40
+Javob: C
+
+6. 5, 10, 15, □. Keyingi son qaysi?
+A) 20
+B) 16
+C) 25
+Javob: A
+
+7. 10, 8, 6, □. Keyingi son qaysi?
+A) 6
+B) 5
+C) 4
+Javob: C
+
+8. Qaysi biri ortiqcha?
+A) 🍐 Nok
+B) 🚗 Mashina
+C) 🍎 Olma
+Javob: B
+
+9. Ali Validan baland. Vali Hasandan baland. Eng past kim?
+A) Hasan
+B) Vali
+C) Ali
+Javob: A
+
+10. 14, 23, 32, □. Keyingi son qaysi?
+A) 42
+B) 41
+C) 33
+Javob: B
+
+11. 2, 13, 24, □. Keyingi son qaysi?
+A) 34
+B) 25
+C) 35
+Javob: C
+
+12. 48, 36, 24, □. Keyingi son qaysi?
+A) 12
+B) 14
+C) 20
+Javob: A
+
+13. 30, 20, 10, 38, 50. Qaysi son ortiqcha?
+A) 10
+B) 50
+C) 38
+Javob: C
+
+14. Anjir xurmodan ko'p, anor anjirdan ko'p ekildi. Eng kam nima ekildi?
+A) Anor
+B) Xurmo
+C) Anjir
+Javob: B
+
+15. Bolalar qatorda turibdi. Lola oldindan sanasa 3-o'rinda, orqadan sanasa ham 3-o'rinda. Qatorda nechta bola bor?
+A) 5
+B) 3
+C) 6
+Javob: A

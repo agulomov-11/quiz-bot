@@ -1,0 +1,92 @@
+Mavzu: 2. Taqqoslash: katta, kichik, teng
+Bo'lim: 10 ichida
+
+1. Qayerda olma ko'p?
+A) 🍎🍎🍎
+B) 🍎🍎
+C) 🍎🍎🍎🍎
+Javob: C
+
+2. Qayerda shar kam?
+A) 🎈🎈🎈🎈🎈
+B) 🎈🎈
+C) 🎈🎈🎈
+Javob: B
+
+3. Qaysi son katta?
+A) 3
+B) 8
+C) 5
+Javob: B
+
+4. Qaysi son kichik?
+A) 2
+B) 6
+C) 9
+Javob: A
+
+5. Qaysi belgi to'g'ri? 3 □ 7
+A) <
+B) =
+C) >
+Javob: A
+
+6. Qaysi belgi to'g'ri? 9 □ 4
+A) >
+B) <
+C) =
+Javob: A
+
+7. Qaysi belgi to'g'ri? 5 □ 5
+A) =
+B) >
+C) <
+Javob: A
+
+8. Qaysi belgi to'g'ri? 10 □ 8
+A) <
+B) =
+C) >
+Javob: C
+
+9. Qaysi belgi to'g'ri? 6 □ 9
+A) <
+B) =
+C) >
+Javob: A
+
+10. Eng katta sonni top: 4, 9, 6
+A) 4
+B) 9
+C) 6
+Javob: B
+
+11. Eng kichik sonni top: 7, 3, 5
+A) 7
+B) 5
+C) 3
+Javob: C
+
+12. Qaysi belgi to'g'ri? 2 + 5 □ 5 + 2
+A) =
+B) >
+C) <
+Javob: A
+
+13. Qaysi belgi to'g'ri? 8 − 2 □ 9 − 4
+A) >
+B) =
+C) <
+Javob: A
+
+14. Sonlar kichigidan kattasiga qaysi qatorda yozilgan?
+A) 2, 5, 8
+B) 8, 5, 2
+C) 5, 2, 8
+Javob: A
+
+15. Qaysi belgi to'g'ri? 3 + 3 + 3 □ 2 + 2 + 2
+A) =
+B) <
+C) >
+Javob: C

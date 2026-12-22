@@ -8,6 +8,7 @@
  * classes:  sinflar. Har biri bitta o'qituvchiniki, bola havola yoki kod orqali kiradi.
  * members:  qaysi bola qaysi sinfda. blocked = 1: o'qituvchi ro'yxatdan chiqargan.
  * tests:    sinf testlari. Savollar JSON: [{"q": savol, "o": [variantlar], "c": to'g'ri variant raqami yoki null}]
+ *           source: tayyor testlardan qo'shilgan bo'lsa, o'sha faylning kaliti (Library).
  * players:  bolalarning ismi.
  * attempts: testni bir marta yechish. Savollarning o'sha paytdagi nusxasi saqlanadi,
  *           test keyin o'zgarsa ham eski natija buzilmaydi.
@@ -27,7 +28,7 @@ class Database
             CREATE TABLE IF NOT EXISTS tests (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, class_id INTEGER, title TEXT NOT NULL, questions TEXT NOT NULL,
                 published INTEGER NOT NULL DEFAULT 0, deleted INTEGER NOT NULL DEFAULT 0,
-                version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL
+                version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, source TEXT
             );
             CREATE TABLE IF NOT EXISTS players (
                 user_id INTEGER PRIMARY KEY, name TEXT NOT NULL, username TEXT, created_at TEXT NOT NULL
@@ -63,6 +64,9 @@ class Database
         // Sinflar yo'q paytdagi baza: testlar egasiz qoladi, adoptOld() ularni bot egasining sinfiga o'tkazadi
         if (!in_array('class_id', array_column($this->all('PRAGMA table_info(tests)'), 'name'), true)) {
             $this->pdo->exec('ALTER TABLE tests ADD COLUMN class_id INTEGER');
+        }
+        if (!in_array('source', array_column($this->all('PRAGMA table_info(tests)'), 'name'), true)) {
+            $this->pdo->exec('ALTER TABLE tests ADD COLUMN source TEXT');
         }
         $this->pdo->exec('CREATE INDEX IF NOT EXISTS tests_class ON tests (class_id)');
     }
@@ -118,10 +122,10 @@ class Database
         return $row;
     }
 
-    /** Sinf testlari, yangisidan eskisiga */
+    /** Sinf testlari: avval o'qituvchiniki, yangisidan eskisiga, keyin tayyorlari kitobdagi tartibda */
     public function tests(int $classId): array
     {
-        return array_map([self::class, 'decodeTest'], $this->all('SELECT * FROM tests WHERE class_id = ? AND deleted = 0 ORDER BY id DESC', [$classId]));
+        return array_map([self::class, 'decodeTest'], $this->all('SELECT * FROM tests WHERE class_id = ? AND deleted = 0 ORDER BY source, id DESC', [$classId]));
     }
 
     /** Bola kirgan hamma sinflarning ochiq testlari */
@@ -131,7 +135,7 @@ class Database
             SELECT t.*, c.name AS class FROM tests t
             JOIN members m ON m.class_id = t.class_id AND m.user_id = ? AND m.blocked = 0
             JOIN classes c ON c.id = t.class_id
-            WHERE t.deleted = 0 AND t.published = 1 ORDER BY c.id, t.id DESC
+            WHERE t.deleted = 0 AND t.published = 1 ORDER BY c.id, t.source, t.id DESC
         ', [$userId]));
     }
 
@@ -144,6 +148,19 @@ class Database
     {
         $this->run('INSERT INTO tests (class_id, title, questions, created_at) VALUES (?, ?, ?, ?)', [$classId, $title, self::json($questions), date('Y-m-d H:i:s')]);
         return (int) $this->pdo->lastInsertId();
+    }
+
+    /** Tayyor testlarni sinfga qo'shadi, borlarini qaytadan qo'shmaydi. @param array $tests kalit => test (Library::all) */
+    public function addReady(int $classId, array $tests): int
+    {
+        return $this->locked(function () use ($classId, $tests) {
+            $have = array_column($this->tests($classId), 'source');
+            $new  = array_diff_key($tests, array_flip(array_filter($have)));
+            foreach ($new as $key => $t) {
+                $this->run('UPDATE tests SET source = ? WHERE id = ?', [$key, $this->addTest($classId, $t['title'], $t['questions'])]);
+            }
+            return count($new);
+        });
     }
 
     public function saveTest(int $id, string $title, array $questions): bool

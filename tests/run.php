@@ -159,7 +159,7 @@ check('ismsiz yecholmaydi', !$do(1, 'start', ['test' => 1])['ok']);
 check('bo\'sh ism rad', !$do(1, 'name', ['name' => ' 12 '])['ok']);
 $do(1, 'name', ['name' => ' Ali   Valiyev ']);
 check('ism tozalanadi', $do(1, 'load')['name'] === 'Ali Valiyev');
-foreach (['test', 'save', 'publish', 'delete', 'announce', 'results', 'child', 'mistakes', 'block', 'import', 'ai', 'job', 'class', 'class_add', 'class_rename', 'invite', 'teacher_active', 'yoq', ''] as $a) {
+foreach (['test', 'save', 'publish', 'delete', 'announce', 'results', 'child', 'mistakes', 'block', 'import', 'ai', 'library', 'library_add', 'job', 'class', 'class_add', 'class_rename', 'invite', 'teacher_active', 'yoq', ''] as $a) {
     check("bola uchun yopiq: {$a}", !$do(1, $a, ['class' => $A, 'name' => 'x', 'teacher' => 901, 'test' => 1, 'child' => 1, 'attempt' => 1, 'job' => 1, 'on' => true])['ok']);
 }
 $r = $do(900, 'import', ['class' => $A] + $doc('Mevalar.txt', "1. Meva?\nA) olma\nB) tosh\nC) non\nJavob: A\n2. Rang?\nA) qizil\nB) stol"));
@@ -218,6 +218,37 @@ foreach ([
 }
 $do(901, 'block', ['class' => $B, 'child' => 1, 'on' => true]);
 check('begona sinfdan chiqarish ta\'sir qilmaydi', $do(1, 'load')['ok'] && count($do(1, 'load')['tests']) === 1);
+
+// ---------- Tayyor testlar ----------
+$ready = (new Library(dirname(__DIR__) . '/kitoblar'))->all();
+$keys  = array_keys($ready);
+check('tayyor testlar o\'qiladi, hammasida javob bor', count($ready) >= 30 && array_sum(array_map(fn($t) => Questions::unanswered($t['questions']), $ready)) === 0, count($ready));
+check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/03-qoshish-10']['title'] === "3. Qo'shish (10 ichida)" && str_ends_with($ready[$keys[0]]['group'], ': 10 ichida'));
+// Alohida baza: asosiy testning sinflari va sanog'iga aralashmasin
+$api2 = new PageApi(new Database("{$tmp}/ready.sqlite"), ['admin_id' => '900,901'] + $config, "{$tmp}/jobs");
+$do2  = fn(int $id, string $action, array $in = []) => $api2->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);
+$foreign = $do2(900, 'load')['class']['id'];
+$L  = $do2(901, 'class_add', ['name' => 'Tayyor'])['class']['id'];
+$do2(901, 'library_add', ['class' => $L, 'keys' => [$keys[2], $keys[0], 'yoq', 5]]);
+$h2  = $do2(901, 'library_add', ['class' => $L, 'keys' => [$keys[1], $keys[0]]]);
+check('tayyor test ikki marta qo\'shilmaydi, tartibi kitobdagidek, yopiq', array_column($h2['tests'], 'title') === [$ready[$keys[0]]['title'], $ready[$keys[1]]['title'], $ready[$keys[2]]['title']] && !array_filter(array_column($h2['tests'], 'published')), $h2['tests']);
+check('qo\'shilgani belgilanadi', array_keys(array_filter(array_column($do2(901, 'library', ['class' => $L])['library'], 'added', 'key'))) === array_slice($keys, 0, 3));
+$do2(901, 'delete', ['test' => $h2['tests'][0]['id']]);
+check('o\'chirilganini qayta qo\'shsa bo\'ladi', count($do2(901, 'library_add', ['class' => $L, 'keys' => [$keys[0]]])['tests']) === 3);
+check('noma\'lum kalit', !$do2(901, 'library_add', ['class' => $L, 'keys' => ['../config']])['ok'] && !$do2(901, 'library_add', ['class' => $L, 'keys' => 'x'])['ok']);
+foreach (['library', 'library_add'] as $x) check("begona sinf: {$x}", !$do2(901, $x, ['class' => $foreign, 'keys' => $keys])['ok']);
+
+// ---------- O'quv yili bali ----------
+$Y  = PageApi::yearStart();
+$at = fn(int $test, int $score, string $when) => ['test_id' => $test, 'score' => $score, 'total' => 10, 'finished_at' => $when];
+check('o\'quv yili boshi', PageApi::yearStart(strtotime('2026-12-22')) === '2026-09-01' && PageApi::yearStart(strtotime('2027-05-20')) === '2026-09-01' && PageApi::yearStart(strtotime('2027-09-01')) === '2027-09-01');
+$m1 = substr($Y, 0, 4) . '-10'; $m2 = substr($Y, 0, 4) . '-11';
+$pt = PageApi::points([$at(1, 9, '2020-05-01 10:00:00'), $at(1, 6, "{$m1}-02 10:00:00"), $at(1, 4, "{$m1}-03 10:00:00"), $at(2, 0, "{$m1}-04 10:00:00"), $at(1, 8, "{$m2}-01 10:00:00")]);
+check('ball: eng yaxshisi, oylar yig\'indisi teng, o\'tgan yil kirmaydi', $pt === ['points' => 8, 'tests' => 2, 'percent' => 40, 'months' => [$m1 => 6, $m2 => 2]], $pt);
+check('ball: hali yechmagan', PageApi::points([]) === ['points' => 0, 'tests' => 0, 'percent' => null, 'months' => []]);
+$row = array_column($do(900, 'load')['children'], null, 'id')[1];
+check('ball ro\'yxatda va bolaning o\'zida', $row['points'] === 2 && $row['tests'] === 1 && $row['percent'] === 100 && $do(1, 'load')['points'] === 2 && $do(900, 'child', ['class' => $A, 'child' => 1])['year']['points'] === 2, $row);
+
 $tb = $do(901, 'import', ['class' => $B] + $doc('Begona.txt', "1. X?\nA) p\nB) q\nJavob: A"))['test'];
 $do(901, 'publish', ['test' => $tb['id'], 'on' => true]);
 check('bola boshqa sinf testini ko\'rmaydi', count($do(1, 'load')['tests']) === 1 && !$do(1, 'start', ['test' => $tb['id']])['ok']);

@@ -27,6 +27,9 @@ class FileImport
             $questions = array_slice($questions, 0, Questions::MAX);
         }
         $title = Questions::text(pathinfo(str_replace('\\', '/', $name), PATHINFO_FILENAME), 80);
+        if ($ext === 'txt' && preg_match('/^\s*Mavzu:\s*(\S.*)$/mu', self::utf8($data), $m)) {
+            $title = Questions::text($m[1], 80);
+        }
         return ['title' => $title !== '' ? $title : 'Yangi test', 'questions' => Questions::clean($questions), 'skipped' => $skipped];
     }
 

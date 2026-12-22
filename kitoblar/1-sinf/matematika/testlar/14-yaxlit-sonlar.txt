@@ -1,0 +1,92 @@
+Mavzu: 14. Yaxlit sonlar: 10, 20, 30...
+Bo'lim: 100 ichida
+
+1. 🔟🔟 Bu qaysi son?
+A) 20
+B) 2
+C) 10
+Javob: A
+
+2. 5 ta o'nlik. Bu qaysi son?
+A) 15
+B) 50
+C) 5
+Javob: B
+
+3. 30 dan keyingi yaxlit son qaysi?
+A) 40
+B) 31
+C) 20
+Javob: A
+
+4. 70 dan oldingi yaxlit son qaysi?
+A) 69
+B) 80
+C) 60
+Javob: C
+
+5. Qaysi son yaxlit?
+A) 81
+B) 80
+C) 18
+Javob: B
+
+6. 90 qanday o'qiladi?
+A) Oltmish
+B) Sakson
+C) To'qson
+Javob: C
+
+7. Qaysi son tushib qolgan? 20, 30, □, 50
+A) 60
+B) 35
+C) 40
+Javob: C
+
+8. 10 + 10 = ?
+A) 22
+B) 21
+C) 20
+Javob: C
+
+9. 20 + 40 = ?
+A) 59
+B) 60
+C) 61
+Javob: B
+
+10. 90 − 10 = ?
+A) 81
+B) 90
+C) 80
+Javob: C
+
+11. 70 − 30 = ?
+A) 41
+B) 40
+C) 50
+Javob: B
+
+12. 20 + 70 = ?
+A) 90
+B) 100
+C) 91
+Javob: A
+
+13. Qaysi belgi to'g'ri? 60 □ 30 + 20
+A) <
+B) >
+C) =
+Javob: B
+
+14. 20 + 30 + 10 = ?
+A) 61
+B) 50
+C) 60
+Javob: C
+
+15. 90 − 40 − 20 = ?
+A) 30
+B) 31
+C) 20
+Javob: A

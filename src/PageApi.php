@@ -10,9 +10,12 @@
  */
 class PageApi
 {
+    private Library $library;
+
     /** @param string $jobDir AI uchun yuborilgan fayllar vaqtincha shu papkada turadi */
     public function __construct(private Database $db, private array $config, private string $jobDir, private string $botName = '')
     {
+        $this->library = new Library(dirname(__DIR__) . '/kitoblar');
     }
 
     public static function isOwner(array $config, int $userId): bool
@@ -42,6 +45,38 @@ class PageApi
     public static function stars(int $score, int $total): int
     {
         return $score >= $total * 0.9 ? 3 : ($score >= $total * 0.6 ? 2 : 1);
+    }
+
+    /** O'quv yili boshi: 1-sentabr */
+    public static function yearStart(?int $now = null): string
+    {
+        $now ??= time();
+        return ((int) date('Y', $now) - (int) (date('n', $now) < 9)) . '-09-01';
+    }
+
+    /**
+     * Bolaning o'quv yilidagi bali. Bitta to'g'ri javob 1 ball, har testdan eng yaxshi urinish olinadi:
+     * bitta testni qayta-qayta yechib, ball yig'ib bo'lmaydi. Yaxshilangan qismi o'sha oyga yoziladi.
+     * @param array $attempts bitta bolaniki, eskisidan yangisiga (Database::finished)
+     */
+    public static function points(array $attempts): array
+    {
+        $best = $months = [];
+        foreach ($attempts as $a) {
+            if ($a['finished_at'] < self::yearStart()) {
+                continue;
+            }
+            $old  = $best[$a['test_id']] ?? null;
+            $gain = (int) $a['score'] - ($old[0] ?? 0);
+            if ($old === null || $gain > 0) {
+                $best[$a['test_id']] = [(int) $a['score'], (int) $a['total']];
+                $month = substr($a['finished_at'], 0, 7);
+                $months[$month] = ($months[$month] ?? 0) + $gain;
+            }
+        }
+        $sum   = array_sum(array_column($best, 0));
+        $total = array_sum(array_column($best, 1));
+        return ['points' => $sum, 'tests' => count($best), 'percent' => $total > 0 ? (int) round(100 * $sum / $total) : null, 'months' => $months];
     }
 
     public function handle(array $user, array $in): array
@@ -105,10 +140,11 @@ class PageApi
             return ['role' => 'child', 'name' => null, 'tests' => []];
         }
         $best = [];
-        foreach ($this->db->finished($id) as $a) {
+        $done = $this->db->finished($id);
+        foreach ($done as $a) {
             $best[$a['test_id']] = max($best[$a['test_id']] ?? 0, self::stars((int) $a['score'], (int) $a['total']));
         }
-        return ['role' => 'child', 'name' => $player['name'], 'tests' => array_map(fn($t) => [
+        return ['role' => 'child', 'name' => $player['name'], 'points' => self::points($done)['points'], 'tests' => array_map(fn($t) => [
             'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'],
         ], $this->db->openTests($id))];
     }
@@ -237,6 +273,22 @@ class PageApi
                 $found = FileImport::read($file[0], $file[1]);
                 $test  = $this->db->addTest((int) $class['id'], $found['title'], $found['questions']);
                 return ['test' => $this->testView($this->db->test($test)), 'skipped' => $found['skipped']];
+            case 'library':
+                $have = array_column($this->db->tests((int) $this->ownClass($id, $in)['id']), 'source');
+                $list = [];
+                foreach ($this->library->all() as $key => $t) {
+                    $list[] = ['key' => $key, 'title' => $t['title'], 'group' => $t['group'], 'count' => count($t['questions']), 'added' => in_array($key, $have, true)];
+                }
+                return ['library' => $list];
+            case 'library_add':
+                $class = $this->ownClass($id, $in);
+                $keys  = is_array($in['keys'] ?? null) ? array_filter($in['keys'], 'is_string') : [];
+                $tests = array_intersect_key($this->library->all(), array_flip($keys));
+                if ($tests === []) {
+                    throw new InvalidArgumentException('Testni tanlang.');
+                }
+                $this->db->addReady((int) $class['id'], $tests);
+                return $this->teacherHome($id, $class);
             case 'ai':
                 return $this->askAi($id, $this->ownClass($id, $in), $in);
             case 'job':
@@ -263,7 +315,7 @@ class PageApi
             if (in_array($a['user_id'], $active, true)) {
                 $byTest[$a['test_id']][$a['user_id']] = true;
             }
-            $byChild[$a['user_id']][$a['test_id']] = true;
+            $byChild[$a['user_id']][] = $a;
         }
         $home = [
             'role'  => 'teacher',
@@ -277,8 +329,8 @@ class PageApi
             ], $this->db->tests((int) $class['id'])),
             'children' => array_map(fn($p) => [
                 'id' => (int) $p['user_id'], 'name' => $p['name'], 'username' => $p['username'],
-                'blocked' => (bool) $p['blocked'], 'solved' => count($byChild[$p['user_id']] ?? []),
-            ], $children),
+                'blocked' => (bool) $p['blocked'],
+            ] + array_diff_key(self::points($byChild[$p['user_id']] ?? []), ['months' => 0]), $children),
         ];
         if (self::isOwner($this->config, $id)) {
             $home['teachers'] = array_map(fn($t) => [
@@ -350,11 +402,13 @@ class PageApi
     private function childResults(array $class, int $userId): array
     {
         $p = array_column($this->db->children((int) $class['id']), null, 'user_id')[$userId] ?? throw new InvalidArgumentException('Bola topilmadi.');
+        $done = $this->db->finished($userId, null, (int) $class['id']);
         return [
+            'year'  => self::points($done),
             'child' => ['id' => $userId, 'name' => $p['name'], 'username' => $p['username'], 'blocked' => (bool) $p['blocked']],
             'attempts' => array_map(fn($a) => [
                 'id' => (int) $a['id'], 'title' => $a['title'], 'score' => (int) $a['score'], 'total' => (int) $a['total'], 'at' => $a['finished_at'],
-            ], array_reverse($this->db->finished($userId, null, (int) $class['id']))),
+            ], array_reverse($done)),
         ];
     }
 

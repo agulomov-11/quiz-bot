@@ -1,0 +1,92 @@
+Mavzu: 3. Qo'shish (10 ichida)
+Bo'lim: 10 ichida
+
+1. 🍎🍎 + 🍎 Hammasi nechta?
+A) 1
+B) 3
+C) 2
+Javob: B
+
+2. 🐥🐥🐥 + 🐥🐥 Hammasi nechta?
+A) 7
+B) 5
+C) 6
+Javob: B
+
+3. 1 + 1 = ?
+A) 3
+B) 4
+C) 2
+Javob: C
+
+4. 2 + 2 = ?
+A) 6
+B) 5
+C) 4
+Javob: C
+
+5. 4 + 1 = ?
+A) 5
+B) 4
+C) 6
+Javob: A
+
+6. 3 + 3 = ?
+A) 4
+B) 8
+C) 6
+Javob: C
+
+7. 5 + 2 = ?
+A) 8
+B) 5
+C) 7
+Javob: C
+
+8. 6 + 3 = ?
+A) 10
+B) 11
+C) 9
+Javob: C
+
+9. 2 + 7 = ?
+A) 9
+B) 10
+C) 8
+Javob: A
+
+10. 4 + 4 = ?
+A) 8
+B) 9
+C) 6
+Javob: A
+
+11. 8 + 2 = ?
+A) 12
+B) 11
+C) 10
+Javob: C
+
+12. 5 + 5 = ?
+A) 9
+B) 12
+C) 10
+Javob: C
+
+13. 4 + 0 = ?
+A) 6
+B) 4
+C) 3
+Javob: B
+
+14. 2 + 3 + 4 = ?
+A) 8
+B) 9
+C) 11
+Javob: B
+
+15. 1 + 4 + 5 = ?
+A) 9
+B) 11
+C) 10
+Javob: C

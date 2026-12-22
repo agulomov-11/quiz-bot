@@ -1,0 +1,92 @@
+Mavzu: 29. Bo'lish
+Bo'lim: Qo'shimcha: ko'paytirish va bo'lish
+
+1. 🍎🍎🍎🍎 4 ta olmani 2 bolaga teng bo'ldik. Har biriga nechta?
+A) 4
+B) 2
+C) 0
+Javob: B
+
+2. 🍬🍬🍬🍬🍬🍬 6 ta konfetni 2 bolaga teng bo'ldik. Har biriga nechta?
+A) 4
+B) 1
+C) 3
+Javob: C
+
+3. 🍬🍬🍬🍬🍬🍬 6 ta konfetni 3 bolaga teng bo'ldik. Har biriga nechta?
+A) 2
+B) 4
+C) 3
+Javob: A
+
+4. 4 : 2 = ?
+A) 0
+B) 3
+C) 2
+Javob: C
+
+5. 6 : 2 = ?
+A) 4
+B) 1
+C) 3
+Javob: C
+
+6. 8 : 2 = ?
+A) 4
+B) 5
+C) 3
+Javob: A
+
+7. 10 : 2 = ?
+A) 7
+B) 5
+C) 6
+Javob: B
+
+8. 6 : 3 = ?
+A) 3
+B) 2
+C) 0
+Javob: B
+
+9. 10 : 5 = ?
+A) 2
+B) 1
+C) 0
+Javob: A
+
+10. 9 : 3 = ?
+A) 2
+B) 3
+C) 1
+Javob: B
+
+11. 20 : 10 = ?
+A) 4
+B) 2
+C) 1
+Javob: B
+
+12. 2 × 4 = 8. Unda 8 : 2 nechta?
+A) 4
+B) 2
+C) 6
+Javob: A
+
+13. 5 × 3 = 15. Unda 15 : 5 nechta?
+A) 3
+B) 4
+C) 10
+Javob: A
+
+14. 12 ta gulni 3 ta guldonga teng qo'ydik. Har birida nechta gul?
+A) 4
+B) 3
+C) 9
+Javob: A
+
+15. 15 ta bola 5 tadan bo'lib saf tortdi. Nechta saf bo'ldi?
+A) 3
+B) 4
+C) 10
+Javob: A
