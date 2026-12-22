@@ -38,7 +38,7 @@ while ($alive()) {
             }
             require_once __DIR__ . '/vendor/autoload.php';
             $made = (new AiMaker($config))->make($p, $p['path'] === null ? null : file_get_contents($p['path']));
-            $test = $db->addTest($p['class'], $made['title'], $made['questions']);
+            $test = $db->addTest($p['class'], $made['title'], $made['questions'], $p['subject'] ?? null);
         } else {
             $t = $db->test($p['test']);
             foreach ($t !== null && $t['published'] ? $db->children((int) $t['class_id']) : [] as $child) {

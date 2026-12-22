@@ -1,5 +1,6 @@
 Mavzu: 3. Oldin va keyin
 Bo'lim: Boshlanish
+Fan: boshlangich
 
 1. 🌞 Quyosh qachon chiqadi?
 A) Ertalab

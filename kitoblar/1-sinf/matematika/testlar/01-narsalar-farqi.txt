@@ -1,5 +1,6 @@
 Mavzu: 1. Narsalar farqi
 Bo'lim: Boshlanish
+Fan: boshlangich
 
 1. Qaysi biri eng katta?
 A) 🐭 Sichqon

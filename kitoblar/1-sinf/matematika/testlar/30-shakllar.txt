@@ -1,5 +1,6 @@
 Mavzu: 30. Shakllar
 Bo'lim: Masala, shakl, o'lchov
+Fan: boshlangich
 
 1. 🕐 Bu soat qaysi shaklga o'xshaydi?
 A) Kvadrat

@@ -1,5 +1,6 @@
 Mavzu: 34. Mantiq va qatorlar 🧩
 Bo'lim: Masala, shakl, o'lchov
+Fan: boshlangich
 
 1. 🔴🔵🔴🔵🔴 Keyin nima keladi?
 A) 🔵

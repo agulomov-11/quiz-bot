@@ -1,0 +1,92 @@
+Mavzu: 2. Hayvonlar
+Bo'lim: Hayvonlar
+
+1. Qaysi hayvon «miyov» deydi?
+A) 🐶 It
+B) 🐱 Mushuk
+C) 🐄 Sigir
+Javob: B
+
+2. Qaysi hayvon «vov-vov» deydi?
+A) 🐶 It
+B) 🐑 Qo'y
+C) 🐱 Mushuk
+Javob: A
+
+3. Qaysi hayvon bizga sut beradi?
+A) 🐺 Bo'ri
+B) 🦊 Tulki
+C) 🐄 Sigir
+Javob: C
+
+4. Qaysi biri suvda yashaydi?
+A) 🐟 Baliq
+B) 🐔 Tovuq
+C) 🐎 Ot
+Javob: A
+
+5. Qaysi biri ucha oladi?
+A) 🐢 Toshbaqa
+B) 🐇 Quyon
+C) 🕊️ Kaptar
+Javob: C
+
+6. Qaysi hayvonning bo'yni eng uzun?
+A) 🐘 Fil
+B) 🦒 Jirafa
+C) 🐻 Ayiq
+Javob: B
+
+7. Qaysi hayvonning xartumi bor?
+A) 🐎 Ot
+B) 🐘 Fil
+C) 🦁 Sher
+Javob: B
+
+8. Qaysi hayvon uy hayvoni?
+A) 🐑 Qo'y
+B) 🐺 Bo'ri
+C) 🐯 Yo'lbars
+Javob: A
+
+9. Qaysi hayvon yovvoyi?
+A) 🐄 Sigir
+B) 🐐 Echki
+C) 🐺 Bo'ri
+Javob: C
+
+10. Asalni nima yig'adi?
+A) 🐝 Asalari
+B) 🦋 Kapalak
+C) 🐜 Chumoli
+Javob: A
+
+11. Tovuqning bolasi nima deb ataladi?
+A) Buzoq
+B) Qo'zi
+C) Jo'ja
+Javob: C
+
+12. Sigirning bolasi nima deb ataladi?
+A) Kuchuk
+B) Buzoq
+C) Jo'ja
+Javob: B
+
+13. Qo'yning bolasi nima deb ataladi?
+A) Toy
+B) Qo'zi
+C) Buzoq
+Javob: B
+
+14. Qaysi hayvon o'z uyini ustida olib yuradi?
+A) 🐢 Toshbaqa
+B) 🐇 Quyon
+C) 🐭 Sichqon
+Javob: A
+
+15. Itning nechta oyog'i bor?
+A) 2 ta
+B) 6 ta
+C) 4 ta
+Javob: C

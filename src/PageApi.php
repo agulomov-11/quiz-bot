@@ -3,13 +3,19 @@
 /**
  * Sahifa so'rovlari (api.php orqali). $user imzosi tekshirilgan Telegram foydalanuvchisi.
  *
- * Bola:       faqat o'zi kirgan sinflarning testlari va o'z natijasi.
+ * Bola:       faqat o'zi kirgan sinflarning testlari va o'z natijasi. Reytingda sinfdoshlarining faqat ismi va bali.
  * O'qituvchi: faqat o'z sinflari. Har bir amal ownClass() yoki ownTest() dan o'tadi.
  * Bot egasi:  (config'dagi admin_id) o'qituvchi, yana o'qituvchilarni qo'shadi va to'xtatadi.
  *             Boshqalarning sinfidagi bolalar va natijalarni u ham ko'rmaydi.
  */
 class PageApi
 {
+    /** Fanlar, sahifadagi tartibda. Fani belgilanmagan test birinchisiga kiradi. */
+    public const SUBJECTS = [
+        'boshlangich' => "Boshlang'ich", 'matematika' => 'Matematika', 'ona-tili-va-oqish' => 'Ona tili',
+        'ingliz-tili' => 'Ingliz tili', 'tabiiy-fanlar' => 'Tabiiy fanlar', 'tarbiya' => 'Tarbiya',
+    ];
+
     private Library $library;
 
     /** @param string $jobDir AI uchun yuborilgan fayllar vaqtincha shu papkada turadi */
@@ -79,6 +85,69 @@ class PageApi
         return ['points' => $sum, 'tests' => count($best), 'percent' => $total > 0 ? (int) round(100 * $sum / $total) : null, 'months' => $months];
     }
 
+    /** Ketma-ket necha kun test yechgan. Bugun hali yechmagan bo'lsa, kechagi kundan sanaladi. */
+    public static function streak(array $attempts, ?int $now = null): int
+    {
+        $days = array_flip(array_map(fn($a) => substr($a['finished_at'], 0, 10), $attempts));
+        $day  = new DateTimeImmutable('@' . ($now ?? time()));
+        $day  = $day->setTimezone(new DateTimeZone(date_default_timezone_get()));
+        if (!isset($days[$day->format('Y-m-d')])) {
+            $day = $day->modify('-1 day');
+        }
+        for ($n = 0; isset($days[$day->format('Y-m-d')]); $n++) {
+            $day = $day->modify('-1 day');
+        }
+        return $n;
+    }
+
+    private static function subjectOf(array $row): string
+    {
+        return isset(self::SUBJECTS[$row['subject'] ?? '']) ? $row['subject'] : array_key_first(self::SUBJECTS);
+    }
+
+    private static function subjectIn(array $in): ?string
+    {
+        $s = $in['subject'] ?? null;
+        return $s === null || (is_string($s) && isset(self::SUBJECTS[$s])) ? $s : throw new InvalidArgumentException("Bunday fan yo'q.");
+    }
+
+    private static function subjectList(): array
+    {
+        return array_map(fn($id, $name) => ['id' => $id, 'name' => $name], array_keys(self::SUBJECTS), self::SUBJECTS);
+    }
+
+    /** Bitta sinf reytingi: faqat ism va ball, boshqa bolaning ID raqami yoki xatolari chiqmaydi */
+    private function rating(int $classId, array $in, int $me): array
+    {
+        $subject = self::subjectIn($in);
+        $from = match ($in['period'] ?? 'all') {
+            'day'   => date('Y-m-d'),
+            'week'  => date('Y-m-d', strtotime('monday this week')),
+            'month' => date('Y-m-01'),
+            'all'   => self::yearStart(),
+            default => throw new InvalidArgumentException("Noto'g'ri so'rov."),
+        };
+        $byChild = [];
+        foreach ($this->db->finished(null, null, $classId) as $a) {
+            if ($a['finished_at'] >= $from && ($subject === null || self::subjectOf($a) === $subject)) {
+                $byChild[$a['user_id']][] = $a;
+            }
+        }
+        $rows = [];
+        foreach ($this->db->children($classId) as $p) {
+            $sum = self::points($byChild[$p['user_id']] ?? []);
+            if (!$p['blocked'] && $sum['tests'] > 0) {
+                $rows[] = ['name' => $p['name'], 'points' => $sum['points'], 'tests' => $sum['tests'], 'percent' => $sum['percent'], 'me' => (int) $p['user_id'] === $me];
+            }
+        }
+        usort($rows, fn($a, $b) => [$b['points'], $b['percent'], $a['name']] <=> [$a['points'], $a['percent'], $b['name']]);
+        foreach ($rows as $i => &$row) { // bali teng bolalar bitta o'rinda
+            $row['place'] = $i > 0 && $rows[$i - 1]['points'] === $row['points'] ? $rows[$i - 1]['place'] : $i + 1;
+        }
+        unset($row);
+        return ['rows' => $rows];
+    }
+
     public function handle(array $user, array $in): array
     {
         $id     = (int) $user['id'];
@@ -129,6 +198,11 @@ class PageApi
                 return $test['published'] ? $this->start($id, $test) : throw new InvalidArgumentException('Bu test hozir yopiq.');
             case 'answer':
                 return $this->answer($id, $in);
+            case 'stats':
+                return $this->ownStats($id);
+            case 'rating':
+                $class = self::int($in, 'class');
+                return in_array($class, $open, true) ? $this->rating($class, $in, $id) : throw new InvalidArgumentException('Bu sinf topilmadi.');
         }
         return null;
     }
@@ -144,9 +218,39 @@ class PageApi
         foreach ($done as $a) {
             $best[$a['test_id']] = max($best[$a['test_id']] ?? 0, self::stars((int) $a['score'], (int) $a['total']));
         }
-        return ['role' => 'child', 'name' => $player['name'], 'points' => self::points($done)['points'], 'tests' => array_map(fn($t) => [
-            'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'],
+        $sum     = self::points($done);
+        $classes = array_filter($this->db->memberships($id), fn($m) => !$m['blocked']);
+        return ['role' => 'child', 'name' => $player['name'], 'points' => $sum['points'], 'username' => $player['username'],
+            'solved' => $sum['tests'], 'percent' => $sum['percent'], 'streak' => self::streak($done), 'subjects' => self::subjectList(),
+            'classes' => array_values(array_map(fn($m) => ['id' => (int) $m['class_id'], 'name' => $this->db->classById((int) $m['class_id'])['name']], $classes)), 'tests' => array_map(fn($t) => [
+            'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'], 'subject' => self::subjectOf($t),
         ], $this->db->openTests($id))];
+    }
+
+    /** Bolaning o'z statistikasi */
+    private function ownStats(int $id): array
+    {
+        $done = $this->db->finished($id);
+        $by   = $week = [];
+        foreach ($done as $a) {
+            $by[self::subjectOf($a)][] = $a;
+        }
+        for ($i = 6; $i >= 0; $i--) {
+            $week[date('Y-m-d', strtotime("-{$i} day"))] = 0;
+        }
+        foreach ($done as $a) {
+            $day = substr($a['finished_at'], 0, 10);
+            if (isset($week[$day])) {
+                $week[$day]++;
+            }
+        }
+        return [
+            'year'     => self::points($done),
+            'subjects' => array_map(fn($s, $list) => ['id' => $s] + array_diff_key(self::points($list), ['months' => 0]), array_keys($by), $by),
+            'week'     => array_map(fn($d, $n) => ['day' => $d, 'tests' => $n], array_keys($week), $week),
+            'attempts' => array_map(fn($a) => ['title' => $a['title'], 'score' => (int) $a['score'], 'total' => (int) $a['total'], 'at' => $a['finished_at']],
+                array_slice(array_reverse($done), 0, 30)),
+        ];
     }
 
     private function saveName(array $user, array $in): array
@@ -259,6 +363,8 @@ class PageApi
                 return [];
             case 'results':
                 return $this->results($this->ownTest($id, $in));
+            case 'rating':
+                return $this->rating((int) $this->ownClass($id, $in)['id'], $in, 0);
             case 'child':
                 return $this->childResults($this->ownClass($id, $in), self::int($in, 'child'));
             case 'mistakes':
@@ -271,13 +377,13 @@ class PageApi
                 $class = $this->ownClass($id, $in);
                 $file  = $this->file($in) ?? throw new InvalidArgumentException('Faylni tanlang.');
                 $found = FileImport::read($file[0], $file[1]);
-                $test  = $this->db->addTest((int) $class['id'], $found['title'], $found['questions']);
+                $test  = $this->db->addTest((int) $class['id'], $found['title'], $found['questions'], self::subjectIn($in));
                 return ['test' => $this->testView($this->db->test($test)), 'skipped' => $found['skipped']];
             case 'library':
                 $have = array_column($this->db->tests((int) $this->ownClass($id, $in)['id']), 'source');
                 $list = [];
                 foreach ($this->library->all() as $key => $t) {
-                    $list[] = ['key' => $key, 'title' => $t['title'], 'group' => $t['group'], 'count' => count($t['questions']), 'added' => in_array($key, $have, true)];
+                    $list[] = ['key' => $key, 'title' => $t['title'], 'subject' => self::subjectOf($t), 'group' => $t['group'], 'count' => count($t['questions']), 'added' => in_array($key, $have, true)];
                 }
                 return ['library' => $list];
             case 'library_add':
@@ -321,11 +427,12 @@ class PageApi
             'role'  => 'teacher',
             'ai'    => ($this->config['ai_key'] ?? '') !== '',
             'bot'   => $this->botName,
+            'subjects' => self::subjectList(),
             'class' => ['id' => (int) $class['id'], 'name' => $class['name'], 'code' => $class['code']],
             'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name']], $this->db->classes($id)),
             'tests' => array_map(fn($t) => [
                 'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']),
-                'published' => (bool) $t['published'], 'solved' => count($byTest[$t['id']] ?? []),
+                'published' => (bool) $t['published'], 'subject' => self::subjectOf($t), 'solved' => count($byTest[$t['id']] ?? []),
             ], $this->db->tests((int) $class['id'])),
             'children' => array_map(fn($p) => [
                 'id' => (int) $p['user_id'], 'name' => $p['name'], 'username' => $p['username'],
@@ -343,11 +450,12 @@ class PageApi
 
     private function testView(array $t): array
     {
-        return ['id' => (int) $t['id'], 'class' => (int) $t['class_id'], 'title' => $t['title'], 'questions' => $t['questions'], 'published' => (bool) $t['published']];
+        return ['id' => (int) $t['id'], 'class' => (int) $t['class_id'], 'title' => $t['title'], 'questions' => $t['questions'], 'published' => (bool) $t['published'], 'subject' => self::subjectOf($t)];
     }
 
     private function saveTest(array $test, array $in): array
     {
+        $subject   = self::subjectIn($in);
         $title     = Questions::text($in['title'] ?? '', 80);
         $questions = Questions::clean($in['questions'] ?? null);
         if ($title === '') {
@@ -358,6 +466,9 @@ class PageApi
         }
         if ($title !== $test['title'] || $questions !== $test['questions']) {
             $this->db->saveTest((int) $test['id'], $title, $questions);
+        }
+        if ($subject !== null && $subject !== self::subjectOf($test)) {
+            $this->db->setSubject((int) $test['id'], $subject); // savollar o'zgarmadi: version oshmaydi
         }
         return ['test' => $this->testView($this->db->test((int) $test['id']))];
     }
@@ -466,6 +577,7 @@ class PageApi
             throw new InvalidArgumentException("Noto'g'ri so'rov.");
         }
 
+        $subject = self::subjectIn($in);
         $perDay = (int) $this->config['ai_per_day'];
         $path   = null;
         if ($file !== null) {
@@ -477,7 +589,7 @@ class PageApi
         }
         $job = $this->db->addAiJob($id, [
             'topic' => $topic, 'grade' => $grade, 'count' => $count, 'language' => $lang,
-            'file' => $file[0] ?? null, 'path' => $path, 'class' => (int) $class['id'],
+            'file' => $file[0] ?? null, 'path' => $path, 'class' => (int) $class['id'], 'subject' => $subject,
         ], $perDay, self::isOwner($this->config, $id) ? $perDay : (int) ($this->config['ai_per_teacher'] ?? 5));
         if ($job === null) {
             if ($path !== null) {

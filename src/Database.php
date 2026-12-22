@@ -8,6 +8,7 @@
  * classes:  sinflar. Har biri bitta o'qituvchiniki, bola havola yoki kod orqali kiradi.
  * members:  qaysi bola qaysi sinfda. blocked = 1: o'qituvchi ro'yxatdan chiqargan.
  * tests:    sinf testlari. Savollar JSON: [{"q": savol, "o": [variantlar], "c": to'g'ri variant raqami yoki null}]
+ *           subject: fani (PageApi::SUBJECTS kaliti).
  *           source: tayyor testlardan qo'shilgan bo'lsa, o'sha faylning kaliti (Library).
  * players:  bolalarning ismi.
  * attempts: testni bir marta yechish. Savollarning o'sha paytdagi nusxasi saqlanadi,
@@ -28,7 +29,7 @@ class Database
             CREATE TABLE IF NOT EXISTS tests (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, class_id INTEGER, title TEXT NOT NULL, questions TEXT NOT NULL,
                 published INTEGER NOT NULL DEFAULT 0, deleted INTEGER NOT NULL DEFAULT 0,
-                version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, source TEXT
+                version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, source TEXT, subject TEXT
             );
             CREATE TABLE IF NOT EXISTS players (
                 user_id INTEGER PRIMARY KEY, name TEXT NOT NULL, username TEXT, created_at TEXT NOT NULL
@@ -67,6 +68,9 @@ class Database
         }
         if (!in_array('source', array_column($this->all('PRAGMA table_info(tests)'), 'name'), true)) {
             $this->pdo->exec('ALTER TABLE tests ADD COLUMN source TEXT');
+        }
+        if (!in_array('subject', array_column($this->all('PRAGMA table_info(tests)'), 'name'), true)) {
+            $this->pdo->exec('ALTER TABLE tests ADD COLUMN subject TEXT');
         }
         $this->pdo->exec('CREATE INDEX IF NOT EXISTS tests_class ON tests (class_id)');
     }
@@ -144,9 +148,9 @@ class Database
         return self::decodeTest($this->one('SELECT * FROM tests WHERE id = ? AND deleted = 0', [$id]));
     }
 
-    public function addTest(int $classId, string $title, array $questions): int
+    public function addTest(int $classId, string $title, array $questions, ?string $subject = null): int
     {
-        $this->run('INSERT INTO tests (class_id, title, questions, created_at) VALUES (?, ?, ?, ?)', [$classId, $title, self::json($questions), date('Y-m-d H:i:s')]);
+        $this->run('INSERT INTO tests (class_id, title, questions, created_at, subject) VALUES (?, ?, ?, ?, ?)', [$classId, $title, self::json($questions), date('Y-m-d H:i:s'), $subject]);
         return (int) $this->pdo->lastInsertId();
     }
 
@@ -157,7 +161,7 @@ class Database
             $have = array_column($this->tests($classId), 'source');
             $new  = array_diff_key($tests, array_flip(array_filter($have)));
             foreach ($new as $key => $t) {
-                $this->run('UPDATE tests SET source = ? WHERE id = ?', [$key, $this->addTest($classId, $t['title'], $t['questions'])]);
+                $this->run('UPDATE tests SET source = ? WHERE id = ?', [$key, $this->addTest($classId, $t['title'], $t['questions'], $t['subject'] ?? null)]);
             }
             return count($new);
         });
@@ -171,6 +175,9 @@ class Database
     {
         return $this->locked(function () use ($tests) {
             $changed = 0;
+            foreach ($this->all('SELECT DISTINCT source FROM tests WHERE source IS NOT NULL AND subject IS NULL') as $row) {
+                $this->run('UPDATE tests SET subject = ? WHERE source = ? AND subject IS NULL', [$tests[$row['source']]['subject'] ?? null, $row['source']]);
+            }
             foreach ($this->all('SELECT id, source, title, questions FROM tests WHERE source IS NOT NULL AND version = 1 AND deleted = 0') as $row) {
                 $t = $tests[$row['source']] ?? null;
                 if ($t !== null && ($t['title'] !== $row['title'] || self::json($t['questions']) !== $row['questions'])) {
@@ -187,6 +194,11 @@ class Database
             'UPDATE tests SET title = ?, questions = ?, version = version + 1 WHERE id = ? AND deleted = 0',
             [$title, self::json($questions), $id]
         )->rowCount() > 0;
+    }
+
+    public function setSubject(int $id, string $subject): void
+    {
+        $this->run('UPDATE tests SET subject = ? WHERE id = ?', [$subject, $id]);
     }
 
     public function publish(int $id, bool $on): void
@@ -416,7 +428,7 @@ class Database
     public function finished(?int $userId = null, ?int $testId = null, ?int $classId = null): array
     {
         return $this->all('
-            SELECT a.id, a.user_id, a.test_id, a.score, a.total, a.finished_at, t.title
+            SELECT a.id, a.user_id, a.test_id, a.score, a.total, a.finished_at, t.title, t.subject
             FROM attempts a JOIN tests t ON t.id = a.test_id AND t.deleted = 0
             WHERE a.finished_at IS NOT NULL
               AND (:u IS NULL OR a.user_id = :u) AND (:t IS NULL OR a.test_id = :t) AND (:c IS NULL OR t.class_id = :c)

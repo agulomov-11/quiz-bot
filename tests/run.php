@@ -223,7 +223,7 @@ check('begona sinfdan chiqarish ta\'sir qilmaydi', $do(1, 'load')['ok'] && count
 $ready = (new Library(dirname(__DIR__) . '/kitoblar'))->all();
 $keys  = array_keys($ready);
 check('tayyor testlar o\'qiladi, hammasida javob bor', count($ready) >= 38 && array_sum(array_map(fn($t) => Questions::unanswered($t['questions']), $ready)) === 0, count($ready));
-check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/08-qoshish-10']['title'] === "8. Qo'shish (10 ichida)" && str_ends_with($ready[$keys[0]]['group'], ': Boshlanish'));
+check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/08-qoshish-10']['title'] === "8. Qo'shish (10 ichida)" && str_ends_with($ready['1-sinf/matematika/01-narsalar-farqi']['group'], ': Boshlanish'));
 // Alohida baza: asosiy testning sinflari va sanog'iga aralashmasin
 $api2 = new PageApi(new Database("{$tmp}/ready.sqlite"), ['admin_id' => '900,901'] + $config, "{$tmp}/jobs");
 $do2  = fn(int $id, string $action, array $in = []) => $api2->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);
@@ -249,6 +249,31 @@ $who = [];
 foreach ($ready as $k => $lib) foreach ($lib['questions'] as $n => $q) if (preg_match('/\bkim\b/ui', $q['q']) && preg_match('/[\x{1F400}-\x{1F43F}\x{1F980}-\x{1F9AE}]/u', $q['q'])) $who[] = "{$k} #" . ($n + 1);
 check('hayvonga «kim» deyilmaydi', $who === [], $who);
 foreach (['library', 'library_add'] as $x) check("begona sinf: {$x}", !$do2(901, $x, ['class' => $foreign, 'keys' => $keys])['ok']);
+
+// ---------- Fanlar ----------
+check('matematikada faqat matematika', $ready['1-sinf/matematika/01-narsalar-farqi']['subject'] === 'boshlangich' && $ready['1-sinf/matematika/30-shakllar']['subject'] === 'boshlangich'
+    && $ready['1-sinf/matematika/08-qoshish-10']['subject'] === 'matematika' && $ready['1-sinf/boshlangich/01-ranglar']['subject'] === 'boshlangich');
+check('hamma tayyor testning fani ma\'lum', array_diff(array_column($ready, 'subject'), array_keys(PageApi::SUBJECTS)) === []);
+$raw = new PDO("sqlite:{$tmp}/ready.sqlite");
+$raw->exec('UPDATE tests SET subject = NULL');
+$rdb->refreshReady($fix);
+check('eski nusxalarga fani yoziladi', (int) $raw->query('SELECT COUNT(*) FROM tests WHERE source IS NOT NULL AND subject IS NULL')->fetchColumn() === 0);
+$raw = null;
+$sv = fn(array $x) => $do(900, 'save', ['test' => $t['id'], 'title' => 'Mevalar', 'questions' => $t['questions']] + $x);
+$v  = $db->test($t['id'])['version'];
+check('fan almashadi, savollar versiyasi oshmaydi', $sv(['subject' => 'matematika'])['test']['subject'] === 'matematika' && $db->test($t['id'])['version'] === $v && !$sv(['subject' => 'yoq'])['ok'] && !$sv(['subject' => ['x']])['ok']);
+
+// ---------- Reyting va statistika ----------
+$rt = $do(1, 'rating', ['class' => $A]);
+check('reyting: faqat ism va ball', $rt['ok'] && count($rt['rows']) === 1 && array_keys($rt['rows'][0]) === ['name', 'points', 'tests', 'percent', 'me', 'place'] && $rt['rows'][0]['points'] === 2 && $rt['rows'][0]['me'], $rt);
+check('reyting: fan bo\'yicha', count($do(1, 'rating', ['class' => $A, 'subject' => 'matematika'])['rows']) === 1 && $do(1, 'rating', ['class' => $A, 'subject' => 'ingliz-tili'])['rows'] === []);
+check('reyting: davrlar', count(array_filter(['day', 'week', 'month', 'all'], fn($p) => count($do(1, 'rating', ['class' => $A, 'period' => $p])['rows'] ?? []) === 1)) === 4 && !$do(1, 'rating', ['class' => $A, 'period' => 'x'])['ok']);
+check('reyting: begona sinf yopiq', !$do(1, 'rating', ['class' => $B])['ok'] && !$do(901, 'rating', ['class' => $A])['ok'] && $do(900, 'rating', ['class' => $A])['ok'] && !$do(77, 'rating', ['class' => $A])['ok']);
+$st = $do(1, 'stats');
+check('bolaning statistikasi', $st['year']['points'] === 2 && $st['subjects'][0]['id'] === 'matematika' && count($st['week']) === 7 && end($st['week'])['tests'] === 2 && count($st['attempts']) === 2, $st);
+$sd = fn(string ...$d) => array_map(fn($x) => ['finished_at' => "{$x} 10:00:00"], $d);
+$t0 = strtotime('2026-12-22 12:00:00');
+check('ketma-ket kunlar', PageApi::streak($sd('2026-12-20', '2026-12-21', '2026-12-22'), $t0) === 3 && PageApi::streak($sd('2026-12-20', '2026-12-21'), $t0) === 2 && PageApi::streak($sd('2026-12-20'), $t0) === 0 && PageApi::streak([], $t0) === 0);
 
 // ---------- O'quv yili bali ----------
 $Y  = PageApi::yearStart();
@@ -379,9 +404,8 @@ check('chat: guruhda jim', $tg->log === []);
 $db->backup("{$tmp}/copy.sqlite");
 check('nusxa', count((new Database("{$tmp}/copy.sqlite"))->children($A)) === 2);
 
-check('orqaga tugmasi doim bor', str_contains((string) file_get_contents(dirname(__DIR__) . '/page/index.html'), "const own = onBack && el('button', { class: 'link', onclick: goBack }"));
-
 $page = (string) file_get_contents(dirname(__DIR__) . '/page/index.html');
+check('orqaga tugmasi doim bor va qayerga qaytishini aytadi', str_contains($page, "const own = onBack && el('button', { class: 'link back', onclick: goBack }, '← ' + (onBack.label || 'Orqaga'))"));
 check('domen almashganda jim qoladigan Telegram buyruqlari yo\'q', !str_contains($page, 'tg.showConfirm(') && !str_contains($page, 'tg.openTelegramLink('));
 
 // ---------- Doimiy manzil: faqat manzil yuklanadi, main ga tegmaydi ----------

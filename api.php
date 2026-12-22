@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         answer(404, ['ok' => false]);
     }
     header('Content-Type: text/html; charset=utf-8');
-    header("Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'");
+    header("Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data: blob: https://t.me https://*.telegram.org; connect-src 'self'; base-uri 'none'; form-action 'none'");
     readfile(__DIR__ . '/page/index.html');
     exit;
 }

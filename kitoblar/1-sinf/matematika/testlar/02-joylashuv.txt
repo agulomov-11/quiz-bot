@@ -1,5 +1,6 @@
 Mavzu: 2. Chapda, o'ngda, tepada, pastda
 Bo'lim: Boshlanish
+Fan: boshlangich
 
 1. Kitob stol ustida, koptok stol tagida. Stol ustida nima bor?
 A) 📕 Kitob

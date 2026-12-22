@@ -1,0 +1,92 @@
+Mavzu: 1. Ranglar
+Bo'lim: Ranglar
+
+1. 🍓 Qulupnay qanday rangda?
+A) Ko'k
+B) Qizil
+C) Sariq
+Javob: B
+
+2. 🍌 Pishgan banan qanday rangda?
+A) Sariq
+B) Qora
+C) Ko'k
+Javob: A
+
+3. 🥒 Bodring qanday rangda?
+A) Qizil
+B) Oq
+C) Yashil
+Javob: C
+
+4. 🥕 Sabzi qanday rangda?
+A) To'q sariq
+B) Yashil
+C) Qora
+Javob: A
+
+5. 🍇 Bu uzum qanday rangda?
+A) Oq
+B) Sariq
+C) Binafsha
+Javob: C
+
+6. Qaysi yurak ko'k rangda?
+A) 💚
+B) 💙
+C) ❤️
+Javob: B
+
+7. Qaysi yurak yashil rangda?
+A) 💛
+B) 💚
+C) 💙
+Javob: B
+
+8. Qaysi doira qora rangda?
+A) ⚫
+B) 🔴
+C) 🟡
+Javob: A
+
+9. Qaysi doira sariq rangda?
+A) 🔵
+B) 🟢
+C) 🟡
+Javob: C
+
+10. Yangi yoqqan qor qanday rangda?
+A) Oq
+B) Qizil
+C) Yashil
+Javob: A
+
+11. Svetoforning qaysi rangida to'xtaymiz?
+A) Yashil
+B) Ko'k
+C) Qizil
+Javob: C
+
+12. Svetoforning qaysi rangida yo'ldan o'tamiz?
+A) Qizil
+B) Yashil
+C) Sariq
+Javob: B
+
+13. Sariq va ko'k bo'yoqni aralashtirsak, qaysi rang chiqadi?
+A) Qizil
+B) Yashil
+C) Oq
+Javob: B
+
+14. Qizil va sariq bo'yoqni aralashtirsak, qaysi rang chiqadi?
+A) To'q sariq
+B) Ko'k
+C) Qora
+Javob: A
+
+15. Qizil va oq bo'yoqni aralashtirsak, qaysi rang chiqadi?
+A) Yashil
+B) Jigarrang
+C) Pushti
+Javob: C
