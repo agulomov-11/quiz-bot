@@ -1,0 +1,92 @@
+Mavzu: 1. Narsalar farqi
+Bo'lim: Boshlanish
+
+1. Qaysi biri katta?
+A) 🐭 Sichqon
+B) 🐘 Fil
+C) 🐝 Ari
+Javob: B
+
+2. Qaysi biri kichik?
+A) 🐎 Ot
+B) 🐝 Ari
+C) 🐄 Sigir
+Javob: B
+
+3. Qaysi biri qizil?
+A) 🥒
+B) 🍌
+C) 🍓
+Javob: C
+
+4. Qaysi biri yashil?
+A) 🍋
+B) 🥒
+C) 🍅
+Javob: B
+
+5. Qaysi biri dumaloq?
+A) 📕 Kitob
+B) ⚽ To'p
+C) ✏️ Qalam
+Javob: B
+
+6. Qaysi biri baland?
+A) 🏢 Ko'p qavatli uy
+B) 🐱 Mushuk
+C) 🚗 Mashina
+Javob: A
+
+7. Qaysi biri yengil?
+A) Pat
+B) Tarvuz
+C) G'isht
+Javob: A
+
+8. «Uzun» so'zining teskarisi qaysi?
+A) Keng
+B) Katta
+C) Qisqa
+Javob: C
+
+9. «Keng» so'zining teskarisi qaysi?
+A) Baland
+B) Uzun
+C) Tor
+Javob: C
+
+10. Qaysi biri ortiqcha?
+A) 🍎 Olma
+B) 🍌 Banan
+C) 🚌 Avtobus
+Javob: C
+
+11. Qaysi biri hayvon emas?
+A) 🌷 Lola
+B) 🐱 Mushuk
+C) 🐶 It
+Javob: A
+
+12. 🍎🍐🍇 Bularni bir so'z bilan nima deymiz?
+A) Hayvonlar
+B) Mevalar
+C) Sabzavotlar
+Javob: B
+
+13. 🥕🥔🌽 Bularni bir so'z bilan nima deymiz?
+A) O'yinchoqlar
+B) Sabzavotlar
+C) Gullar
+Javob: B
+
+14. Qaysi biri ham qizil, ham dumaloq?
+A) 🔴
+B) 🔵
+C) 🔺
+Javob: A
+
+15. Daraxt uydan baland. Uy mashinadan baland. Eng pasti qaysi?
+A) Mashina
+B) Daraxt
+C) Uy
+Javob: A

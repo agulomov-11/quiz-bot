@@ -1,0 +1,92 @@
+Mavzu: 15. Qavslar
+Bo'lim: 20 ichida
+
+1. Qavsli misolda avval qaysi amal bajariladi?
+A) Qavs ichidagi
+B) Oxirgisi
+C) Farqi yo'q
+Javob: A
+
+2. (1 + 2) + 3 = ?
+A) 8
+B) 4
+C) 6
+Javob: C
+
+3. (4 + 1) + 2 = ?
+A) 9
+B) 8
+C) 7
+Javob: C
+
+4. 5 + (2 + 1) = ?
+A) 7
+B) 8
+C) 6
+Javob: B
+
+5. (6 − 2) + 3 = ?
+A) 7
+B) 9
+C) 6
+Javob: A
+
+6. 10 − (2 + 3) = ?
+A) 3
+B) 6
+C) 5
+Javob: C
+
+7. (8 − 3) − 2 = ?
+A) 1
+B) 3
+C) 5
+Javob: B
+
+8. 9 − (5 − 1) = ?
+A) 5
+B) 6
+C) 3
+Javob: A
+
+9. 10 + (6 − 4) = ?
+A) 10
+B) 14
+C) 12
+Javob: C
+
+10. (8 + 5) − 6 = ?
+A) 5
+B) 7
+C) 9
+Javob: B
+
+11. (17 − 9) + 4 = ?
+A) 14
+B) 13
+C) 12
+Javob: C
+
+12. 20 − (6 + 7) = ?
+A) 5
+B) 9
+C) 7
+Javob: C
+
+13. 9 + (12 − 8) = ?
+A) 13
+B) 11
+C) 15
+Javob: A
+
+14. Qaysi misolning javobi katta?
+A) (10 − 4) − 2
+B) 10 − (4 − 2)
+C) 10 − (4 + 2)
+Javob: B
+
+15. (9 + 9) − (4 + 3) = ?
+A) 11
+B) 10
+C) 9
+Javob: A

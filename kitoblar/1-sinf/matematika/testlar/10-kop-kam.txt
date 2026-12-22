@@ -1,0 +1,92 @@
+Mavzu: 10. Nechta ko'p, nechta kam
+Bo'lim: 10 ichida
+
+1. 3 dan 1 ta ko'p son qaysi?
+A) 4
+B) 2
+C) 6
+Javob: A
+
+2. 5 dan 1 ta kam son qaysi?
+A) 3
+B) 4
+C) 6
+Javob: B
+
+3. 🍎🍎🍎🍎 va 🍐🍐 Olma nokdan nechta ko'p?
+A) 2
+B) 6
+C) 3
+Javob: A
+
+4. 4 dan 2 ta ko'p son qaysi?
+A) 6
+B) 4
+C) 2
+Javob: A
+
+5. 7 dan 2 ta kam son qaysi?
+A) 5
+B) 7
+C) 9
+Javob: A
+
+6. 6 ni 3 ta orttirdik. Nechta bo'ldi?
+A) 3
+B) 11
+C) 9
+Javob: C
+
+7. 9 ni 4 ta kamaytirdik. Nechta bo'ldi?
+A) 4
+B) 6
+C) 5
+Javob: C
+
+8. 8 soni 5 dan nechta ko'p?
+A) 5
+B) 3
+C) 1
+Javob: B
+
+9. 4 soni 10 dan nechta kam?
+A) 8
+B) 5
+C) 6
+Javob: C
+
+10. Alida 4 ta shar bor. Valida undan 3 ta ko'p. Valida nechta?
+A) 8
+B) 1
+C) 7
+Javob: C
+
+11. Lolada 8 ta gul bor. Nozimada undan 5 ta kam. Nozimada nechta?
+A) 1
+B) 5
+C) 3
+Javob: C
+
+12. 5 ta bola va 3 ta stul bor. Nechta stul yetmaydi?
+A) 0
+B) 8
+C) 2
+Javob: C
+
+13. Sariq shar 6 ta, ko'k shar 2 ta. Ko'k shar nechta kam?
+A) 4
+B) 6
+C) 8
+Javob: A
+
+14. Alida 10 ta, Valida 6 ta yong'oq bor. Teng bo'lishi uchun Valiga yana nechta kerak?
+A) 3
+B) 6
+C) 4
+Javob: C
+
+15. Bir son 7 dan 2 ta kam, 4 dan 1 ta ko'p. Bu qaysi son?
+A) 5
+B) 3
+C) 9
+Javob: A

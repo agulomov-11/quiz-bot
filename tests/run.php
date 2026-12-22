@@ -222,8 +222,8 @@ check('begona sinfdan chiqarish ta\'sir qilmaydi', $do(1, 'load')['ok'] && count
 // ---------- Tayyor testlar ----------
 $ready = (new Library(dirname(__DIR__) . '/kitoblar'))->all();
 $keys  = array_keys($ready);
-check('tayyor testlar o\'qiladi, hammasida javob bor', count($ready) >= 30 && array_sum(array_map(fn($t) => Questions::unanswered($t['questions']), $ready)) === 0, count($ready));
-check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/03-qoshish-10']['title'] === "3. Qo'shish (10 ichida)" && str_ends_with($ready[$keys[0]]['group'], ': 10 ichida'));
+check('tayyor testlar o\'qiladi, hammasida javob bor', count($ready) >= 38 && array_sum(array_map(fn($t) => Questions::unanswered($t['questions']), $ready)) === 0, count($ready));
+check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/08-qoshish-10']['title'] === "8. Qo'shish (10 ichida)" && str_ends_with($ready[$keys[0]]['group'], ': Boshlanish'));
 // Alohida baza: asosiy testning sinflari va sanog'iga aralashmasin
 $api2 = new PageApi(new Database("{$tmp}/ready.sqlite"), ['admin_id' => '900,901'] + $config, "{$tmp}/jobs");
 $do2  = fn(int $id, string $action, array $in = []) => $api2->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);

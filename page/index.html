@@ -344,13 +344,17 @@ const openLibrary = () => open(async () => {
   const { library } = await call('library', { class: home.class.id });
   const add = keys => async () => { home = await call('library_add', { class: home.class.id, keys }); teacherHome(); };
   return () => {
-    const left = library.filter(t => !t.added).map(t => t.key);
-    const all = left.length > 0 && btn(`Hammasini qo'shish (${left.length} ta)`, () => act(all, add(left)), 'main');
-    show(goHome, el('h1', {}, 'Tayyor testlar 📚'), el('p', { class: 'muted' }, "Testlar sinfingizga yopiq holda qo'shiladi. Mavzuni o'tgach, testni ochib, «Bolalarga ochish» ni bosing."), all,
+    const book = t => t.key.split('/').slice(0, 2).join(' ').replaceAll('-', ' '); // sinfi va fani: boshqa sinfniki aralashib ketmasin
+    const addAll = name => {
+      const left = library.filter(t => !t.added && book(t) === name).map(t => t.key);
+      const all = left.length > 0 && btn(`${name}: hammasini qo'shish (${left.length} ta)`, () => act(all, add(left)), 'main');
+      return all;
+    };
+    show(goHome, el('h1', {}, 'Tayyor testlar 📚'), el('p', { class: 'muted' }, "Testlar sinfingizga yopiq holda qo'shiladi. Mavzuni o'tgach, testni ochib, «Bolalarga ochish» ni bosing."),
       ...library.flatMap((t, i) => {
         const row = el('button', { class: 'item', disabled: t.added, onclick: () => act(row, add([t.key])) },
           el('span', {}, el('b', {}, t.title), el('small', {}, t.count + ' ta savol')), el('span', { class: 'tag' + (t.added ? ' on' : '') }, t.added ? "Qo'shilgan" : "+ Qo'shish"));
-        return [(i === 0 || library[i - 1].group !== t.group) && el('h2', {}, t.group), row];
+        return [(i === 0 || book(library[i - 1]) !== book(t)) && addAll(book(t)), (i === 0 || library[i - 1].group !== t.group) && el('h2', {}, t.group), row];
       }));
   };
 }, goHome);

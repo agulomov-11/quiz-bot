@@ -1,0 +1,91 @@
+Mavzu: 3. Oldin va keyin
+Bo'lim: Boshlanish
+
+1. 🌞 Quyosh qachon chiqadi?
+A) Ertalab
+B) Tunda
+C) Kechqurun
+Javob: A
+
+2. 🌙 Qachon uxlaymiz?
+A) Ertalab
+B) Tunda
+C) Tushda
+Javob: B
+
+3. Ovqatdan oldin nima qilamiz?
+A) Qo'l yuvamiz
+B) Idish yuvamiz
+C) Uxlaymiz
+Javob: A
+
+4. 🥚 🐣 Keyin nima bo'ladi?
+A) 🐟
+B) 🐔
+C) 🐱
+Javob: B
+
+5. Urug' ekdik. Avval nima chiqadi?
+A) Nihol
+B) Gul
+C) Meva
+Javob: A
+
+6. Bugun dushanba. Ertaga qaysi kun?
+A) Seshanba
+B) Payshanba
+C) Yakshanba
+Javob: A
+
+7. Bugun juma. Kecha qaysi kun edi?
+A) Shanba
+B) Seshanba
+C) Payshanba
+Javob: C
+
+8. Chorshanbadan keyin qaysi kun keladi?
+A) Juma
+B) Payshanba
+C) Seshanba
+Javob: B
+
+9. Yakshanbadan oldin qaysi kun keladi?
+A) Dushanba
+B) Shanba
+C) Juma
+Javob: B
+
+10. Qishdan keyin qaysi fasl keladi?
+A) Bahor
+B) Yoz
+C) Kuz
+Javob: A
+
+11. Yozdan keyin qaysi fasl keladi?
+A) Qish
+B) Kuz
+C) Bahor
+Javob: B
+
+12. Bir yilda nechta fasl bor?
+A) 4
+B) 7
+C) 12
+Javob: A
+
+13. Avval paypoq, keyin tufli kiyamiz. Oxirida nima kiyamiz?
+A) Tufli
+B) Paypoq
+Javob: A
+
+14. Bugun seshanba. 2 kundan keyin qaysi kun bo'ladi?
+A) Chorshanba
+B) Juma
+C) Payshanba
+Javob: C
+
+15. Ali Validan oldin keldi. Vali Soradan oldin keldi. Eng oxirida kim keldi?
+A) Vali
+B) Sora
+C) Ali
+Javob: B

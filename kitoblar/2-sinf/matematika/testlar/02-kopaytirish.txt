@@ -1,0 +1,92 @@
+Mavzu: 2. Ko'paytirish
+Bo'lim: Ko'paytirish va bo'lish
+
+1. 🍒🍒 | 🍒🍒 | 🍒🍒 2 × 3 = ?
+A) 5
+B) 4
+C) 6
+Javob: C
+
+2. 2 × 1 = ?
+A) 3
+B) 1
+C) 2
+Javob: C
+
+3. 2 × 2 = ?
+A) 5
+B) 4
+C) 6
+Javob: B
+
+4. 2 × 4 = ?
+A) 8
+B) 9
+C) 10
+Javob: A
+
+5. 2 × 5 = ?
+A) 11
+B) 10
+C) 8
+Javob: B
+
+6. 10 × 2 = ?
+A) 20
+B) 18
+C) 21
+Javob: A
+
+7. 10 × 4 = ?
+A) 39
+B) 40
+C) 50
+Javob: B
+
+8. 5 × 2 = ?
+A) 9
+B) 10
+C) 8
+Javob: B
+
+9. 5 × 3 = ?
+A) 14
+B) 13
+C) 15
+Javob: C
+
+10. 3 × 3 = ?
+A) 8
+B) 7
+C) 9
+Javob: C
+
+11. 3 × 2 bilan qaysi biri teng?
+A) 2 × 3
+B) 3 + 2
+C) 2 × 2
+Javob: A
+
+12. 4 × 3 = ?
+A) 11
+B) 12
+C) 13
+Javob: B
+
+13. 5 × 4 = ?
+A) 18
+B) 20
+C) 22
+Javob: B
+
+14. Bitta qutida 5 ta qalam bor. 3 ta qutida nechta qalam?
+A) 8
+B) 15
+C) 17
+Javob: B
+
+15. Har gulda 3 ta barg bor. 4 ta gulda nechta barg?
+A) 7
+B) 12
+C) 10
+Javob: B

@@ -1,0 +1,92 @@
+Mavzu: 26. Bir nechta sonni qo'shish
+Bo'lim: 100 ichida
+
+1. 1 + 2 + 3 = ?
+A) 5
+B) 7
+C) 6
+Javob: C
+
+2. 2 + 2 + 6 = ?
+A) 12
+B) 9
+C) 10
+Javob: C
+
+3. 5 + 5 + 4 = ?
+A) 15
+B) 14
+C) 16
+Javob: B
+
+4. 8 + 2 + 7 = ?
+A) 15
+B) 16
+C) 17
+Javob: C
+
+5. 6 + 9 + 4 ni qulay hisoblash uchun avval nimani qo'shamiz?
+A) 6 + 9
+B) 6 + 4
+C) 9 + 4
+Javob: B
+
+6. 6 + 9 + 4 = ?
+A) 17
+B) 19
+C) 18
+Javob: B
+
+7. 3 + 8 + 7 = ?
+A) 17
+B) 20
+C) 18
+Javob: C
+
+8. 10 + 20 + 30 = ?
+A) 61
+B) 60
+C) 70
+Javob: B
+
+9. 20 + 30 + 5 = ?
+A) 56
+B) 54
+C) 55
+Javob: C
+
+10. 30 + 7 + 3 = ?
+A) 40
+B) 50
+C) 39
+Javob: A
+
+11. 11 + 32 + 44 = ?
+A) 97
+B) 87
+C) 86
+Javob: B
+
+12. 22 + 5 + 12 = ?
+A) 38
+B) 49
+C) 39
+Javob: C
+
+13. 11 + 13 + 15 = ?
+A) 39
+B) 40
+C) 29
+Javob: A
+
+14. 24 + 13 + 22 = ?
+A) 60
+B) 49
+C) 59
+Javob: C
+
+15. Qaysi yig'indi (20 + 5) + 30 ga teng?
+A) 20 + (5 + 30)
+B) 20 + 5
+C) (20 + 5) + 3
+Javob: A

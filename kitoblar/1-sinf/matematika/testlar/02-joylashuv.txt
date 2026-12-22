@@ -1,0 +1,88 @@
+Mavzu: 2. Chapda, o'ngda, tepada, pastda
+Bo'lim: Boshlanish
+
+1. Kitob stol ustida, koptok stol tagida. Stol ustida nima bor?
+A) 📕 Kitob
+B) ⚽ Koptok
+Javob: A
+
+2. 🐱🐶🐰 Chapdan birinchi kim?
+A) 🐶
+B) 🐱
+C) 🐰
+Javob: B
+
+3. 🐱🐶🐰 O'ngdan birinchi kim?
+A) 🐶
+B) 🐱
+C) 🐰
+Javob: C
+
+4. 🐱🐶🐰 O'rtada kim turibdi?
+A) 🐰
+B) 🐶
+C) 🐱
+Javob: B
+
+5. «Tepada» so'zining teskarisi qaysi?
+A) Pastda
+B) Chapda
+C) Oldinda
+Javob: A
+
+6. 🍎🍌🍇 Banandan chapda nima bor?
+A) 🍎
+B) 🍇
+Javob: A
+
+7. 🍎🍌🍇 Banandan o'ngda nima bor?
+A) 🍇
+B) 🍎
+Javob: A
+
+8. 🚗🚌🚲🚕 Chapdan ikkinchi nima?
+A) 🚌
+B) 🚲
+C) 🚗
+Javob: A
+
+9. 🚗🚌🚲🚕 O'ngdan ikkinchi nima?
+A) 🚲
+B) 🚌
+C) 🚕
+Javob: A
+
+10. 🔴⚫🔵 Qizil va ko'k orasida qaysi rang bor?
+A) Qora
+B) Ko'k
+C) Qizil
+Javob: A
+
+11. Navbatda Ali Valining oldida turibdi. Kim orqada?
+A) Ali
+B) Vali
+Javob: B
+
+12. 🐭🐹🐰🐻🐸 Chapdan uchinchi kim?
+A) 🐰
+B) 🐹
+C) 🐻
+Javob: A
+
+13. 🐭🐹🐰🐻🐸 O'ngdan to'rtinchi kim?
+A) 🐻
+B) 🐹
+C) 🐰
+Javob: B
+
+14. 🐭🐹🐰🐻🐸 Sichqon va qurbaqa orasida nechta hayvon bor?
+A) 3
+B) 5
+C) 4
+Javob: A
+
+15. Kvadrat uchburchakdan o'ngda, doiradan chapda. O'rtada qaysi shakl?
+A) Doira
+B) Uchburchak
+C) Kvadrat
+Javob: C

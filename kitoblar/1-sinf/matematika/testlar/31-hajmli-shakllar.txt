@@ -1,0 +1,92 @@
+Mavzu: 31. Hajmli shakllar
+Bo'lim: Masala, shakl, o'lchov
+
+1. ⚽ Koptok qaysi shaklga o'xshaydi?
+A) Konus
+B) Kub
+C) Shar
+Javob: C
+
+2. 🎲 Bu qaysi shaklga o'xshaydi?
+A) Kub
+B) Konus
+C) Shar
+Javob: A
+
+3. 🍉 Tarvuz qaysi shaklga o'xshaydi?
+A) Kub
+B) Piramida
+C) Shar
+Javob: C
+
+4. 🍦 Muzqaymoq vaflisi qaysi shaklga o'xshaydi?
+A) Kub
+B) Konus
+C) Shar
+Javob: B
+
+5. Konserva bankasi qaysi shaklga o'xshaydi?
+A) Shar
+B) Silindr
+C) Piramida
+Javob: B
+
+6. Qaysi biri hamma tomonga oson dumalaydi?
+A) Shar
+B) Kub
+C) Piramida
+Javob: A
+
+7. Qaysi biri hajmli shakl?
+A) Doira
+B) Kub
+C) Kvadrat
+Javob: B
+
+8. Qaysi biri yassi shakl?
+A) Kub
+B) Uchburchak
+C) Shar
+Javob: B
+
+9. Kubning har bir tomoni qanday shakl?
+A) Kvadrat
+B) Uchburchak
+C) Doira
+Javob: A
+
+10. Silindrning tagi qanday shakl?
+A) Uchburchak
+B) Doira
+C) Kvadrat
+Javob: B
+
+11. 🎲🎲 ustiga yana 🎲🎲🎲 qo'ydik. Nechta kub bo'ldi?
+A) 5
+B) 3
+C) 7
+Javob: A
+
+12. Minorada pastda 3 ta, o'rtada 2 ta, tepada 1 ta kub bor. Hammasi nechta?
+A) 5
+B) 8
+C) 6
+Javob: C
+
+13. 10 ta kubdan 7 tasini ishlatdik. Nechta kub qoldi?
+A) 4
+B) 3
+C) 2
+Javob: B
+
+14. Qaysi shakl ham dumalaydi, ham tik turadi?
+A) Kub
+B) Silindr
+C) Shar
+Javob: B
+
+15. Kub nechta kvadratdan yasaladi?
+A) 6
+B) 4
+C) 5
+Javob: A

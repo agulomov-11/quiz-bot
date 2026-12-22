@@ -1,0 +1,92 @@
+Mavzu: 25. Qo'shish va ayirish: tekshiramiz
+Bo'lim: 100 ichida
+
+1. 24 + 35 = 59. Unda 35 + 24 nechta?
+A) 59
+B) 60
+C) 58
+Javob: A
+
+2. 24 + 35 = 59. Unda 59 − 24 nechta?
+A) 45
+B) 36
+C) 35
+Javob: C
+
+3. 32 + 46 = 78. Unda 78 − 46 nechta?
+A) 31
+B) 22
+C) 32
+Javob: C
+
+4. Qo'shish nima bilan tekshiriladi?
+A) Sanamasdan
+B) Ayirish bilan
+C) Chizib
+Javob: B
+
+5. Ayirish nima bilan tekshiriladi?
+A) Qo'shish bilan
+B) Taqqoslab
+C) Chizib
+Javob: A
+
+6. □ o'rnida qaysi son? 20 + □ = 50
+A) 31
+B) 30
+C) 40
+Javob: B
+
+7. □ o'rnida qaysi son? □ − 10 = 30
+A) 40
+B) 39
+C) 41
+Javob: A
+
+8. □ o'rnida qaysi son? 43 + □ = 67
+A) 14
+B) 24
+C) 25
+Javob: B
+
+9. □ o'rnida qaysi son? 56 − □ = 34
+A) 22
+B) 12
+C) 21
+Javob: A
+
+10. □ o'rnida qaysi son? □ − 12 = 44
+A) 56
+B) 55
+C) 57
+Javob: A
+
+11. 78 − 32 = 46 ni qaysi misol bilan tekshiramiz?
+A) 46 + 32 = 78
+B) 78 + 32 = 110
+C) 46 − 32 = 14
+Javob: A
+
+12. 17, 72 va 89 sonlaridan qaysi misol tuziladi?
+A) 72 − 17 = 55
+B) 89 − 17 = 72
+C) 89 − 70 = 19
+Javob: B
+
+13. Qismlari 13 va 26. Butun nechta?
+A) 39
+B) 40
+C) 49
+Javob: A
+
+14. Butun 67, bir qismi 24. Ikkinchi qismi nechta?
+A) 43
+B) 42
+C) 44
+Javob: A
+
+15. Xatoni top! Qaysi misol noto'g'ri yechilgan?
+A) 44 + 45 = 89
+B) 64 − 52 = 22
+C) 98 − 43 = 55
+Javob: B

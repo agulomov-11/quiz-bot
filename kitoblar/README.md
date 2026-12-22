@@ -21,5 +21,5 @@ kitoblar/
 - Fayl nomini keyin o'zgartirmang: bot uni qaysi sinfga qo'shilganini shu nom bilan eslab qoladi.
 - Tekshirish: `php kitoblar/tekshir.php` (misollarning javobini ham qayta hisoblaydi).
 
-1-sinf matematika mavzulari 2026-yilgi darslikning (I. V. Repyova) 2-qismi mundarijasi va mashq daftariga qarab tuzilgan.
-Ko'paytirish va bo'lish bu mundarijada yo'q, ular qo'shimcha.
+1-sinf matematika mavzulari amaldagi darslikning (I. V. Repyova, 1-qism 2023, 2-qism 2026) mundarijasi va mashq daftariga qarab tuzilgan,
+2019 va 2021-yilgi darsliklar bilan solishtirilgan. Savollar o'zimizniki. Ko'paytirish va bo'lish 1-sinf darsliklarida yo'q, ular 2-sinf papkasida.

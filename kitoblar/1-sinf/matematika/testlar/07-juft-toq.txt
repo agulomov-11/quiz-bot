@@ -1,0 +1,88 @@
+Mavzu: 7. Juft va toq sonlar
+Bo'lim: 10 ichida
+
+1. 🧦 Bir juft paypoq nechta?
+A) 4
+B) 1
+C) 2
+Javob: C
+
+2. Qaysi son juft?
+A) 4
+B) 3
+C) 7
+Javob: A
+
+3. Qaysi son toq?
+A) 8
+B) 5
+C) 2
+Javob: B
+
+4. 6 qanday son?
+A) Juft
+B) Toq
+Javob: A
+
+5. 9 qanday son?
+A) Juft
+B) Toq
+Javob: B
+
+6. 2, 4, 6, □. Keyingi juft son qaysi?
+A) 7
+B) 8
+C) 9
+Javob: B
+
+7. 1, 3, 5, □. Keyingi toq son qaysi?
+A) 7
+B) 8
+C) 6
+Javob: A
+
+8. Qaysi qatorda hamma son juft?
+A) 1, 2, 3
+B) 2, 6, 10
+C) 4, 5, 8
+Javob: B
+
+9. Qaysi qatorda hamma son toq?
+A) 3, 4, 5
+B) 3, 7, 9
+C) 2, 7, 9
+Javob: B
+
+10. 0 qanday son?
+A) Juft
+B) Toq
+Javob: A
+
+11. 🍒 5 ta olchani ikkitadan juftladik. Nechtasi juftsiz qoldi?
+A) 2
+B) 1
+C) 3
+Javob: B
+
+12. 7 bilan 9 orasida qaysi juft son bor?
+A) 6
+B) 8
+C) 10
+Javob: B
+
+13. 8 dan oldingi juft son qaysi?
+A) 7
+B) 10
+C) 6
+Javob: C
+
+14. Bir xonali sonlar ichida eng katta toq son qaysi?
+A) 9
+B) 7
+C) 8
+Javob: A
+
+15. 3 + 5 ning javobi qanday son?
+A) Toq
+B) Juft
+Javob: B

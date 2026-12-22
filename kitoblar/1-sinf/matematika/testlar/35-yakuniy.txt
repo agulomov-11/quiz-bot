@@ -1,0 +1,122 @@
+Mavzu: 35. Yakuniy test 🏆
+Bo'lim: Yakuniy
+
+1. 3 + 4 = ?
+A) 6
+B) 5
+C) 7
+Javob: C
+
+2. 9 − 6 = ?
+A) 4
+B) 5
+C) 3
+Javob: C
+
+3. Qaysi belgi to'g'ri? 6 □ 9
+A) =
+B) >
+C) <
+Javob: C
+
+4. 8 + 5 = ?
+A) 13
+B) 14
+C) 12
+Javob: A
+
+5. 14 − 6 = ?
+A) 10
+B) 7
+C) 8
+Javob: C
+
+6. □ o'rnida qaysi son? 7 + □ = 12
+A) 3
+B) 5
+C) 4
+Javob: B
+
+7. (8 + 5) − 6 = ?
+A) 7
+B) 6
+C) 9
+Javob: A
+
+8. 48 da nechta o'nlik va nechta birlik bor?
+A) 8 o'nlik, 4 birlik
+B) 4 o'nlik, 8 birlik
+C) 40 o'nlik, 8 birlik
+Javob: B
+
+9. Qaysi belgi to'g'ri? 54 □ 45
+A) <
+B) =
+C) >
+Javob: C
+
+10. 40 + 30 = ?
+A) 71
+B) 70
+C) 69
+Javob: B
+
+11. 23 + 45 = ?
+A) 68
+B) 67
+C) 58
+Javob: A
+
+12. 67 − 34 = ?
+A) 23
+B) 32
+C) 33
+Javob: C
+
+13. □ o'rnida qaysi son? 56 − □ = 34
+A) 21
+B) 22
+C) 23
+Javob: B
+
+14. Zuhrada 12 ta stiker bor edi. 5 tasini berdi, keyin 3 ta oldi. Nechta bo'ldi?
+A) 8
+B) 10
+C) 7
+Javob: B
+
+15. To'rtburchakning nechta tomoni bor?
+A) 5
+B) 3
+C) 4
+Javob: C
+
+16. 20, 18, 16, □. Keyingi son qaysi?
+A) 15
+B) 14
+C) 16
+Javob: B
+
+17. 9 sm va 5 sm. Birinchisi necha santimetr uzun?
+A) 5 sm
+B) 14 sm
+C) 4 sm
+Javob: C
+
+18. 40 − 10 + 8 − 3 = ?
+A) 36
+B) 35
+C) 34
+Javob: B
+
+19. Sinfda 14 ta qiz, 15 ta o'g'il bola bor. 6 tasi kelmadi. Nechta bola keldi?
+A) 29
+B) 13
+C) 23
+Javob: C
+
+20. (40 + 20) − (10 + 5) = ?
+A) 35
+B) 46
+C) 45
+Javob: C
