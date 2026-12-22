@@ -1,25 +1,25 @@
 Mavzu: 5. Taqqoslash: katta, kichik, teng
 Bo'lim: 10 ichida
 
-1. Qayerda olma ko'p?
+1. Qayerda olma eng ko'p?
 A) 🍎🍎🍎
 B) 🍎🍎
 C) 🍎🍎🍎🍎
 Javob: C
 
-2. Qayerda shar kam?
+2. Qayerda shar eng kam?
 A) 🎈🎈🎈🎈🎈
 B) 🎈🎈
 C) 🎈🎈🎈
 Javob: B
 
-3. Qaysi son katta?
+3. Qaysi son eng katta?
 A) 3
 B) 8
 C) 5
 Javob: B
 
-4. Qaysi son kichik?
+4. Qaysi son eng kichik?
 A) 2
 B) 6
 C) 9

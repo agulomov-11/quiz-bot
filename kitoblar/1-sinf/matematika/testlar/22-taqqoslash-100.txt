@@ -1,7 +1,7 @@
 Mavzu: 22. Ikki xonali sonlarni taqqoslash
 Bo'lim: 100 ichida
 
-1. Qaysi son katta?
+1. Qaysi son eng katta?
 A) 20
 B) 50
 C) 70

@@ -1,7 +1,7 @@
 Mavzu: 30. Shakllar
 Bo'lim: Masala, shakl, o'lchov
 
-1. ⚽ To'p qaysi shaklga o'xshaydi?
+1. 🕐 Bu soat qaysi shaklga o'xshaydi?
 A) Kvadrat
 B) Doira
 C) Uchburchak
@@ -37,7 +37,7 @@ B) Doira
 C) Uchburchak
 Javob: B
 
-7. Hamma tomoni teng to'rtburchak nima deyiladi?
+7. Hamma tomoni ham, hamma burchagi ham teng to'rtburchak nima deyiladi?
 A) Kvadrat
 B) Doira
 C) Uchburchak

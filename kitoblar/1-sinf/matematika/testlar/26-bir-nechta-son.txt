@@ -25,10 +25,10 @@ B) 16
 C) 17
 Javob: C
 
-5. 6 + 9 + 4 ni qulay hisoblash uchun avval nimani qo'shamiz?
-A) 6 + 9
-B) 6 + 4
-C) 9 + 4
+5. 6 + 9 + 4 ni qulay hisoblash uchun avval qaysi sonlarni qo'shamiz?
+A) 6 va 9
+B) 6 va 4
+C) 9 va 4
 Javob: B
 
 6. 6 + 9 + 4 = ?

@@ -64,7 +64,7 @@ B) 3
 C) 4
 Javob: C
 
-12. Siniq chiziqda 3 ta kesma bor edi. Yana 2 ta uladik. Nechta bo'ldi?
+12. Siniq chiziqda 3 ta kesma bor edi. Yana 2 ta uladik. Nechta kesma bo'ldi?
 A) 4
 B) 3
 C) 5
@@ -76,13 +76,13 @@ B) 1
 C) 7
 Javob: C
 
-14. Kesma 10 sm edi. 4 sm ini o'chirdik. Necha sm qoldi?
+14. Kesma 10 sm edi. 4 sm qismini o'chirdik. Necha sm qoldi?
 A) 6
 B) 5
 C) 4
 Javob: A
 
-15. Siniq chiziqning kesmalari 2 sm, 3 sm va 4 sm. Hammasi necha sm?
+15. Siniq chiziqning kesmalari 2 sm, 3 sm va 4 sm. Uning uzunligi necha sm?
 A) 9
 B) 8
 C) 5

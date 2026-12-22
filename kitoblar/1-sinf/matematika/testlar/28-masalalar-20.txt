@@ -1,7 +1,7 @@
 Mavzu: 28. Masalalar (20 ichida)
 Bo'lim: Masala, shakl, o'lchov
 
-1. Alida 2 ta olma bor. Onasi yana 3 ta berdi. Nechta bo'ldi?
+1. Alida 2 ta olma bor edi. Onasi yana 3 ta berdi. Alida nechta olma bo'ldi?
 A) 3
 B) 7
 C) 5
@@ -13,7 +13,7 @@ B) 2
 C) 4
 Javob: C
 
-3. Shoxda 4 ta qush bor edi. Yana 5 ta uchib keldi. Nechta bo'ldi?
+3. Shoxda 4 ta qush bor edi. Yana 5 ta uchib keldi. Nechta qush bo'ldi?
 A) 8
 B) 9
 C) 11
@@ -31,13 +31,13 @@ B) 6
 C) 4
 Javob: B
 
-6. Malika 3 ta, ukasi 7 ta rasm chizdi. Hammasi nechta?
+6. Malika 3 ta, ukasi 7 ta rasm chizdi. Ular hammasi bo'lib nechta rasm chizdi?
 A) 8
 B) 10
 C) 9
 Javob: B
 
-7. Daraxtda 9 ta chumchuq bor edi. Yana 5 ta uchib keldi. Nechta bo'ldi?
+7. Daraxtda 9 ta chumchuq bor edi. Yana 5 ta uchib keldi. Nechta chumchuq bo'ldi?
 A) 14
 B) 15
 C) 13
@@ -49,7 +49,7 @@ B) 6
 C) 7
 Javob: C
 
-9. Sinfda 6 ta qiz va 8 ta o'g'il bola bor. Hammasi nechta?
+9. Sinfda 6 ta qiz va 8 ta o'g'il bola bor. Hammasi bo'lib nechta bola bor?
 A) 16
 B) 14
 C) 12
@@ -73,13 +73,13 @@ B) 7
 C) 8
 Javob: C
 
-13. Bir qutida 8 ta, ikkinchisida 5 ta to'p bor. Birinchisida nechta ko'p?
+13. Bir qutida 8 ta, ikkinchisida 5 ta to'p bor. Birinchi qutida nechta to'p ko'p?
 A) 13
 B) 3
 C) 5
 Javob: B
 
-14. Daraxtda 7 ta qush bor edi. 4 ta keldi, keyin 3 ta uchib ketdi. Nechta qoldi?
+14. Daraxtda 7 ta qush bor edi. 4 ta keldi, keyin 3 ta uchib ketdi. Nechta qush qoldi?
 A) 9
 B) 14
 C) 8

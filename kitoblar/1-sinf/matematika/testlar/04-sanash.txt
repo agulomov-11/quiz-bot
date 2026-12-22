@@ -61,13 +61,13 @@ B) 11
 C) 10
 Javob: A
 
-11. Qaysi qator to'g'ri sanalgan?
+11. Qaysi qatorda sonlar tartib bilan sanalgan?
 A) 4, 5, 6, 7
 B) 4, 6, 5, 7
 C) 7, 5, 6, 4
 Javob: A
 
-12. Qaysi qator orqaga sanalgan?
+12. Qaysi qatorda sonlar orqaga sanalgan?
 A) 9, 8, 7, 6
 B) 9, 7, 8, 6
 C) 6, 7, 8, 9

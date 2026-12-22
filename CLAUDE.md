@@ -13,5 +13,7 @@ Tuzilma va ishga tushirish: `README.md`.
 - `php -S` bir vaqtda bitta so'rovni bajaradi: uzoq ish `api.php` da qilinmaydi, `jobs` orqali `worker.php` ga beriladi.
 - `.ps1` fayllar faqat ASCII: Windows PowerShell 5.1 boshqasini noto'g'ri o'qiydi.
 - Port 8788, tunnel nomi `QuizTunnel`: yonidagi barbershop-bot (8787) bilan to'qnashmasin.
+- Savol matni: «kim» faqat odamga, hayvon va narsaga «nima» yoki «qaysi». Uch va undan ko'p narsa solishtirilsa «eng» yoziladi. Savol to'liq gap bo'lsin.
+- `kitoblar/` dagi tuzatish sinflardagi nusxalarga bot qayta yoqilganda o'tadi (`Database::refreshReady`), o'qituvchi tahrirlaganiga tegmaydi.
 - `kitoblar/` dagi testni o'zgartirsangiz, `php kitoblar/tekshir.php` ni ishga tushiring. Fayl nomini o'zgartirmang (`tests.source` shunga bog'langan).
   Darsliklarning o'zi (`kitob/`) GitHub'ga chiqmaydi: mualliflik huquqi bor.

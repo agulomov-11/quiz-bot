@@ -61,7 +61,7 @@ B) 7
 C) 9
 Javob: C
 
-11. 3 × 2 bilan qaysi biri teng?
+11. Qaysi biri 3 × 2 ga teng?
 A) 2 × 3
 B) 3 + 2
 C) 2 × 2
@@ -79,13 +79,13 @@ B) 20
 C) 22
 Javob: B
 
-14. Bitta qutida 5 ta qalam bor. 3 ta qutida nechta qalam?
+14. Bitta qutida 5 ta qalam bor. 3 ta qutida nechta qalam bor?
 A) 8
 B) 15
 C) 17
 Javob: B
 
-15. Har gulda 3 ta barg bor. 4 ta gulda nechta barg?
+15. Har bir gulda 3 ta barg bor. 4 ta gulda nechta barg bor?
 A) 7
 B) 12
 C) 10

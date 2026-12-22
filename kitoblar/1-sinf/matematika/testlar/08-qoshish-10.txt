@@ -1,13 +1,13 @@
 Mavzu: 8. Qo'shish (10 ichida)
 Bo'lim: 10 ichida
 
-1. 🍎🍎 + 🍎 Hammasi nechta?
+1. 🍎🍎 + 🍎 Hammasi bo'lib nechta olma bor?
 A) 1
 B) 3
 C) 2
 Javob: B
 
-2. 🐥🐥🐥 + 🐥🐥 Hammasi nechta?
+2. 🐥🐥🐥 + 🐥🐥 Hammasi bo'lib nechta jo'ja bor?
 A) 7
 B) 5
 C) 6

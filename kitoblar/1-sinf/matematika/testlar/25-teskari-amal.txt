@@ -20,15 +20,15 @@ C) 32
 Javob: C
 
 4. Qo'shish nima bilan tekshiriladi?
-A) Sanamasdan
+A) Taqqoslash bilan
 B) Ayirish bilan
-C) Chizib
+C) Chizish bilan
 Javob: B
 
 5. Ayirish nima bilan tekshiriladi?
 A) Qo'shish bilan
-B) Taqqoslab
-C) Chizib
+B) Taqqoslash bilan
+C) Chizish bilan
 Javob: A
 
 6. □ o'rnida qaysi son? 20 + □ = 50

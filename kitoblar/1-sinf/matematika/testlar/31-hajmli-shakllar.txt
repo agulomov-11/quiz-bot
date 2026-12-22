@@ -67,7 +67,7 @@ B) 3
 C) 7
 Javob: A
 
-12. Minorada pastda 3 ta, o'rtada 2 ta, tepada 1 ta kub bor. Hammasi nechta?
+12. Minorada pastda 3 ta, o'rtada 2 ta, tepada 1 ta kub bor. Hammasi bo'lib nechta kub bor?
 A) 5
 B) 8
 C) 6

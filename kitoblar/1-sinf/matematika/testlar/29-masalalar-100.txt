@@ -1,7 +1,7 @@
 Mavzu: 29. Masalalar (100 ichida)
 Bo'lim: Masala, shakl, o'lchov
 
-1. Bog'da 20 ta olma va 10 ta nok daraxti bor. Hammasi nechta?
+1. Bog'da 20 ta olma va 10 ta nok daraxti bor. Hammasi bo'lib nechta daraxt bor?
 A) 40
 B) 20
 C) 30
@@ -13,13 +13,13 @@ B) 50
 C) 30
 Javob: C
 
-3. Qutida 34 ta katta va 24 ta kichik mix bor. Hammasi nechta?
+3. Qutida 34 ta katta va 24 ta kichik mix bor. Hammasi bo'lib nechta mix bor?
 A) 10
 B) 48
 C) 58
 Javob: C
 
-4. Maktabda 12 ta osma va 25 ta oddiy gultuvak bor. Jami nechta?
+4. Maktabda 12 ta osma va 25 ta oddiy gultuvak bor. Hammasi bo'lib nechta gultuvak bor?
 A) 13
 B) 37
 C) 27
@@ -31,7 +31,7 @@ B) 12
 C) 13
 Javob: C
 
-6. Bog'da 48 ta dinozavr bor. 24 tasi o'txo'r, qolgani yirtqich. Yirtqichlar nechta?
+6. Rasmda 48 ta dinozavr bor. 24 tasi o'txo'r, qolgani yirtqich. Yirtqichlar nechta?
 A) 72
 B) 24
 C) 23
@@ -43,35 +43,35 @@ B) 52
 C) 51
 Javob: C
 
-8. Birinchi maktab 43 qop, ikkinchisi undan 12 qop kam yong'oq terdi. Ikkinchisi necha qop terdi?
+8. Birinchi maktab 43 qop yong'oq terdi. Ikkinchisi undan 12 qop kam terdi. Ikkinchi maktab necha qop terdi?
 A) 55
 B) 21
 C) 31
 Javob: C
 
-9. Salimda 25 ta marka bor. Karimda undan 14 ta ko'p. Karimda nechta?
+9. Salimda 25 ta marka bor. Karimda undan 14 ta ko'p. Karimda nechta marka bor?
 A) 11
 B) 39
 C) 29
 Javob: B
 
-10. Stolda 31 ta olma, 24 ta nok va 20 ta qovoq bor. Meva nechta? (Qovoq meva emas)
+10. Stolda 31 ta olma, 24 ta nok va 20 ta qovoq bor. Stolda nechta meva bor? (Qovoq meva emas)
 A) 75
 B) 54
 C) 55
 Javob: C
 
-11. Pishloq 32 tanga, tuxum 14 tanga. 50 tanga yetadimi?
+11. Pishloq 32 tanga, tuxum 14 tanga. Ikkalasini olishga 50 tanga yetadimi?
 A) Yo'q, yetmaydi
 B) Ha, yetadi
 Javob: B
 
-12. Un 21 tanga, yog' 16 tanga. 35 tanga yetadimi?
+12. Un 21 tanga, yog' 16 tanga. Ikkalasini olishga 35 tanga yetadimi?
 A) Yo'q, yetmaydi
 B) Ha, yetadi
 Javob: A
 
-13. Bo'g'irsoq 8 metr, keyin 10, 20 va 30 metr yumaladi. Hammasi necha metr?
+13. Bo'g'irsoq avval 8 metr, keyin 10, 20 va 30 metr yumaladi. Hammasi bo'lib necha metr yumaladi?
 A) 78
 B) 68
 C) 60
@@ -83,7 +83,7 @@ B) 24
 C) 29
 Javob: C
 
-15. Uch sinfda 20 tadan bola bor. 10 tasi uyga ketdi. Nechta bola qoldi?
+15. Uchta sinfda 20 tadan bola bor. 10 tasi uyga ketdi. Nechta bola qoldi?
 A) 40
 B) 50
 C) 60

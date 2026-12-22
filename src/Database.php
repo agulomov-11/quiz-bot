@@ -163,6 +163,24 @@ class Database
         });
     }
 
+    /**
+     * kitoblar/ dagi tuzatishlarni sinflarga qo'shilgan nusxalarga o'tkazadi. O'qituvchi o'zi tahrirlagan testga (version > 1) tegmaydi.
+     * version oshmaydi: test ishlab turgan bola boshlagan savollari bilan davom etadi.
+     */
+    public function refreshReady(array $tests): int
+    {
+        return $this->locked(function () use ($tests) {
+            $changed = 0;
+            foreach ($this->all('SELECT id, source, title, questions FROM tests WHERE source IS NOT NULL AND version = 1 AND deleted = 0') as $row) {
+                $t = $tests[$row['source']] ?? null;
+                if ($t !== null && ($t['title'] !== $row['title'] || self::json($t['questions']) !== $row['questions'])) {
+                    $changed += $this->run('UPDATE tests SET title = ?, questions = ? WHERE id = ?', [$t['title'], self::json($t['questions']), $row['id']])->rowCount();
+                }
+            }
+            return $changed;
+        });
+    }
+
     public function saveTest(int $id, string $title, array $questions): bool
     {
         return $this->run(

@@ -236,6 +236,18 @@ check('qo\'shilgani belgilanadi', array_keys(array_filter(array_column($do2(901,
 $do2(901, 'delete', ['test' => $h2['tests'][0]['id']]);
 check('o\'chirilganini qayta qo\'shsa bo\'ladi', count($do2(901, 'library_add', ['class' => $L, 'keys' => [$keys[0]]])['tests']) === 3);
 check('noma\'lum kalit', !$do2(901, 'library_add', ['class' => $L, 'keys' => ['../config']])['ok'] && !$do2(901, 'library_add', ['class' => $L, 'keys' => 'x'])['ok']);
+// kitobdagi tuzatish sinfdagi nusxaga o'tadi
+$rdb = new Database("{$tmp}/ready.sqlite");
+[$r1, $r2] = $rdb->tests($L);
+$rdb->saveTest($r2['id'], 'Oʻzim', $r2['questions']);
+$begun = $rdb->tests($L)[0];
+$fix = $ready;
+foreach ([$r1, $r2] as $copy) $fix[$copy['source']]['questions'][0]['q'] = 'Tuzatildi?';
+check('tuzatish faqat tahrirlanmagan testga o\'tadi', $rdb->refreshReady($fix) === 1 && $rdb->test($r1['id'])['questions'][0]['q'] === 'Tuzatildi?' && $rdb->test($r1['id'])['version'] === $begun['version'] && $rdb->test($r2['id'])['title'] === 'Oʻzim');
+check('o\'zgarish bo\'lmasa, yozilmaydi', $rdb->refreshReady($fix) === 0);
+$who = [];
+foreach ($ready as $k => $lib) foreach ($lib['questions'] as $n => $q) if (preg_match('/\bkim\b/ui', $q['q']) && preg_match('/[\x{1F400}-\x{1F43F}\x{1F980}-\x{1F9AE}]/u', $q['q'])) $who[] = "{$k} #" . ($n + 1);
+check('hayvonga «kim» deyilmaydi', $who === [], $who);
 foreach (['library', 'library_add'] as $x) check("begona sinf: {$x}", !$do2(901, $x, ['class' => $foreign, 'keys' => $keys])['ok']);
 
 // ---------- O'quv yili bali ----------

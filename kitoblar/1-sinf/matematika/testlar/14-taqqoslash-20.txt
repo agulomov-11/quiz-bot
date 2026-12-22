@@ -1,13 +1,13 @@
 Mavzu: 14. Taqqoslash (20 ichida)
 Bo'lim: 20 ichida
 
-1. Qaysi son katta?
+1. Qaysi son eng katta?
 A) 10
 B) 15
 C) 5
 Javob: B
 
-2. Qaysi son kichik?
+2. Qaysi son eng kichik?
 A) 13
 B) 20
 C) 11

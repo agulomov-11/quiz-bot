@@ -13,7 +13,7 @@ B) 6
 C) 8
 Javob: A
 
-3. 4 + 5 bilan qaysi biri teng?
+3. Qaysi biri 4 + 5 ga teng?
 A) 5 + 4
 B) 5 + 5
 C) 4 + 4

@@ -79,7 +79,7 @@ B) 11
 C) 15
 Javob: A
 
-14. Qaysi misolning javobi katta?
+14. Qaysi misolning javobi eng katta?
 A) (10 − 4) − 2
 B) 10 − (4 − 2)
 C) 10 − (4 + 2)

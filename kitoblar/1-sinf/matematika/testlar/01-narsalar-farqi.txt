@@ -1,13 +1,13 @@
 Mavzu: 1. Narsalar farqi
 Bo'lim: Boshlanish
 
-1. Qaysi biri katta?
+1. Qaysi biri eng katta?
 A) 🐭 Sichqon
 B) 🐘 Fil
 C) 🐝 Ari
 Javob: B
 
-2. Qaysi biri kichik?
+2. Qaysi biri eng kichik?
 A) 🐎 Ot
 B) 🐝 Ari
 C) 🐄 Sigir
@@ -31,13 +31,13 @@ B) ⚽ To'p
 C) ✏️ Qalam
 Javob: B
 
-6. Qaysi biri baland?
+6. Qaysi biri eng baland?
 A) 🏢 Ko'p qavatli uy
 B) 🐱 Mushuk
 C) 🚗 Mashina
 Javob: A
 
-7. Qaysi biri yengil?
+7. Qaysi biri eng yengil?
 A) Pat
 B) Tarvuz
 C) G'isht

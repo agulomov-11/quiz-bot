@@ -31,13 +31,13 @@ B) 7
 C) 9
 Javob: A
 
-6. 6 ni 3 ta orttirdik. Nechta bo'ldi?
+6. 6 ni 3 taga orttirdik. Nechta bo'ldi?
 A) 3
 B) 11
 C) 9
 Javob: C
 
-7. 9 ni 4 ta kamaytirdik. Nechta bo'ldi?
+7. 9 ni 4 taga kamaytirdik. Nechta bo'ldi?
 A) 4
 B) 6
 C) 5
@@ -55,13 +55,13 @@ B) 5
 C) 6
 Javob: C
 
-10. Alida 4 ta shar bor. Valida undan 3 ta ko'p. Valida nechta?
+10. Alida 4 ta shar bor. Valida undan 3 ta ko'p. Valida nechta shar bor?
 A) 8
 B) 1
 C) 7
 Javob: C
 
-11. Lolada 8 ta gul bor. Nozimada undan 5 ta kam. Nozimada nechta?
+11. Lolada 8 ta gul bor. Nozimada undan 5 ta kam. Nozimada nechta gul bor?
 A) 1
 B) 5
 C) 3
@@ -73,7 +73,7 @@ B) 8
 C) 2
 Javob: C
 
-13. Sariq shar 6 ta, ko'k shar 2 ta. Ko'k shar nechta kam?
+13. Sariq shar 6 ta, ko'k shar 2 ta. Ko'k shar sariq shardan nechta kam?
 A) 4
 B) 6
 C) 8

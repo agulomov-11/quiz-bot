@@ -6,19 +6,19 @@ A) 📕 Kitob
 B) ⚽ Koptok
 Javob: A
 
-2. 🐱🐶🐰 Chapdan birinchi kim?
+2. 🐱🐶🐰 Chapdan birinchi qaysi hayvon?
 A) 🐶
 B) 🐱
 C) 🐰
 Javob: B
 
-3. 🐱🐶🐰 O'ngdan birinchi kim?
+3. 🐱🐶🐰 O'ngdan birinchi qaysi hayvon?
 A) 🐶
 B) 🐱
 C) 🐰
 Javob: C
 
-4. 🐱🐶🐰 O'rtada kim turibdi?
+4. 🐱🐶🐰 O'rtada qaysi hayvon turibdi?
 A) 🐰
 B) 🐶
 C) 🐱
@@ -40,13 +40,13 @@ A) 🍇
 B) 🍎
 Javob: A
 
-8. 🚗🚌🚲🚕 Chapdan ikkinchi nima?
+8. 🚗🚌🚲🚕 Chapdan ikkinchi nima turibdi?
 A) 🚌
 B) 🚲
 C) 🚗
 Javob: A
 
-9. 🚗🚌🚲🚕 O'ngdan ikkinchi nima?
+9. 🚗🚌🚲🚕 O'ngdan ikkinchi nima turibdi?
 A) 🚲
 B) 🚌
 C) 🚕
@@ -63,13 +63,13 @@ A) Ali
 B) Vali
 Javob: B
 
-12. 🐭🐹🐰🐻🐸 Chapdan uchinchi kim?
+12. 🐭🐹🐰🐻🐸 Chapdan uchinchi qaysi hayvon?
 A) 🐰
 B) 🐹
 C) 🐻
 Javob: A
 
-13. 🐭🐹🐰🐻🐸 O'ngdan to'rtinchi kim?
+13. 🐭🐹🐰🐻🐸 O'ngdan to'rtinchi qaysi hayvon?
 A) 🐻
 B) 🐹
 C) 🐰
@@ -81,7 +81,7 @@ B) 5
 C) 4
 Javob: A
 
-15. Kvadrat uchburchakdan o'ngda, doiradan chapda. O'rtada qaysi shakl?
+15. Kvadrat uchburchakdan o'ngda, doiradan chapda. O'rtada qaysi shakl turibdi?
 A) Doira
 B) Uchburchak
 C) Kvadrat

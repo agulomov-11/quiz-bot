@@ -1,7 +1,7 @@
 Mavzu: 20. Yaxlit sonlar: 10, 20, 30...
 Bo'lim: 100 ichida
 
-1. 🔟🔟 Bu qaysi son?
+1. 🔟 va yana 🔟. Bu qaysi son?
 A) 20
 B) 2
 C) 10

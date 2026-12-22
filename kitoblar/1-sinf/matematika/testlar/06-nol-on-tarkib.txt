@@ -43,43 +43,43 @@ B) 0 va 0
 C) 1 va 1
 Javob: A
 
-8. 5 bu 2 va yana nechta?
+8. 2 ga nechta qo'shsak, 5 bo'ladi?
 A) 2
 B) 4
 C) 3
 Javob: C
 
-9. 6 bu 4 va yana nechta?
+9. 4 ga nechta qo'shsak, 6 bo'ladi?
 A) 2
 B) 3
 C) 4
 Javob: A
 
-10. 7 bu 5 va yana nechta?
+10. 5 ga nechta qo'shsak, 7 bo'ladi?
 A) 4
 B) 2
 C) 1
 Javob: B
 
-11. 8 bu 3 va yana nechta?
+11. 3 ga nechta qo'shsak, 8 bo'ladi?
 A) 3
 B) 6
 C) 5
 Javob: C
 
-12. 9 bu 6 va yana nechta?
+12. 6 ga nechta qo'shsak, 9 bo'ladi?
 A) 4
 B) 3
 C) 1
 Javob: B
 
-13. 10 bu 7 va yana nechta?
+13. 7 ga nechta qo'shsak, 10 bo'ladi?
 A) 1
 B) 4
 C) 3
 Javob: C
 
-14. 10 bu 2 va yana nechta?
+14. 2 ga nechta qo'shsak, 10 bo'ladi?
 A) 9
 B) 8
 C) 10

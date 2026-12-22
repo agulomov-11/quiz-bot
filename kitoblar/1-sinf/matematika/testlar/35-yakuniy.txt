@@ -79,7 +79,7 @@ B) 22
 C) 23
 Javob: B
 
-14. Zuhrada 12 ta stiker bor edi. 5 tasini berdi, keyin 3 ta oldi. Nechta bo'ldi?
+14. Zuhrada 12 ta stiker bor edi. 5 tasini do'stiga berdi, keyin 3 ta sotib oldi. Nechta stiker bo'ldi?
 A) 8
 B) 10
 C) 7
@@ -97,7 +97,7 @@ B) 14
 C) 16
 Javob: B
 
-17. 9 sm va 5 sm. Birinchisi necha santimetr uzun?
+17. Bir lenta 9 sm, ikkinchisi 5 sm. Birinchi lenta necha sm uzun?
 A) 5 sm
 B) 14 sm
 C) 4 sm

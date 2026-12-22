@@ -30,6 +30,13 @@ if (empty($config['admin_id'])) {
 }
 $tg->request('setMyCommands', ['commands' => [['command' => 'start', 'description' => 'Testlarni ochish']]]);
 
+try {
+    $fixed = $db->refreshReady((new Library(__DIR__ . '/kitoblar'))->all());
+    echo $fixed > 0 ? "Tayyor testlar yangilandi: {$fixed} ta\n" : '';
+} catch (Throwable $e) {
+    echo "XATO (tayyor testlar): {$e->getMessage()}\n";
+}
+
 $bot    = new QuizBot($tg, $db, $config, $data);
 $run    = bin2hex(random_bytes(8)); // worker shu belgi o'zgarsa yoki eskirsa, o'zi to'xtaydi
 $worker = null;

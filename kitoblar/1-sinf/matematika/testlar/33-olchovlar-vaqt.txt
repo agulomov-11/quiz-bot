@@ -31,13 +31,13 @@ B) Seshanba
 C) Yakshanba
 Javob: B
 
-6. Qaysi biri og'ir?
+6. Qaysi biri eng og'ir?
 A) 🐱 Mushuk
 B) 🐘 Fil
 C) 🐭 Sichqon
 Javob: B
 
-7. Qaysi biri uzun: 5 sm yoki 8 sm?
+7. Qaysi biri uzunroq: 5 sm yoki 8 sm?
 A) 8 sm
 B) Teng
 C) 5 sm
@@ -49,7 +49,7 @@ B) 3
 C) 12
 Javob: B
 
-9. Lenta 10 sm edi. 3 sm ini qirqdik. Necha sm qoldi?
+9. Lenta 10 sm edi. 3 sm qismini qirqdik. Necha sm qoldi?
 A) 7
 B) 6
 C) 13
@@ -67,13 +67,13 @@ B) 5 litr
 C) 14 litr
 Javob: A
 
-12. 11 litr ko'k va 14 litr sariq bo'yoq aralashtirildi. Necha litr bo'ldi?
+12. 11 litr ko'k va 14 litr sariq bo'yoq aralashtirildi. Necha litr bo'yoq bo'ldi?
 A) 25
 B) 3
 C) 35
 Javob: A
 
-13. Yog'och kub plastmassa kubdan og'ir, temir kub esa yog'ochdan og'ir. Qaysi biri eng yengil?
+13. Yog'och kub plastmassa kubdan og'ir, temir kub esa yog'och kubdan og'ir. Qaysi biri eng yengil?
 A) Yog'och kub
 B) Plastmassa kub
 C) Temir kub
