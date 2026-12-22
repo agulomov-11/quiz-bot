@@ -1,0 +1,92 @@
+Mavzu: 6. My school. Maktabim
+Bo'lim: Atrofimiz
+
+1. 📖 Bu inglizcha nima?
+A) book
+B) pen
+C) bag
+Javob: A
+
+2. 🖊️ Bu inglizcha nima?
+A) book
+B) ruler
+C) pen
+Javob: C
+
+3. ✏️ Bu inglizcha nima?
+A) bag
+B) pencil
+C) desk
+Javob: B
+
+4. 🎒 Bu inglizcha nima?
+A) bag
+B) book
+C) chair
+Javob: A
+
+5. 📏 Bu inglizcha nima?
+A) pen
+B) bag
+C) ruler
+Javob: C
+
+6. 🪑 Bu inglizcha nima?
+A) desk
+B) chair
+C) book
+Javob: B
+
+7. «desk» o'zbekcha nima?
+A) Parta
+B) Eshik
+C) Qalam
+Javob: A
+
+8. «school» o'zbekcha nima?
+A) Do'kon
+B) Uy
+C) Maktab
+Javob: C
+
+9. «teacher» o'zbekcha nima?
+A) Shifokor
+B) O'qituvchi
+C) Oshpaz
+Javob: B
+
+10. «rubber» o'zbekcha nima?
+A) O'chirg'ich
+B) Chizg'ich
+C) Daftar
+Javob: A
+
+11. «Open your book.» deyilsa, nima qilamiz?
+A) Kitobni yopamiz
+B) O'rnimizdan turamiz
+C) Kitobni ochamiz
+Javob: C
+
+12. «Sit down.» deyilsa, nima qilamiz?
+A) Turamiz
+B) O'tiramiz
+C) Yozamiz
+Javob: B
+
+13. «Stand up.» deyilsa, nima qilamiz?
+A) O'rnimizdan turamiz
+B) O'tiramiz
+C) Uxlaymiz
+Javob: A
+
+14. «It's a pencil.» gapi qaysi rasmga mos?
+A) 📖
+B) 🎒
+C) ✏️
+Javob: C
+
+15. Kitoblarni nimada olib yuramiz?
+A) pen
+B) bag
+C) ruler
+Javob: B

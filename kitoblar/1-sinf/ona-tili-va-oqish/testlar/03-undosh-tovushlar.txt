@@ -1,0 +1,92 @@
+Mavzu: 3. Undosh tovushlar
+Bo'lim: Tovushlar va harflar
+
+1. Qaysi biri undosh?
+A) B
+B) A
+C) I
+Javob: A
+
+2. Qaysi harf undosh tovushni bildiradi?
+A) O
+B) E
+C) M
+Javob: C
+
+3. Bulardan qaysi biri undosh emas?
+A) D
+B) U
+C) R
+Javob: B
+
+4. 🍞 «Non» so'zida nechta undosh bor?
+A) 2 ta
+B) 1 ta
+C) 3 ta
+Javob: A
+
+5. 👩 «Ona» so'zida nechta undosh bor?
+A) 2 ta
+B) 3 ta
+C) 1 ta
+Javob: C
+
+6. 🌷 «Lola» so'zida nechta undosh bor?
+A) 1 ta
+B) 2 ta
+C) 4 ta
+Javob: B
+
+7. 📖 «Kitob» so'zida nechta undosh bor?
+A) 3 ta
+B) 2 ta
+C) 4 ta
+Javob: A
+
+8. 🐝 «Ari» so'zidagi undosh qaysi?
+A) A
+B) I
+C) R
+Javob: C
+
+9. 👨 «Ota» so'zidagi undosh qaysi?
+A) O
+B) T
+C) A
+Javob: B
+
+10. Qaysi so'z undosh bilan boshlanadi?
+A) Baliq
+B) Olma
+C) Uzum
+Javob: A
+
+11. Qaysi so'z undosh bilan tugaydi?
+A) Bola
+B) Opa
+C) Maktab
+Javob: C
+
+12. Qaysi qatorda hammasi undosh?
+A) A, B, D
+B) B, D, S
+C) O, U, I
+Javob: B
+
+13. Qaysi qatorda hammasi unli?
+A) A, O, U
+B) A, M, N
+C) B, K, T
+Javob: A
+
+14. «Tosh» va «bosh» so'zlari nimasi bilan farq qiladi?
+A) Oxirgi tovushi bilan
+B) Farqi yo'q
+C) Birinchi tovushi bilan
+Javob: C
+
+15. «Tol» so'zidagi T o'rniga B qo'ysak, qaysi so'z chiqadi?
+A) Tosh
+B) Bol
+C) Olma
+Javob: B

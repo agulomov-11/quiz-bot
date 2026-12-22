@@ -1,0 +1,92 @@
+Mavzu: 4. Bo'g'in
+Bo'lim: So'z
+
+1. So'zda nechta unli bo'lsa, nechta bo'g'in bo'ladi?
+A) Bitta kam
+B) Shuncha
+C) Bitta ko'p
+Javob: B
+
+2. 🍞 «non» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: A
+
+3. 🍎 «olma» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 3 ta
+C) 2 ta
+Javob: C
+
+4. 🏫 «maktab» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: B
+
+5. 🌹 «gul» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: A
+
+6. 🦋 «kapalak» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: C
+
+7. 🐇 «quyon» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: B
+
+8. 🧒 «bolalar» so'zida nechta bo'g'in bor?
+A) 3 ta
+B) 1 ta
+C) 2 ta
+Javob: A
+
+9. 🏠 «uy» so'zida nechta bo'g'in bor?
+A) 2 ta
+B) 3 ta
+C) 1 ta
+Javob: C
+
+10. 🍉 «tarvuz» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: B
+
+11. 👩‍🏫 «o'qituvchi» so'zida nechta bo'g'in bor?
+A) 4 ta
+B) 1 ta
+C) 2 ta
+Javob: A
+
+12. «Kitob» so'zi bo'g'inlarga qanday bo'linadi?
+A) Kit-ob
+B) K-itob
+C) Ki-tob
+Javob: C
+
+13. «Daftar» so'zi bo'g'inlarga qanday bo'linadi?
+A) Da-ftar
+B) Daf-tar
+C) Daft-ar
+Javob: B
+
+14. Bo'g'inlardan so'z tuzamiz: lo + la. Qaysi so'z chiqdi?
+A) Lola
+B) Bola
+C) Olma
+Javob: A
+
+15. Bo'g'inlardan so'z tuzamiz: bo + la + lar. Qaysi so'z chiqdi?
+A) Bola
+B) Lolalar
+C) Bolalar
+Javob: C

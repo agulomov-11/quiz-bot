@@ -120,7 +120,6 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .week .none i { background: var(--go-bg); }
 .pickfan { display: flex; align-items: center; gap: 12px; }
 .pickfan label { flex: 1; margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
-.pickfan select { min-height: 36px; margin: 0; padding: 0; border: 0; background: var(--card); color: var(--ink); font-weight: 700; font-size: 18px; }
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); }
 .seg button { min-height: 44px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--muted); font-weight: 600; font-size: 15px; }
 .seg [aria-pressed="true"] { background: var(--go-bg); color: var(--go-ink); }
@@ -188,6 +187,17 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 dialog { width: calc(100% - 32px); max-width: 420px; padding: 20px; border: 0; border-radius: 22px; background: var(--card); color: var(--ink); }
 dialog::backdrop { background: rgba(29, 43, 83, .5); }
 dialog p { font-weight: 700; overflow-wrap: anywhere; }
+/* Tanlash oynasi pastdan chiqadi. Telefonning o'z ro'yxati (select) ilovaga mos emas */
+dialog.sheet { width: 100%; max-width: 560px; max-height: 80vh; margin: auto auto 0; padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; animation: rise .28s ease-out; }
+dialog.sheet::before { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto 10px; border-radius: 9px; background: var(--off); }
+dialog.sheet h2 { margin: 0 8px 8px; }
+@keyframes rise { from { transform: translateY(100%); } }
+.choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 6px 12px; border: 0; border-radius: 18px; background: none; text-align: left; font-size: 18px; font-weight: 600; }
+.choice > span:last-of-type { flex: 1; min-width: 0; }
+.choice[aria-pressed="true"] { background: var(--go-bg); color: var(--go-ink); }
+.picker { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; padding: 10px 12px; margin-top: 5px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); text-align: left; font-size: 17px; }
+.picker b { color: var(--muted); }
+.pickfan .picker { min-height: 36px; margin: 0; padding: 0; border: 0; font-weight: 700; font-size: 18px; color: var(--ink); }
 a.btn { color: inherit; text-decoration: none; line-height: 28px; }
 
 /* Formalar */
@@ -313,6 +323,23 @@ function popup(...nodes) {
   box.showModal();
   return box;
 }
+/** Ro'yxatdan tanlash tugmasi: list = [[qiymat, matn], ...], tanlangani .value da. images: matn oldidagi belgilar (fanlar uchun) */
+function picker(heading, list, value, onpick, images) {
+  const b = el('button', { class: 'picker', value: String(value), 'aria-haspopup': 'dialog', onclick: () => {
+    const box = popup(el('h2', {}, heading), ...list.map(([v, text]) => el('button', { class: 'choice', 'aria-pressed': String(String(v) === b.value), onclick: () => {
+      box.close();
+      if (String(v) === b.value) return;
+      b.value = String(v);
+      paint();
+      if (onpick) onpick(b.value);
+    } }, images && pic(v || 'all', true), el('span', {}, text), String(v) === b.value && el('b', { 'aria-hidden': 'true' }, '✓'))));
+    box.classList.add('sheet');
+    box.onclick = e => { if (e.target === box && e.clientY < box.getBoundingClientRect().top) box.close(); }; // tashqarisi bosilsa yopiladi
+  } });
+  const paint = () => b.replaceChildren(el('span', {}, (list.find(([v]) => String(v) === b.value) || list[0])[1]), el('b', { 'aria-hidden': 'true' }, '▾'));
+  paint();
+  return b;
+}
 function ask(text, yes) {
   const box = popup(el('p', {}, text), el('div', { class: 'pair' }, btn("Yo'q", () => box.close()), btn('Ha', () => { box.close(); yes(); }, 'main')));
 }
@@ -425,10 +452,11 @@ function subjectCards(foot, emptyOpen) {
       el('span', {}, pic(s.id), el('span', {}, el('b', {}, s.name), el('small', {}, LOOK[s.id][1]), el('span', { class: 'tag' }, list.length ? list.length + ' ta test' : emptyOpen ? "Test yo'q" : 'Tez orada'))),
       (list.length > 0 || emptyOpen) && el('span', {}, el('span', {}, foot(list)), el('b', {}, '›')));
   };
-  const first = home.subjects.filter(s => s.id === 'boshlangich'), core = ['matematika', 'ona-tili-va-oqish', 'ingliz-tili'];
-  const rest = home.subjects.filter(s => s.id !== 'boshlangich' && (core.includes(s.id) || home.tests.some(t => t.subject === s.id)));
+  const first = home.subjects.filter(s => s.id === 'boshlangich'), rest = shownSubjects().filter(s => s.id !== 'boshlangich');
   return [el('h2', {}, 'Fanlar'), ...rest.map(card), el('h2', {}, "Boshlang'ich bilimlar"), ...first.map(card)];
 }
+/** Asosiy fanlar doim, qolganlari testi bo'lsagina ko'rinadi */
+const shownSubjects = () => home.subjects.filter(s => ['boshlangich', 'matematika', 'ona-tili-va-oqish', 'ingliz-tili'].includes(s.id) || home.tests.some(t => t.subject === s.id));
 const goSubject = id => open(async () => { home = await call('load'); return () => subjectPage(id); }, to('Fanlar', goHome));
 const subjectPage = id => home.role === 'teacher' ? teacherSubject(id) : childSubject(id);
 
@@ -610,15 +638,14 @@ function rating() {
   }, to('Asosiy', goHome));
 }
 function ratingTable(rows, back) {
-  const pick = el('select', { onchange: () => { rate.subject = pick.value; rating(); } }, el('option', { value: '' }, 'Hamma fanlar'), home.subjects.map(s => el('option', { value: s.id }, s.name)));
-  pick.value = rate.subject;
+  const pick = picker('Fanni tanlang', [['', 'Hamma fanlar'], ...shownSubjects().map(s => [s.id, s.name])], rate.subject, v => { rate.subject = v; rating(); }, true);
   const mine = rows.find(r => r.me), metal = ['#eab308', '#94a3b8', '#c2703d'];
   const step = i => rows[i] ? el('div', { class: 'p' + (i + 1) + (rows[i].me ? ' me' : '') }, i === 0 && el('span', { 'aria-hidden': 'true' }, '👑'), Object.assign(face(rows[i].name), {}), el('small', {}, rows[i].name),
     el('b', {}, String(rows[i].points)), el('span', { class: 'tag' }, rows[i].place + "-o'rin")) : el('span');
   const stand = el('div', { class: 'podium' }, step(1), step(0), step(2));
   [1, 0, 2].forEach((n, k) => { const f = stand.children[k].querySelector('.face'); if (f) f.style.setProperty('--m', metal[n]); });
   page('cup', back, title('Reyting', rate.class.name),
-    el('div', { class: 'card pickfan' }, pic(rate.subject || 'all', true), el('label', {}, 'Fan', pick)),
+    el('div', { class: 'card pickfan' }, pic(rate.subject || 'all', true), el('div', { style: 'flex:1' }, el('span', { class: 'muted' }, 'Fan'), pick)),
     el('div', { class: 'seg' }, [['day', 'Bugun'], ['week', 'Hafta'], ['month', 'Oy'], ['all', 'Umumiy']].map(([id, text]) =>
       el('button', { 'aria-pressed': String(rate.period === id), onclick: () => { rate.period = id; rating(); } }, text))),
     home.role === 'child' && el('div', { class: 'card' }, mine ? el('b', {}, `Sen ${mine.place}-o'rindasan: ${mine.points} ball 🎯`) : 'Bu yerda hali test yechmagansan.'),
@@ -765,13 +792,12 @@ async function shrink(f) {
 }
 
 function aiForm(subject) {
-  const choose = (list, value) => { const s = el('select', {}, list.map(([v, t]) => el('option', { value: v }, t))); s.value = value; return s; };
   const memory = (() => { try { return JSON.parse(localStorage.getItem('ai')) || {}; } catch (e) { return {}; } })();
   const topic = el('textarea', { rows: 4, maxlength: 20000, placeholder: "Masalan: 20 ichida qo'shish va ayirish" });
   const file = el('input', { type: 'file', accept: 'image/*,.pdf,.docx,.txt,.xlsx' });
-  const grade = choose(Array.from({ length: 11 }, (_, i) => [i + 1, i + 1 + '-sinf']), memory.grade || 1);
-  const count = choose([5, 10, 15, 20, 30].map(n => [n, n + ' ta']), memory.count || 10);
-  const language = choose([['uz', "O'zbek"], ['ru', 'Rus'], ['en', 'Ingliz']], memory.language || 'uz');
+  const grade = picker('Sinf', Array.from({ length: 11 }, (_, i) => [i + 1, i + 1 + '-sinf']), memory.grade || 1);
+  const count = picker('Savollar soni', [5, 10, 15, 20, 30].map(n => [n, n + ' ta']), memory.count || 10);
+  const language = picker('Til', [['uz', "O'zbek"], ['ru', 'Rus'], ['en', 'Ingliz']], memory.language || 'uz');
   const go = btn('✨ Test tuzish', () => act(go, async live => {
     const p = { class: home.class.id, subject, topic: topic.value, grade: +grade.value, count: +count.value, language: language.value };
     if (file.files[0]) p.file = await readFile(file.files[0]);
@@ -830,8 +856,7 @@ function editTest(test, message) {
   const t = JSON.parse(JSON.stringify(test));
   const changed = () => { dirty = true; };
   const title = el('input', { maxlength: 80, value: t.title, oninput: changed });
-  const subject = el('select', { onchange: changed }, home.subjects.map(s => el('option', { value: s.id }, s.name)));
-  subject.value = t.subject;
+  const subject = picker('Fanni tanlang', home.subjects.map(s => [s.id, s.name]), t.subject, changed, true);
   const list = el('div');
   const draw = () => list.replaceChildren(...t.questions.map((q, n) => {
     const card = el('div', { class: 'card' + (q.c === null ? ' need' : '') });

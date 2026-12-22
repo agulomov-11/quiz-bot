@@ -1,0 +1,92 @@
+Mavzu: 12. O'qiymiz va tushunamiz
+Bo'lim: Gap va matn
+
+1. Lolaning mushugi bor. Uning ismi Momiq. Momiq sutni yaxshi ko'radi. Lolaning nimasi bor?
+A) Mushugi
+B) Iti
+C) Quyoni
+Javob: A
+
+2. Lolaning mushugi bor. Uning ismi Momiq. Momiq sutni yaxshi ko'radi. Mushukning laqabi nima?
+A) Lola
+B) Olapar
+C) Momiq
+Javob: C
+
+3. Lolaning mushugi bor. Uning ismi Momiq. Momiq sutni yaxshi ko'radi. Momiq nimani yaxshi ko'radi?
+A) Sabzini
+B) Sutni
+C) Nonni
+Javob: B
+
+4. Bahor keldi. Kunlar isidi. Bolalar bog'ga gul ekdi. Qaysi fasl keldi?
+A) Bahor
+B) Kuz
+C) Qish
+Javob: A
+
+5. Bahor keldi. Kunlar isidi. Bolalar bog'ga gul ekdi. Bolalar nima ekdi?
+A) Kartoshka
+B) Bug'doy
+C) Gul
+Javob: C
+
+6. Bahor keldi. Kunlar isidi. Bolalar bog'ga gul ekdi. Gul qayerga ekildi?
+A) Sinfga
+B) Bog'ga
+C) Ko'chaga
+Javob: B
+
+7. Anvar yo'lda pul topib oldi. U pulni egasiga qaytardi. Buvi Anvarga rahmat aytdi. Anvar nima topib oldi?
+A) Pul
+B) Kitob
+C) Kalit
+Javob: A
+
+8. Anvar yo'lda pul topib oldi. U pulni egasiga qaytardi. Buvi Anvarga rahmat aytdi. Anvar pulni nima qildi?
+A) Yashirib qo'ydi
+B) Muzqaymoq oldi
+C) Egasiga qaytardi
+Javob: C
+
+9. Anvar yo'lda pul topib oldi. U pulni egasiga qaytardi. Buvi Anvarga rahmat aytdi. Anvar qanday bola?
+A) Dangasa
+B) Halol
+C) Qo'rqoq
+Javob: B
+
+10. Quyon va toshbaqa poyga o'ynadi. Quyon yo'lda uxlab qoldi. Toshbaqa to'xtamay yurib, birinchi keldi. Yo'lda qaysi hayvon uxlab qoldi?
+A) Quyon
+B) Toshbaqa
+C) Tulki
+Javob: A
+
+11. Quyon va toshbaqa poyga o'ynadi. Quyon yo'lda uxlab qoldi. Toshbaqa to'xtamay yurib, birinchi keldi. Marraga qaysi hayvon birinchi keldi?
+A) Quyon
+B) Kirpi
+C) Toshbaqa
+Javob: C
+
+12. Quyon va toshbaqa poyga o'ynadi. Quyon yo'lda uxlab qoldi. Toshbaqa to'xtamay yurib, birinchi keldi. Bu hikoya nimani o'rgatadi?
+A) Ko'p uxlashni
+B) Harakatdan to'xtamaslikni
+C) Sekin gapirishni
+Javob: B
+
+13. Bugun yakshanba. Butun oila uyda. Onam palov pishirdi, men dasturxon yozdim. Bugun qaysi kun?
+A) Yakshanba
+B) Dushanba
+C) Juma
+Javob: A
+
+14. Bugun yakshanba. Butun oila uyda. Onam palov pishirdi, men dasturxon yozdim. Onam nima pishirdi?
+A) Sho'rva
+B) Somsa
+C) Palov
+Javob: C
+
+15. Bugun yakshanba. Butun oila uyda. Onam palov pishirdi, men dasturxon yozdim. Men nima qildim?
+A) Palov pishirdim
+B) Dasturxon yozdim
+C) Uxladim
+Javob: B

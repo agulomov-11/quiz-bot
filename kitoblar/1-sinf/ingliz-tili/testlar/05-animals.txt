@@ -1,0 +1,92 @@
+Mavzu: 5. Animals. Hayvonlar
+Bo'lim: Atrofimiz
+
+1. 🐱 Bu inglizcha nima?
+A) dog
+B) bird
+C) cat
+Javob: C
+
+2. 🐶 Bu inglizcha nima?
+A) cat
+B) dog
+C) fish
+Javob: B
+
+3. 🐟 Bu inglizcha nima?
+A) fish
+B) bird
+C) cow
+Javob: A
+
+4. 🐦 Bu inglizcha nima?
+A) fish
+B) dog
+C) bird
+Javob: C
+
+5. 🐄 Bu inglizcha nima?
+A) horse
+B) cow
+C) cat
+Javob: B
+
+6. 🐎 Bu inglizcha nima?
+A) horse
+B) cow
+C) duck
+Javob: A
+
+7. 🐇 Bu inglizcha nima?
+A) lion
+B) fish
+C) rabbit
+Javob: C
+
+8. 🦆 Bu inglizcha nima?
+A) dog
+B) duck
+C) rabbit
+Javob: B
+
+9. 🦁 Bu inglizcha nima?
+A) lion
+B) monkey
+C) cow
+Javob: A
+
+10. 🐒 Bu inglizcha nima?
+A) elephant
+B) bird
+C) monkey
+Javob: C
+
+11. 🐘 Bu inglizcha nima?
+A) rabbit
+B) elephant
+C) lion
+Javob: B
+
+12. Qaysi biri ucha oladi?
+A) bird
+B) dog
+C) cow
+Javob: A
+
+13. Qaysi biri suvda yashaydi?
+A) cat
+B) horse
+C) fish
+Javob: C
+
+14. «It's a big elephant.» gapi qaysi rasmga mos?
+A) 🐭
+B) 🐘
+C) 🐱
+Javob: B
+
+15. Mushuk inglizcha qanday «gapiradi»?
+A) meow
+B) moo
+C) quack
+Javob: A

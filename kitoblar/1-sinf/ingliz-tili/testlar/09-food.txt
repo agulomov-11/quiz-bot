@@ -1,0 +1,92 @@
+Mavzu: 9. Food. Ovqatlar
+Bo'lim: O'zim haqimda
+
+1. 🍎 Bu inglizcha nima?
+A) apple
+B) banana
+C) milk
+Javob: A
+
+2. 🍌 Bu inglizcha nima?
+A) apple
+B) bread
+C) banana
+Javob: C
+
+3. 🍊 Bu inglizcha nima?
+A) egg
+B) orange
+C) apple
+Javob: B
+
+4. 🍞 Bu inglizcha nima?
+A) bread
+B) milk
+C) cake
+Javob: A
+
+5. 🥛 Bu inglizcha nima?
+A) water
+B) bread
+C) milk
+Javob: C
+
+6. 🥚 Bu inglizcha nima?
+A) cake
+B) egg
+C) orange
+Javob: B
+
+7. 🎂 Bu inglizcha nima?
+A) cake
+B) bread
+C) egg
+Javob: A
+
+8. 🍦 Bu inglizcha nima?
+A) milk
+B) apple
+C) ice cream
+Javob: C
+
+9. 🥕 Bu inglizcha nima?
+A) tomato
+B) carrot
+C) banana
+Javob: B
+
+10. 🍅 Bu inglizcha nima?
+A) tomato
+B) carrot
+C) orange
+Javob: A
+
+11. «water» o'zbekcha nima?
+A) Sut
+B) Choy
+C) Suv
+Javob: C
+
+12. «I like apples.» o'zbekcha nima?
+A) Men olmani yoqtirmayman.
+B) Men olmani yaxshi ko'raman.
+C) Men bananni yaxshi ko'raman.
+Javob: B
+
+13. «I don't like milk.» o'zbekcha nima?
+A) Men sutni yoqtirmayman.
+B) Men sutni yaxshi ko'raman.
+C) Men suvni yoqtirmayman.
+Javob: A
+
+14. Qaysi birini ichamiz?
+A) bread
+B) cake
+C) milk
+Javob: C
+
+15. «Do you like bananas?» savoliga qaysi javob mos?
+A) I'm seven.
+B) Yes, I do.
+C) It's a dog.
+Javob: B

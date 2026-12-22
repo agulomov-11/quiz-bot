@@ -1,0 +1,92 @@
+Mavzu: 8. Qanday?
+Bo'lim: So'z
+
+1. Qaysi so'z «qanday?» so'rog'iga javob bo'ladi?
+A) Keldi
+B) Kitob
+C) Shirin
+Javob: C
+
+2. 🍋 Limon qanday?
+A) Shirin
+B) Nordon
+C) Issiq
+Javob: B
+
+3. 🍯 Asal qanday?
+A) Shirin
+B) Sho'r
+C) Achchiq
+Javob: A
+
+4. 🧊 Muz qanday?
+A) Issiq
+B) Yumshoq
+C) Sovuq
+Javob: C
+
+5. 🐘 Fil qanday?
+A) Kichkina
+B) Katta
+C) Yengil
+Javob: B
+
+6. 🐜 Chumoli qanday?
+A) Kichkina
+B) Katta
+C) Og'ir
+Javob: A
+
+7. 🔥 Olov qanday?
+A) Sovuq
+B) Ho'l
+C) Issiq
+Javob: C
+
+8. 🪨 Tosh qanday?
+A) Yumshoq
+B) Qattiq
+C) Shirin
+Javob: B
+
+9. 🧂 Tuz qanday?
+A) Sho'r
+B) Shirin
+C) Nordon
+Javob: A
+
+10. Qaysi so'z rangni bildiradi?
+A) Katta
+B) Shirin
+C) Yashil
+Javob: C
+
+11. Qaysi so'z shaklni bildiradi?
+A) Qizil
+B) Dumaloq
+C) Achchiq
+Javob: B
+
+12. Qaysi so'z ta'mni bildiradi?
+A) Achchiq
+B) Ko'k
+C) Uzun
+Javob: A
+
+13. Gapga mos so'zni toping: Osmonda ... quyosh porlaydi.
+A) nordon
+B) ho'l
+C) yorqin
+Javob: C
+
+14. Gapga mos so'zni toping: Qishda ... qor yog'adi.
+A) yashil
+B) oq
+C) issiq
+Javob: B
+
+15. Qaysi so'z belgini bildirmaydi?
+A) Yugurdi
+B) Baland
+C) Chiroyli
+Javob: A

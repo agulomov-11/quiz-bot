@@ -1,0 +1,92 @@
+Mavzu: 2. Unli tovushlar
+Bo'lim: Tovushlar va harflar
+
+1. Qaysi biri unli?
+A) B
+B) T
+C) A
+Javob: C
+
+2. Qaysi harf unli tovushni bildiradi?
+A) K
+B) O
+C) M
+Javob: B
+
+3. Bulardan qaysi biri unli emas?
+A) S
+B) I
+C) U
+Javob: A
+
+4. Unli tovushni cho'zib kuylasa bo'ladimi?
+A) Yo'q, bo'lmaydi
+B) Faqat qishda
+C) Ha, bo'ladi
+Javob: C
+
+5. 🏠 «Uy» so'zida qaysi unli bor?
+A) A
+B) U
+C) O
+Javob: B
+
+6. 🍞 «Non» so'zida qaysi unli bor?
+A) O
+B) I
+C) E
+Javob: A
+
+7. 🌹 «Gul» so'zida qaysi unli bor?
+A) O
+B) A
+C) U
+Javob: C
+
+8. 🐕 «It» so'zida qaysi unli bor?
+A) E
+B) I
+C) A
+Javob: B
+
+9. 🌊 «Dengiz» so'zida qaysi unlilar bor?
+A) E va I
+B) A va O
+C) U va A
+Javob: A
+
+10. 👩 «Ona» so'zida nechta unli bor?
+A) 1 ta
+B) 3 ta
+C) 2 ta
+Javob: C
+
+11. 🍚 «Osh» so'zida nechta unli bor?
+A) 2 ta
+B) 1 ta
+C) 3 ta
+Javob: B
+
+12. 🦋 «Kapalak» so'zida nechta unli bor?
+A) 3 ta
+B) 2 ta
+C) 4 ta
+Javob: A
+
+13. Qaysi so'z unli bilan boshlanadi?
+A) Baliq
+B) Fil
+C) Ari
+Javob: C
+
+14. Qaysi so'z unli bilan tugaydi?
+A) Kitob
+B) Lola
+C) Daftar
+Javob: B
+
+15. O'zbek tilida nechta unli tovush bor?
+A) 6 ta
+B) 3 ta
+C) 10 ta
+Javob: A

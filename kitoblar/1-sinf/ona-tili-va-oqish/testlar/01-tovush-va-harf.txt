@@ -1,0 +1,92 @@
+Mavzu: 1. Tovush va harf
+Bo'lim: Tovushlar va harflar
+
+1. Nimani eshitamiz va aytamiz?
+A) Harfni
+B) Tovushni
+C) Rasmni
+Javob: B
+
+2. Nimani ko'ramiz va yozamiz?
+A) Harfni
+B) Tovushni
+C) Ovozni
+Javob: A
+
+3. 🍎 «olma» so'zi qaysi harf bilan boshlanadi?
+A) A
+B) L
+C) O
+Javob: C
+
+4. 📖 «kitob» so'zi qaysi harf bilan boshlanadi?
+A) B
+B) K
+C) T
+Javob: B
+
+5. 🐟 «baliq» so'zi qaysi harf bilan boshlanadi?
+A) B
+B) Q
+C) L
+Javob: A
+
+6. 🌷 «lola» so'zi qaysi harf bilan boshlanadi?
+A) O
+B) A
+C) L
+Javob: C
+
+7. 🍇 «uzum» so'zi qaysi harf bilan boshlanadi?
+A) Z
+B) U
+C) M
+Javob: B
+
+8. 🥕 «sabzi» so'zi qaysi harf bilan boshlanadi?
+A) S
+B) Z
+C) B
+Javob: A
+
+9. 🍞 «non» so'zi qaysi harf bilan tugaydi?
+A) O
+B) M
+C) N
+Javob: C
+
+10. 🏫 «maktab» so'zi qaysi harf bilan tugaydi?
+A) M
+B) B
+C) T
+Javob: B
+
+11. 🌳 «daraxt» so'zi qaysi harf bilan tugaydi?
+A) T
+B) D
+C) R
+Javob: A
+
+12. 🚪 «eshik» so'zi qaysi harf bilan tugaydi?
+A) E
+B) I
+C) K
+Javob: C
+
+13. Qaysi so'z M harfi bilan boshlanadi?
+A) Kuchuk
+B) Mushuk
+C) Tovuq
+Javob: B
+
+14. Qaysi so'z A harfi bilan boshlanadi?
+A) Anor
+B) Nok
+C) Uzum
+Javob: A
+
+15. Qaysi so'z R harfi bilan tugaydi?
+A) Rasm
+B) Olma
+C) Anor
+Javob: C

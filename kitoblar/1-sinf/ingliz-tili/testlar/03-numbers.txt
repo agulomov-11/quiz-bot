@@ -1,0 +1,92 @@
+Mavzu: 3. Numbers 1-10. Sonlar
+Bo'lim: Tanishuv
+
+1. «one» o'zbekcha nima?
+A) 1
+B) 2
+C) 3
+Javob: A
+
+2. «two» o'zbekcha nima?
+A) 1
+B) 10
+C) 2
+Javob: C
+
+3. «three» o'zbekcha nima?
+A) 8
+B) 3
+C) 5
+Javob: B
+
+4. «five» o'zbekcha nima?
+A) 5
+B) 4
+C) 9
+Javob: A
+
+5. «eight» o'zbekcha nima?
+A) 3
+B) 6
+C) 8
+Javob: C
+
+6. «ten» o'zbekcha nima?
+A) 2
+B) 10
+C) 7
+Javob: B
+
+7. 4 inglizcha qanday aytiladi?
+A) four
+B) five
+C) one
+Javob: A
+
+8. 6 inglizcha qanday aytiladi?
+A) seven
+B) ten
+C) six
+Javob: C
+
+9. 7 inglizcha qanday aytiladi?
+A) six
+B) seven
+C) nine
+Javob: B
+
+10. 9 inglizcha qanday aytiladi?
+A) nine
+B) five
+C) one
+Javob: A
+
+11. 🍎🍎🍎 How many apples?
+A) two
+B) four
+C) three
+Javob: C
+
+12. ⭐⭐⭐⭐⭐ How many stars?
+A) four
+B) five
+C) six
+Javob: B
+
+13. One, two, ... Keyin qaysi son keladi?
+A) three
+B) four
+C) ten
+Javob: A
+
+14. Eight, nine, ... Keyin qaysi son keladi?
+A) seven
+B) one
+C) ten
+Javob: C
+
+15. «How many?» nimani so'raydi?
+A) Rangini
+B) Nechtaligini
+C) Ismini
+Javob: B

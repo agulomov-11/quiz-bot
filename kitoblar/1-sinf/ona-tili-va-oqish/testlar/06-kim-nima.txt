@@ -1,0 +1,92 @@
+Mavzu: 6. Kim? Nima?
+Bo'lim: So'z
+
+1. «O'qituvchi» so'ziga qaysi so'roq beriladi?
+A) Kim?
+B) Nima?
+C) Qanday?
+Javob: A
+
+2. «Kitob» so'ziga qaysi so'roq beriladi?
+A) Kim?
+B) Qachon?
+C) Nima?
+Javob: C
+
+3. «Shifokor» so'ziga qaysi so'roq beriladi?
+A) Nima?
+B) Kim?
+C) Qayerda?
+Javob: B
+
+4. «Mushuk» so'ziga qaysi so'roq beriladi?
+A) Nima?
+B) Kim?
+C) Qanday?
+Javob: A
+
+5. «Buvi» so'ziga qaysi so'roq beriladi?
+A) Nima?
+B) Nechta?
+C) Kim?
+Javob: C
+
+6. «Daraxt» so'ziga qaysi so'roq beriladi?
+A) Kim?
+B) Nima?
+C) Qachon?
+Javob: B
+
+7. Qaysi so'z «kim?» so'rog'iga javob bo'ladi?
+A) Haydovchi
+B) Mashina
+C) Yo'l
+Javob: A
+
+8. Qaysi so'z «nima?» so'rog'iga javob bo'ladi?
+A) Opa
+B) Bola
+C) Stol
+Javob: C
+
+9. Bemorni davolaydi. Bu kim?
+A) Oshpaz
+B) Shifokor
+C) O'qituvchi
+Javob: B
+
+10. Mazali ovqat pishiradi. Bu kim?
+A) Oshpaz
+B) Haydovchi
+C) Quruvchi
+Javob: A
+
+11. Uning ichida rasm va hikoyalar bor, uni o'qiymiz. Bu nima?
+A) Stul
+B) Koptok
+C) Kitob
+Javob: C
+
+12. Otaning onasi kim?
+A) Opa
+B) Buvi
+C) Xola
+Javob: B
+
+13. Qaysi qatorda hammasi «kim?» so'rog'iga javob bo'ladi?
+A) Ota, ona, aka
+B) Ota, stol, gul
+C) Kitob, daftar, qalam
+Javob: A
+
+14. Qaysi so'z ortiqcha: olma, nok, uzum, stol?
+A) Nok
+B) Uzum
+C) Stol
+Javob: C
+
+15. Qaysi so'z ortiqcha: opa, uka, singil, qalam?
+A) Uka
+B) Qalam
+C) Opa
+Javob: B

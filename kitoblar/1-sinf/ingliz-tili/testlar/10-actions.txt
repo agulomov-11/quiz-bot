@@ -1,0 +1,92 @@
+Mavzu: 10. Actions. Harakatlar
+Bo'lim: O'zim haqimda
+
+1. «run» o'zbekcha nima?
+A) Uxlamoq
+B) Yugurmoq
+C) Yozmoq
+Javob: B
+
+2. «jump» o'zbekcha nima?
+A) Sakramoq
+B) Yugurmoq
+C) Suzmoq
+Javob: A
+
+3. «swim» o'zbekcha nima?
+A) Uchmoq
+B) O'qimoq
+C) Suzmoq
+Javob: C
+
+4. «sing» o'zbekcha nima?
+A) Chizmoq
+B) Kuylamoq
+C) Yemoq
+Javob: B
+
+5. «read» o'zbekcha nima?
+A) O'qimoq
+B) Yozmoq
+C) Yugurmoq
+Javob: A
+
+6. «write» o'zbekcha nima?
+A) O'qimoq
+B) Sakramoq
+C) Yozmoq
+Javob: C
+
+7. «sleep» o'zbekcha nima?
+A) O'ynamoq
+B) Uxlamoq
+C) Ichmoq
+Javob: B
+
+8. «dance» o'zbekcha nima?
+A) Raqsga tushmoq
+B) Kuylamoq
+C) Uxlamoq
+Javob: A
+
+9. Baliq nima qila oladi?
+A) read
+B) sing
+C) swim
+Javob: C
+
+10. Qush nima qila oladi?
+A) write
+B) fly
+C) read
+Javob: B
+
+11. «I can jump.» o'zbekcha nima?
+A) Men sakray olaman.
+B) Men suza olaman.
+C) Men sakray olmayman.
+Javob: A
+
+12. «Can you swim?» savoliga qaysi javob mos?
+A) It's green.
+B) I'm Lola.
+C) Yes, I can.
+Javob: C
+
+13. «Let's play!» o'zbekcha nima?
+A) Kel, uxlaymiz!
+B) Kel, o'ynaymiz!
+C) Kel, o'qiymiz!
+Javob: B
+
+14. Kitob bilan nima qilamiz?
+A) read
+B) swim
+C) fly
+Javob: A
+
+15. Qalam bilan nima qilamiz?
+A) eat
+B) run
+C) write
+Javob: C

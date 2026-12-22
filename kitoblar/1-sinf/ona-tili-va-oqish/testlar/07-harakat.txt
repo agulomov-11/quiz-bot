@@ -1,0 +1,92 @@
+Mavzu: 7. Nima qildi?
+Bo'lim: So'z
+
+1. Qaysi so'z harakatni bildiradi?
+A) Qizil
+B) Yugurdi
+C) Stol
+Javob: B
+
+2. Qaysi so'z «nima qildi?» so'rog'iga javob bo'ladi?
+A) Yozdi
+B) Daftar
+C) Katta
+Javob: A
+
+3. 📖 Bola kitobni nima qildi?
+A) Yedi
+B) Ichdi
+C) O'qidi
+Javob: C
+
+4. 🍞 Bola nonni nima qildi?
+A) O'qidi
+B) Yedi
+C) Kiydi
+Javob: B
+
+5. 🥛 Bola sutni nima qildi?
+A) Ichdi
+B) Yozdi
+C) Chizdi
+Javob: A
+
+6. 🎵 Lola qo'shiqni nima qildi?
+A) Yedi
+B) Kiydi
+C) Kuyladi
+Javob: C
+
+7. 🐦 Qush nima qiladi?
+A) O'qiydi
+B) Uchadi
+C) Yozadi
+Javob: B
+
+8. 🐟 Baliq nima qiladi?
+A) Suzadi
+B) Uchadi
+C) Kuylaydi
+Javob: A
+
+9. Shifokor nima qiladi?
+A) Uchadi
+B) Suzadi
+C) Davolaydi
+Javob: C
+
+10. O'quvchi maktabda nima qiladi?
+A) Uxlaydi
+B) O'qiydi
+C) Mol boqadi
+Javob: B
+
+11. Qaysi so'z harakatni bildirmaydi?
+A) Gul
+B) Keldi
+C) Ketdi
+Javob: A
+
+12. Hozir emas, kecha bo'lgan ish qaysi?
+A) Keladi
+B) Kelmoqchi
+C) Keldi
+Javob: C
+
+13. Ertaga bo'ladigan ish qaysi?
+A) Bordi
+B) Boradi
+C) Borgan edi
+Javob: B
+
+14. Gapni tugating: Dilshod rasm ...
+A) chizdi
+B) ichdi
+C) uchdi
+Javob: A
+
+15. Gapni tugating: Bolalar koptok ...
+A) yedi
+B) ichdi
+C) o'ynadi
+Javob: C

@@ -1,0 +1,92 @@
+Mavzu: 5. So'z yasaymiz
+Bo'lim: So'z
+
+1. 🍎 Qaysi harf tushib qolgan? OL_A
+A) N
+B) B
+C) M
+Javob: C
+
+2. 📖 Qaysi harf tushib qolgan? KI_OB
+A) D
+B) T
+C) S
+Javob: B
+
+3. 🐟 Qaysi harf tushib qolgan? BAL_Q
+A) I
+B) A
+C) U
+Javob: A
+
+4. 🥕 Qaysi harf tushib qolgan? SA_ZI
+A) P
+B) D
+C) B
+Javob: C
+
+5. 🍇 Qaysi harf tushib qolgan? _ZUM
+A) O
+B) U
+C) I
+Javob: B
+
+6. 🌳 Qaysi harf tushib qolgan? DARAX_
+A) T
+B) D
+C) K
+Javob: A
+
+7. 🐱 Rasmdagi hayvonning nomi qaysi?
+A) Kuchuk
+B) Quyon
+C) Mushuk
+Javob: C
+
+8. ☀️ Rasmga qaysi so'z mos?
+A) Yulduz
+B) Quyosh
+C) Bulut
+Javob: B
+
+9. ✏️ Rasmga qaysi so'z to'g'ri keladi?
+A) Qalam
+B) Daftar
+C) Kitob
+Javob: A
+
+10. Harflardan so'z tuzamiz: N, O, N. Qaysi so'z chiqdi?
+A) Ona
+B) Nok
+C) Non
+Javob: C
+
+11. Harflardan so'z tuzamiz: L, U, G. Qaysi so'z chiqdi?
+A) Kul
+B) Gul
+C) Pul
+Javob: B
+
+12. «Qor» so'zida Q o'rniga T qo'ysak, qaysi so'z chiqadi?
+A) Tor
+B) Qor
+C) Bor
+Javob: A
+
+13. «Gul» so'zida G o'rniga P qo'ysak, qaysi so'z chiqadi?
+A) Kul
+B) Gul
+C) Pul
+Javob: C
+
+14. «Bosh» so'zida B o'rniga T qo'ysak, qaysi so'z chiqadi?
+A) Qosh
+B) Tosh
+C) Yosh
+Javob: B
+
+15. Qaysi so'z to'g'ri yozilgan?
+A) Maktab
+B) Maktap
+C) Moktab
+Javob: A

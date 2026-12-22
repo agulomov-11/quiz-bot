@@ -1,0 +1,92 @@
+Mavzu: 10. Bosh harf
+Bo'lim: Gap va matn
+
+1. Kishilarning ismi qanday harf bilan boshlanadi?
+A) Kichik harf bilan
+B) Bosh harf bilan
+C) Farqi yo'q
+Javob: B
+
+2. Gapning birinchi so'zi qanday yoziladi?
+A) Bosh harf bilan
+B) Kichik harf bilan
+C) Qizil rangda
+Javob: A
+
+3. Qizning ismi qaysi qatorda to'g'ri yozilgan?
+A) nodira
+B) noDira
+C) Nodira
+Javob: C
+
+4. Bolaning ismi qaysi qatorda to'g'ri yozilgan?
+A) jasur
+B) Jasur
+C) jaSur
+Javob: B
+
+5. Poytaxtimiz nomi qanday yoziladi?
+A) Toshkent
+B) toshkent
+C) toshKent
+Javob: A
+
+6. Shahar nomi qaysi qatorda to'g'ri yozilgan?
+A) samarqand
+B) samarQand
+C) Samarqand
+Javob: C
+
+7. Vatanimiz nomi qanday yoziladi?
+A) o'zbekiston
+B) O'zbekiston
+C) o'zBekiston
+Javob: B
+
+8. 🐶 Itning laqabi qanday yoziladi?
+A) Olapar
+B) olapar
+C) olaPar
+Javob: A
+
+9. Qaysi so'z doim bosh harf bilan yoziladi?
+A) Daftar
+B) Daraxt
+C) Buxoro
+Javob: C
+
+10. Gap ichida qaysi so'z kichik harf bilan yoziladi?
+A) Lola
+B) kitob
+C) Xiva
+Javob: B
+
+11. Qaysi gap to'g'ri yozilgan?
+A) Lola maktabga bordi.
+B) lola maktabga bordi.
+C) Lola Maktabga Bordi.
+Javob: A
+
+12. Gapni to'g'ri yozilganini toping.
+A) bizning uyimiz Xivada.
+B) Bizning uyimiz xivada.
+C) Bizning uyimiz Xivada.
+Javob: C
+
+13. a harfining bosh shakli qaysi?
+A) O
+B) A
+C) E
+Javob: B
+
+14. B harfining kichik shakli qaysi?
+A) b
+B) d
+C) p
+Javob: A
+
+15. Ismi va familiyasi to'g'ri yozilgan qator qaysi?
+A) ali Valiyev
+B) Ali valiyev
+C) Ali Valiyev
+Javob: C

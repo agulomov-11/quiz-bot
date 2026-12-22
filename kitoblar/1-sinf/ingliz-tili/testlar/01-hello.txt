@@ -1,0 +1,92 @@
+Mavzu: 1. Hello! Salomlashish
+Bo'lim: Tanishuv
+
+1. Inglizcha «Salom!» qaysi?
+A) Goodbye!
+B) Hello!
+C) Thank you!
+Javob: B
+
+2. Inglizcha «Xayr!» qaysi?
+A) Goodbye!
+B) Hello!
+C) Please!
+Javob: A
+
+3. Inglizcha «Rahmat!» qaysi?
+A) Sorry!
+B) Hello!
+C) Thank you!
+Javob: C
+
+4. Ertalab qanday salomlashamiz?
+A) Good night!
+B) Good morning!
+C) Goodbye!
+Javob: B
+
+5. Uxlashdan oldin nima deymiz?
+A) Good night!
+B) Good morning!
+C) Hello!
+Javob: A
+
+6. «What's your name?» nimani so'raydi?
+A) Yoshingni
+B) Uyingni
+C) Ismingni
+Javob: C
+
+7. «What's your name?» savoliga qaysi javob mos?
+A) I'm fine.
+B) My name's Ali.
+C) It's red.
+Javob: B
+
+8. «How are you?» savoliga qaysi javob mos?
+A) I'm fine, thank you.
+B) My name's Lola.
+C) It's a cat.
+Javob: A
+
+9. «How old are you?» nimani so'raydi?
+A) Ismingni
+B) Rangni
+C) Yoshingni
+Javob: C
+
+10. «How old are you?» savoliga qaysi javob mos?
+A) I'm Ali.
+B) I'm seven.
+C) It's blue.
+Javob: B
+
+11. Inglizcha «ha» qaysi?
+A) Yes
+B) No
+C) Hi
+Javob: A
+
+12. Inglizcha «yo'q» qaysi?
+A) Yes
+B) One
+C) No
+Javob: C
+
+13. «Hi!» so'ziga yaqin so'z qaysi?
+A) Bye!
+B) Hello!
+C) No!
+Javob: B
+
+14. Kechirim so'raganda nima deymiz?
+A) Sorry!
+B) Hello!
+C) Good night!
+Javob: A
+
+15. Biror narsani odob bilan so'raganda qaysi so'zni qo'shamiz?
+A) Goodbye
+B) No
+C) Please
+Javob: C

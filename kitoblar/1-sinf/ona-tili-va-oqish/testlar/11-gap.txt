@@ -1,0 +1,92 @@
+Mavzu: 11. Gap
+Bo'lim: Gap va matn
+
+1. Gap nimadan tuziladi?
+A) Raqamlardan
+B) Rasmlardan
+C) So'zlardan
+Javob: C
+
+2. Qaysi biri gap?
+A) Kitob
+B) Bola kitob o'qidi.
+C) Katta, kichik
+Javob: B
+
+3. Xabar bildirgan gap oxiriga qaysi belgi qo'yiladi?
+A) Nuqta (.)
+B) So'roq belgisi (?)
+C) Vergul (,)
+Javob: A
+
+4. So'ragan gapimiz oxiriga qaysi belgi qo'yiladi?
+A) Nuqta (.)
+B) Vergul (,)
+C) So'roq belgisi (?)
+Javob: C
+
+5. Kuchli quvonchni bildirgan gap oxiriga qaysi belgi qo'yiladi?
+A) So'roq belgisi (?)
+B) Undov belgisi (!)
+C) Vergul (,)
+Javob: B
+
+6. Qaysi belgi kerak? Sening isming nima _
+A) ?
+B) .
+C) ,
+Javob: A
+
+7. Qaysi belgi kerak? Men maktabga boraman _
+A) ?
+B) ,
+C) .
+Javob: C
+
+8. Qaysi belgi kerak? Ura, biz yutdik _
+A) ?
+B) !
+C) ,
+Javob: B
+
+9. Qaysi gap so'roq gap?
+A) Soat necha bo'ldi?
+B) Bugun havo issiq.
+C) Bayramingiz bilan!
+Javob: A
+
+10. Gapda nechta so'z bor? Lola gul terdi.
+A) 2 ta
+B) 4 ta
+C) 3 ta
+Javob: C
+
+11. Gapda nechta so'z bor? Qush uchdi.
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: B
+
+12. So'zlardan gap tuzamiz: sut, mushuk, ichdi.
+A) Mushuk sut ichdi.
+B) Sut mushuk ichdi.
+C) Ichdi sut mushuk.
+Javob: A
+
+13. So'zlardan gap tuzamiz: bordi, maktabga, Anvar.
+A) Maktabga bordi Anvarga.
+B) Bordi maktab Anvarga.
+C) Anvar maktabga bordi.
+Javob: C
+
+14. Gapni tugating: Kuzda daraxt barglari ...
+A) uxlaydi.
+B) sarg'ayadi.
+C) yuguradi.
+Javob: B
+
+15. Salomlashganda nima deymiz?
+A) Assalomu alaykum!
+B) Xayr!
+C) Rahmat!
+Javob: A
