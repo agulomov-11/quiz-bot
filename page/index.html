@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Quiz</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --sky: #dff1ff; --card: #fff; --ink: #1d2b53; --muted: #5a688c; --line: #c9dcef;
+  --go: #1f6fe0; --go-deep: #1553ad; --good: #1b8a4b; --good-bg: #d9f5e3; --bad: #c8372d; --bad-bg: #ffe3df; --star: #ffb800;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; background: var(--sky); color: var(--ink);
+  font: 17px/1.4 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, Roboto, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%;
+}
+main { max-width: 560px; margin: 0 auto; padding: 16px 16px calc(28px + env(safe-area-inset-bottom)); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+h1 { margin: 4px 0 14px; font-size: 26px; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 22px 0 8px; font-size: 19px; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 15px; }
+.card { background: var(--card); border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; }
+
+.btn {
+  display: block; width: 100%; min-height: 52px; padding: 10px 16px; margin-top: 10px; border-radius: 16px;
+  border: 2px solid var(--line); background: var(--card); font-weight: 700; text-align: center;
+}
+.btn.main { background: var(--go); border-color: var(--go); color: #fff; box-shadow: 0 4px 0 var(--go-deep); }
+.btn.main:active { transform: translateY(4px); box-shadow: none; }
+.btn.danger { color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--go-deep); font-weight: 700; }
+.link.danger { color: var(--bad); }
+
+/* Ro'yxat qatori: bolaning testi, o'qituvchining testi, bolalar */
+.item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; margin-bottom: 10px;
+  text-align: left; border: 0; border-radius: 18px; background: var(--card);
+}
+.item > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item b { display: block; }
+.item small { color: var(--muted); font-size: 15px; }
+.item .end { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stars { letter-spacing: 1px; font-size: 21px; color: var(--star); white-space: nowrap; }
+.stars i { font-style: normal; color: #cfd9e8; }
+.tag { padding: 3px 10px; border-radius: 99px; font-size: 14px; font-weight: 700; background: #e9eef6; color: var(--muted); }
+.tag.on { background: var(--good-bg); color: #11643a; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 16px; background: #c5e1f8; }
+.tabs button { min-height: 44px; border: 0; border-radius: 12px; background: none; font-weight: 700; }
+.tabs [aria-selected="true"] { background: var(--card); }
+
+/* O'yin */
+.bar { height: 14px; margin: 4px 0 6px; border-radius: 9px; background: #fff; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 9px; background: var(--star); transition: width .3s; }
+.ask { padding: 24px 18px; margin: 12px 0 14px; border-radius: 22px; background: var(--card); font-size: 24px; font-weight: 700; line-height: 1.35; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.ask.long { font-size: 19px; text-align: left; text-wrap: wrap; }
+.opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; margin-bottom: 10px;
+  text-align: left; font-size: 20px; font-weight: 600; border: 3px solid transparent; border-radius: 18px; background: var(--card);
+}
+.opt span { min-width: 0; overflow-wrap: anywhere; }
+.opt i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; background: var(--c); }
+.opt:disabled { cursor: default; color: inherit; }
+.opt.good { border-color: var(--good); background: var(--good-bg); }
+.opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+.opt.good i { background: var(--good); } .opt.bad i { background: var(--bad); }
+.opt.dim { opacity: .45; }
+.say { min-height: 30px; margin: 4px 0; text-align: center; font-size: 20px; font-weight: 700; }
+.end-screen { text-align: center; padding-top: 26px; }
+.end-screen .stars { font-size: 62px; }
+.end-screen .stars span { display: inline-block; animation: pop .5s backwards; }
+.end-screen .stars span:nth-child(2) { animation-delay: .25s; } .end-screen .stars span:nth-child(3) { animation-delay: .5s; }
+.score { font-size: 22px; font-weight: 700; margin: 6px 0 22px; }
+@keyframes pop { from { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Formalar */
+label { display: block; margin-bottom: 14px; font-weight: 700; font-size: 16px; }
+input, textarea, select {
+  display: block; width: 100%; min-height: 48px; padding: 10px 12px; margin-top: 5px; font-weight: 400; font-size: 17px;
+  border: 2px solid var(--line); border-radius: 14px; background: #fff;
+}
+textarea { resize: vertical; }
+.thirds { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 10px; }
+.pick { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.pick button { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-weight: 800; color: transparent; }
+.pick [aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff; }
+.pick input { margin: 0; }
+.pick .x { border: 0; background: none; color: var(--muted); font-weight: 400; }
+.card.need { box-shadow: 0 0 0 3px var(--star); }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.save { position: sticky; bottom: 0; padding: 4px 0 calc(8px + env(safe-area-inset-bottom)); background: var(--sky); }
+.note { padding: 12px 16px; margin-bottom: 12px; border-radius: 14px; background: #fff3c9; font-weight: 600; }
+.note.bad { background: var(--bad-bg); color: #8f221a; }
+.note.good { background: var(--good-bg); color: #11643a; }
+.wait { padding: 60px 0; text-align: center; font-weight: 700; }
+.wait div { font-size: 54px; animation: bob 1.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+'use strict';
+const tg = window.Telegram && window.Telegram.WebApp;
+const app = document.getElementById('app');
+const COLORS = ['#e2574c', '#2f7de1', '#8a4fd0', '#c9820a', '#13897b', '#c23b86'];
+const PRAISE = ["Barakalla! 🎉", "Zo'r! 👏", "To'g'ri! 🌟", "Ajoyib! 🚀"];
+const MAX_FILE = 5 * 1024 * 1024;
+
+if (tg) {
+  tg.ready(); tg.expand();
+  if (tg.isVersionAtLeast('6.1')) { tg.setHeaderColor('#dff1ff'); tg.setBackgroundColor('#dff1ff'); }
+  if (tg.isVersionAtLeast('7.7')) tg.disableVerticalSwipes(); // o'yin paytida oyna tasodifan yopilmasin
+}
+const buzz = kind => { if (tg && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.notificationOccurred(kind); };
+
+/** el('button', {class: 'btn', onclick: f}, 'matn', bola...). Matn textContent bo'lib qo'yiladi: begona HTML ishlamaydi. */
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  if (tag === 'button') node.type = 'button';
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith('on') || k === 'value' || k === 'disabled') node[k] = v;
+    else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v);
+  }
+  node.append(...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
+  return node;
+}
+const btn = (text, onclick, cls = '') => el('button', { class: 'btn ' + cls, onclick }, text);
+const note = (text, cls = '') => el('p', { class: 'note ' + cls, role: 'status' }, text);
+
+let home = null;      // oxirgi 'load' javobi
+let back = null;      // Telegram'ning «orqaga» tugmasi nima qiladi
+let screen = 0;       // ekran almashsa, eski ekranning kechikkan javobi e'tiborga olinmaydi
+let dirty = false;    // saqlanmagan o'zgarish bor
+
+function show(onBack, ...nodes) {
+  screen++;
+  dirty = false;
+  back = onBack;
+  if (tg && tg.isVersionAtLeast('6.1')) onBack ? tg.BackButton.show() : tg.BackButton.hide();
+  // Telegram tashqarisida yoki eski versiyada sahifadagi tugma ishlaydi
+  const own = onBack && !(tg && tg.isVersionAtLeast('6.1')) ? el('button', { class: 'link', onclick: goBack }, '← Orqaga') : null;
+  app.replaceChildren(...[own, ...nodes].filter(Boolean));
+  scrollTo(0, 0);
+}
+function goBack() {
+  if (!back) return;
+  const go = back;
+  dirty ? ask("O'zgarishlar saqlanmadi. Chiqib ketasizmi?", go) : go();
+}
+if (tg && tg.isVersionAtLeast('6.1')) tg.BackButton.onClick(goBack);
+
+function ask(text, yes) {
+  if (tg && tg.isVersionAtLeast('6.2')) tg.showConfirm(text, ok => ok && yes());
+  else if (confirm(text)) yes();
+}
+const waiting = text => show(null, el('div', { class: 'wait' }, el('div', {}, '🎈'), text));
+
+/** Serverga so'rov. Xato bo'lsa Error, matni foydalanuvchi uchun. */
+async function call(action, data = {}, ms = 20000) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
+  let got;
+  try {
+    const res = await fetch('/', { method: 'POST', signal: stop.signal,
+      headers: { 'Content-Type': 'application/json', 'X-Init-Data': tg ? tg.initData : '' }, body: JSON.stringify({ action, ...data }) });
+    got = await res.json();
+  } catch (e) { throw new Error("Aloqa uzildi. Internetni tekshirib, qayta urinib ko'ring."); }
+  finally { clearTimeout(timer); }
+  if (!got.ok) throw new Error(got.error || "Xatolik bo'ldi.");
+  return got;
+}
+
+/** Tugma bosilganda: ikki marta bosilmaydi, xato tugma ustida chiqadi */
+async function act(button, work) {
+  if (button.disabled) return;
+  const here = screen;
+  button.disabled = true;
+  if (button.previousElementSibling && button.previousElementSibling.dataset.err) button.previousElementSibling.remove();
+  try { await work(() => here === screen); }
+  catch (e) {
+    if (here !== screen) return;
+    const n = note(e.message, 'bad');
+    n.dataset.err = 1;
+    button.before(n);
+  }
+  finally { button.disabled = false; }
+}
+async function open(work, onBack) {
+  waiting('Ochilmoqda…');
+  const here = screen;
+  try { const paint = await work(); if (here === screen) paint(); }
+  catch (e) { if (here === screen) show(onBack, note(e.message, 'bad'), btn('Qayta urinish', () => open(work, onBack), 'main')); }
+}
+const goHome = () => open(async () => { home = await call('load'); return paintHome; });
+const paintHome = () => ({ teacher: teacherHome, child: childHome, guest: codeForm })[home.role]();
+const starRow = n => el('span', { class: 'stars', role: 'img', 'aria-label': n + ' yulduz' }, '★'.repeat(n), el('i', {}, '★'.repeat(3 - n)));
+
+// ---------- Bola ----------
+
+/** Havolasiz kirgan bola sinf kodini yozadi */
+function codeForm() {
+  const input = el('input', { maxlength: 6, autocomplete: 'off', autocapitalize: 'characters', placeholder: 'ABC234' });
+  const go = btn('Davom etish', () => act(go, async () => { home = await call('join', { code: input.value.trim() }); openLink() || paintHome(); }), 'main');
+  show(null, el('h1', {}, 'Sinf kodi 🔑'), el('p', {}, "O'qituvchi yuborgan havolani oching yoki kodni shu yerga yozing."), el('label', {}, 'Kod', input), go);
+}
+
+function childHome() {
+  if (!home.name) return nameForm();
+  const many = new Set(home.tests.map(t => t.class)).size > 1;
+  const nodes = home.tests.flatMap((t, i) => [many && (i === 0 || home.tests[i - 1].class !== t.class) && el('h2', {}, t.class), el('button', { class: 'item', onclick: () => play(t.id) },
+    el('span', {}, el('b', {}, t.title), el('small', {}, t.count + ' ta savol')), t.stars ? starRow(t.stars) : el('span', { class: 'end' }, '▶️'))]).filter(Boolean);
+  show(null, el('h1', {}, 'Salom, ' + home.name.split(' ')[0] + '! 👋'),
+    ...(nodes.length ? nodes : [el('div', { class: 'card' }, el('p', {}, "Hozircha test yo'q. O'qituvchi yangi test ochsa, shu yerda chiqadi. 🎈"))]),
+    el('button', { class: 'link', onclick: nameForm }, "Ismni o'zgartirish"));
+}
+
+function nameForm() {
+  const input = el('input', { maxlength: 40, autocomplete: 'off', placeholder: 'Ali Valiyev', value: home.name || '' });
+  const go = btn('Davom etish', () => act(go, async () => {
+    home = await call('name', { name: input.value });
+    openLink() || childHome();
+  }), 'main');
+  show(home.name ? childHome : null, el('h1', {}, 'Isming nima? 😊'), el('label', {}, 'Ism va familiya', input), go);
+}
+
+function play(testId) {
+  open(async () => {
+    const g = await call('start', { test: testId });
+    return () => question({ ...g, n: g.answered, testId });
+  }, goHome);
+}
+
+function question(g) {
+  const q = g.questions[g.n], total = g.questions.length, last = g.n === total - 1;
+  const fill = el('i', { style: `width:${100 * g.n / total}%` });
+  const say = el('p', { class: 'say', 'aria-live': 'polite' });
+  const next = btn(last ? 'Natijani ko\'rish 🏁' : 'Keyingisi →', null, 'main');
+  next.hidden = true;
+  const options = q.o.map((text, i) => el('button', { class: 'opt', style: '--c:' + COLORS[i], onclick: () => choose(i) },
+    el('i', {}, 'ABCDEF'[i]), el('span', {}, text)));
+  const lock = on => options.forEach(o => { o.disabled = on; });
+
+  async function choose(i) {
+    const here = screen;
+    lock(true);
+    say.textContent = '';
+    options[i].style.borderColor = 'var(--go)';
+    try {
+      const r = await call('answer', { attempt: g.attempt, n: g.n, option: i });
+      if (here !== screen) return;
+      const right = r.picked === r.correct;
+      options.forEach((o, k) => { o.style.borderColor = ''; o.classList.add(k === r.correct ? 'good' : k === r.picked ? 'bad' : 'dim'); });
+      options[r.correct].firstChild.textContent = '✓';
+      if (!right) options[r.picked].firstChild.textContent = '✕';
+      say.textContent = right ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "Hechqisi yo'q, to'g'risi yashil 💚";
+      buzz(right ? 'success' : 'error');
+      fill.style.width = 100 * (g.n + 1) / total + '%';
+      g.score = r.score;
+      next.onclick = () => r.done ? finish(g, r) : question({ ...g, n: g.n + 1 });
+      next.hidden = false;
+      next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } catch (e) {
+      if (here !== screen) return;
+      options[i].style.borderColor = '';
+      say.textContent = e.message;
+      lock(false); // javob yozilib qolgan bo'lsa ham xavfsiz: server birinchisini saqlaydi
+    }
+  }
+  show(() => ask("Testdan chiqasanmi? Keyin shu joydan davom etasan.", goHome),
+    el('div', { class: 'bar' }, fill), el('div', { class: 'row muted' }, el('span', {}, `Savol ${g.n + 1} / ${total}`), el('span', {}, `⭐ ${g.score}`)),
+    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : '') }, q.q), ...options, say, next);
+}
+
+function finish(g, r) {
+  const total = g.questions.length;
+  show(goHome, el('div', { class: 'end-screen' },
+    el('div', { class: 'stars', role: 'img', 'aria-label': r.stars + ' yulduz' }, [1, 2, 3].map(i => el('span', {}, i <= r.stars ? '★' : el('i', {}, '★')))),
+    el('h1', {}, ['', "Yaxshi urinish! Yana bir bor yechib ko'r 💪", 'Juda yaxshi! 👏', 'Sen zo\'rsan! 🏆'][r.stars]),
+    el('p', { class: 'score' }, `${total} tadan ${r.score} ta to'g'ri`)),
+    btn('Boshqa testlar', goHome, 'main'), btn('Yana yechish 🔄', () => play(g.testId)));
+}
+
+// ---------- O'qituvchi ----------
+
+let tab = 'tests';
+function teacherHome() {
+  const pickClass = el('button', { class: 'item', onclick: classList }, el('span', {}, el('b', {}, home.class.name), el('small', {}, 'Sinf kodi: ' + home.class.code)), el('span', { class: 'end' }, '⚙️'));
+  const tabs = el('div', { class: 'tabs', role: 'tablist' }, [['tests', 'Testlar'], ['children', `Bolalar (${home.children.filter(c => !c.blocked).length})`]].map(([id, text]) =>
+    el('button', { role: 'tab', 'aria-selected': String(tab === id), onclick: () => { tab = id; teacherHome(); } }, text)));
+  if (tab === 'children') {
+    const row = c => el('button', { class: 'item', onclick: () => openChild(c.id, goHome) },
+      el('span', {}, el('b', {}, c.name), el('small', {}, c.username ? '@' + c.username : 'username yo\'q')), el('span', { class: 'end' }, c.solved + ' ta test'));
+    const out = home.children.filter(c => c.blocked);
+    return show(null, pickClass, tabs, ...(home.children.length ? home.children.filter(c => !c.blocked).map(row)
+      : [el('div', { class: 'card' }, el('p', {}, "Hali hech kim kirmagan. Sinf havolasini ota-onalar guruhiga yuboring."))]),
+      home.bot && btn('🔗 Sinf havolasini ulashish', () => share(home.class.name + ' testlari', 's' + home.class.code)),
+      out.length > 0 && el('h2', {}, "Ro'yxatdan chiqarilganlar"), ...out.map(row));
+  }
+  show(null, pickClass, tabs, btn('+ Yangi test', newTest, 'main'), el('div', { style: 'height:16px' }),
+    ...(home.tests.length ? home.tests.map(t => el('button', { class: 'item', onclick: () => openTest(t.id) },
+      el('span', {}, el('b', {}, t.title), el('small', {}, `${t.count} ta savol, ${t.solved} bola yechdi`)),
+      el('span', { class: 'tag' + (t.published ? ' on' : '') }, t.published ? 'Ochiq' : 'Yopiq')))
+      : [el('div', { class: 'card' }, el('p', {}, "Hali test yo'q. Fayldan yuklang yoki AI tuzib bersin."))]));
+}
+
+function classList() {
+  const nameBox = (title, value, work) => {
+    const input = el('input', { maxlength: 40, value, placeholder: '1-A sinf' });
+    const save = btn('Saqlash', () => act(save, async () => { home = await work(input.value); teacherHome(); }), 'main');
+    show(classList, el('h1', {}, title), el('label', {}, 'Sinf nomi', input), save);
+  };
+  show(teacherHome, el('h1', {}, 'Sinflar'),
+    ...home.classes.map(c => el('button', { class: 'item', 'aria-current': c.id === home.class.id ? 'true' : null, onclick: () => open(async () => { home = await call('class', { class: c.id }); return teacherHome; }, classList) },
+      el('span', {}, el('b', {}, c.name)), c.id === home.class.id && el('span', { class: 'tag on' }, 'Ochilgan'))),
+    btn(`✏️ «${home.class.name}» nomini o'zgartirish`, () => nameBox("Nomini o'zgartirish", home.class.name, name => call('class_rename', { class: home.class.id, name }))),
+    btn('+ Yangi sinf', () => nameBox('Yangi sinf', '', name => call('class_add', { name }))),
+    home.teachers && btn("👩‍🏫 O'qituvchilar", teacherList));
+}
+
+/** Faqat bot egasida */
+function teacherList() {
+  const invite = btn("+ O'qituvchi taklif qilish", () => act(invite, async () => { const r = await call('invite'); share("Quiz bot: o'qituvchi uchun taklif. Havola 7 kun ishlaydi, faqat bir kishi uchun.", 'o' + r.invite); }), 'main');
+  show(classList, el('h1', {}, "O'qituvchilar"), el('p', { class: 'muted' }, "Har o'qituvchi faqat o'z sinflarini ko'radi. Taklif havolasini faqat o'sha odamning o'ziga yuboring."), invite, el('div', { style: 'height:16px' }),
+    ...home.teachers.map(t => {
+      const b = !t.owner && el('button', { class: 'link' + (t.active ? ' danger' : ''), onclick: () => ask(t.active ? `${t.name} endi test tuza olmaydi va natijalarni ko'rmaydi. To'xtatilsinmi?` : `${t.name} qaytarilsinmi?`,
+        () => act(b, async () => { home = await call('teacher_active', { teacher: t.id, on: !t.active }); teacherList(); })) }, t.active ? "To'xtatish" : 'Qaytarish');
+      return el('div', { class: 'card' }, el('div', { class: 'row' }, el('b', {}, t.name), t.owner ? el('span', { class: 'tag on' }, 'Bot egasi') : b), el('span', { class: 'muted' }, `${t.classes} ta sinf, ${t.children} bola`));
+    }));
+}
+
+function share(text, start) {
+  const link = `https://t.me/${home.bot}?start=${start}`;
+  const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+  tg && tg.isVersionAtLeast('6.1') ? tg.openTelegramLink(url) : window.open(url, '_blank', 'noopener');
+}
+
+function newTest() {
+  const file = el('input', { type: 'file', accept: '.docx,.xlsx,.csv,.txt', onchange: () => file.files[0] && act(pick, async live => {
+    let r;
+    try { r = await call('import', { class: home.class.id, file: await readFile(file.files[0]) }, 90000); }
+    finally { file.value = ''; }
+    if (live()) editTest(r.test, r.skipped ? `${r.skipped} ta savol o'qilmadi, ularni qo'lda qo'shing.` : null);
+  }) });
+  file.hidden = true;
+  const pick = btn('📄 Fayl tanlash', () => file.click(), 'main');
+  show(goHome, el('h1', {}, 'Yangi test'),
+    el('div', { class: 'card' }, el('b', {}, 'Tayyor savollar bor'), el('p', { class: 'muted' }, "Word, Excel yoki TXT. Namuna:"),
+      el('p', { style: 'white-space:pre-line' }, "1. Qaysi biri meva?\nA) Sabzi\nB) Olma\nC) Kartoshka\nJavob: B"), file, pick),
+    el('div', { class: 'card' }, el('b', {}, 'AI tuzib bersin'), el('p', { class: 'muted' }, home.ai ? "Mavzu yozing yoki kitob sahifasini rasmga oling." : "Yoqish uchun config.php ga ai_key yoziladi."),
+      home.ai && btn('✨ AI bilan tuzish', aiForm, 'main')));
+}
+
+function readFile(f) {
+  if (/^image\//.test(f.type)) return shrink(f);
+  if (f.size > MAX_FILE) throw new Error('Fayl juda katta. 5 MB dan oshmasin.');
+  return new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => ok({ name: f.name, data: r.result.split(',')[1] || '' });
+    r.onerror = () => no(new Error("Fayl o'qilmadi."));
+    r.readAsDataURL(f);
+  });
+}
+/** Telefon rasmi 10 MB ham bo'ladi: matn o'qiladigan o'lchamga kichraytiramiz */
+async function shrink(f) {
+  const url = URL.createObjectURL(f), img = new Image();
+  try {
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return { name: 'rasm.jpg', data: c.toDataURL('image/jpeg', .85).split(',')[1] };
+  } catch (e) { throw new Error("Rasm ochilmadi. JPG yoki PNG rasm tanlang."); }
+  finally { URL.revokeObjectURL(url); }
+}
+
+function aiForm() {
+  const choose = (list, value) => { const s = el('select', {}, list.map(([v, t]) => el('option', { value: v }, t))); s.value = value; return s; };
+  const memory = (() => { try { return JSON.parse(localStorage.getItem('ai')) || {}; } catch (e) { return {}; } })();
+  const topic = el('textarea', { rows: 4, maxlength: 20000, placeholder: "Masalan: 20 ichida qo'shish va ayirish" });
+  const file = el('input', { type: 'file', accept: 'image/*,.pdf,.docx,.txt,.xlsx' });
+  const grade = choose(Array.from({ length: 11 }, (_, i) => [i + 1, i + 1 + '-sinf']), memory.grade || 1);
+  const count = choose([5, 10, 15, 20, 30].map(n => [n, n + ' ta']), memory.count || 10);
+  const language = choose([['uz', "O'zbek"], ['ru', 'Rus'], ['en', 'Ingliz']], memory.language || 'uz');
+  const go = btn('✨ Test tuzish', () => act(go, async live => {
+    const p = { class: home.class.id, topic: topic.value, grade: +grade.value, count: +count.value, language: language.value };
+    if (file.files[0]) p.file = await readFile(file.files[0]);
+    const { job } = await call('ai', p, 90000);
+    try { localStorage.setItem('ai', JSON.stringify({ grade: p.grade, count: p.count, language: p.language })); } catch (e) { /* saqlanmasa ham mayli */ }
+    if (live()) waitJob(job);
+  }), 'main');
+  show(newTest, el('h1', {}, 'AI bilan tuzish'), el('label', {}, 'Mavzu yoki matn', topic),
+    el('label', {}, 'Rasm, PDF yoki Word (ixtiyoriy)', file),
+    el('div', { class: 'thirds' }, el('label', {}, 'Sinf', grade), el('label', {}, 'Savollar', count), el('label', {}, 'Til', language)), go);
+}
+
+async function waitJob(job) {
+  show(goHome, el('div', { class: 'wait' }, el('div', {}, '✨'), 'AI savol tuzyapti…', el('p', { class: 'muted' }, "Kutmasangiz ham bo'ladi: tayyor bo'lgach, bot xabar beradi.")));
+  const here = screen;
+  while (true) {
+    await new Promise(r => setTimeout(r, 2500));
+    if (here !== screen) return;
+    let r;
+    try { r = await call('job', { job }); } catch (e) { continue; } // aloqa uzilsa, keyingi safar so'raymiz
+    if (here !== screen) return;
+    if (r.status === 'done') return openTest(r.test, "AI ham adashishi mumkin. Javoblarni tekshirib, keyin oching.");
+    if (r.status === 'error') return show(goHome, note(r.message, 'bad'), btn('Qaytadan', aiForm, 'main'));
+  }
+}
+
+const openTest = (id, message) => open(async () => {
+  const { test } = await call('test', { test: id });
+  if (test.class !== home.class.id) home = await call('class', { class: test.class }); // havola boshqa sinfidan
+  return () => message ? editTest(test, message) : testMenu(test);
+}, goHome);
+
+function testMenu(t, message) {
+  const left = t.questions.filter(q => q.c === null).length;
+  const toggle = btn(t.published ? 'Testni yopish' : 'Bolalarga ochish', () => act(toggle, async live => {
+    const r = await call('publish', { test: t.id, on: !t.published });
+    if (live()) testMenu(r.test, r.test.published ? 'Test ochildi. Endi bolalar uni ko\'radi.' : 'Test yopildi. Natijalar saqlanib qoladi.');
+  }), t.published ? '' : 'main');
+  const tell = btn('📣 Hamma bolaga xabar yuborish', () => ask('Hamma bolaga «Yangi test» xabari borsinmi?', () => act(tell, async live => {
+    await call('announce', { test: t.id });
+    if (live()) testMenu(t, 'Xabar yuborilmoqda.');
+  })));
+  const remove = btn("O'chirish", () => ask(`«${t.title}» va uning natijalari o'chirilsinmi?`, () => act(remove, async () => {
+    home = await call('delete', { test: t.id });
+    teacherHome();
+  })), 'danger');
+  show(goHome, el('h1', {}, t.title), message && note(message, 'good'),
+    left > 0 && note(`${left} ta savolning to'g'ri javobi belgilanmagan.`),
+    el('p', {}, el('span', { class: 'tag' + (t.published ? ' on' : '') }, t.published ? 'Bolalarga ochiq' : 'Yopiq'), ` ${t.questions.length} ta savol`),
+    toggle, btn('📊 Natijalar', () => openResults(t)), btn('✏️ Savollar', () => editTest(t)),
+    left === 0 && t.questions.length > 0 && btn("👀 O'zim yechib ko'raman", () => play(t.id)),
+    t.published && tell, t.published && home.bot && btn('🔗 Havolani ulashish', () => share(t.title, `s${home.class.code}_${t.id}`)), remove);
+}
+
+function editTest(test, message) {
+  const t = JSON.parse(JSON.stringify(test));
+  const changed = () => { dirty = true; };
+  const title = el('input', { maxlength: 80, value: t.title, oninput: changed });
+  const list = el('div');
+  const draw = () => list.replaceChildren(...t.questions.map((q, n) => {
+    const card = el('div', { class: 'card' + (q.c === null ? ' need' : '') });
+    card.append(el('div', { class: 'row' }, el('b', {}, `${n + 1}-savol`), el('button', { class: 'link danger', onclick: () => { t.questions.splice(n, 1); changed(); draw(); } }, "O'chirish")),
+      el('textarea', { rows: 2, maxlength: 500, 'aria-label': `${n + 1}-savol matni`, value: q.q, oninput: e => { q.q = e.target.value; changed(); } }),
+      ...q.o.map((text, i) => el('div', { class: 'pick' },
+        el('button', { 'aria-pressed': String(q.c === i), 'aria-label': "To'g'ri javob", onclick: () => { q.c = i; changed(); draw(); } }, '✓'),
+        el('input', { maxlength: 200, 'aria-label': `${i + 1}-variant`, value: text, oninput: e => { q.o[i] = e.target.value; changed(); } }),
+        q.o.length > 2 && el('button', { class: 'x', 'aria-label': "Variantni o'chirish", onclick: () => {
+          q.o.splice(i, 1);
+          q.c = q.c === i || q.c === null ? null : q.c > i ? q.c - 1 : q.c;
+          changed(); draw();
+        } }, '✕'))),
+      q.o.length < 6 ? el('button', { class: 'link', onclick: () => { q.o.push(''); changed(); draw(); } }, '+ Variant') : '');
+    return card;
+  }));
+  draw();
+  const save = btn('Saqlash', () => act(save, async live => {
+    const r = await call('save', { test: t.id, title: title.value, questions: t.questions });
+    if (live()) testMenu(r.test, 'Saqlandi.');
+  }), 'main');
+  show(() => testMenu(test), message && note(message), el('label', {}, 'Test nomi', title),
+    el('p', { class: 'muted' }, "To'g'ri javob yonidagi doirachani bosing."), list,
+    btn("+ Savol qo'shish", () => { t.questions.push({ q: '', o: ['', '', ''], c: null }); changed(); draw(); list.lastChild.scrollIntoView({ behavior: 'smooth' }); }),
+    el('div', { class: 'save' }, save));
+}
+
+const openResults = t => open(async () => {
+  const r = await call('results', { test: t.id });
+  return () => {
+    const done = r.rows.filter(x => x.tries).sort((a, b) => b.first - a.first), rest = r.rows.filter(x => !x.tries);
+    show(() => testMenu(t), el('h1', {}, r.title),
+      done.length > 0 && el('p', { class: 'muted' }, "Birinchi urinish natijasi bo'yicha tartiblangan."),
+      ...done.map(x => el('button', { class: 'item', onclick: () => openChild(x.id, () => openResults(t)) },
+        el('span', {}, el('b', {}, x.name), el('small', {}, x.tries > 1 ? `${x.tries} marta yechdi, eng yaxshisi ${x.best}%` : '1 marta yechdi')), el('span', { class: 'end' }, x.first + '%'))),
+      rest.length > 0 && el('h2', {}, `Hali yechmagan (${rest.length})`), rest.length > 0 && el('div', { class: 'card' }, rest.map(x => el('p', {}, x.name))),
+      r.rows.length === 0 && el('div', { class: 'card' }, el('p', {}, "Hali bolalar yo'q.")));
+  };
+}, () => testMenu(t));
+
+const openChild = (id, onBack) => open(async () => {
+  const { child, attempts } = await call('child', { class: home.class.id, child: id });
+  return () => {
+    const block = btn(child.blocked ? "Ro'yxatga qaytarish" : "Ro'yxatdan chiqarish", () => ask(child.blocked ? `${child.name} qaytarilsinmi?` : `${child.name} endi testlarga kira olmaydi. Chiqarilsinmi?`,
+      () => act(block, async () => { home = await call('block', { class: home.class.id, child: id, on: !child.blocked }); teacherHome(); })), child.blocked ? '' : 'danger');
+    show(onBack, el('h1', {}, child.name),
+      ...(attempts.length ? attempts.map(a => {
+        const box = el('div', { class: 'card', hidden: '' });
+        const row = el('button', { class: 'item', 'aria-expanded': 'false', onclick: () => act(row, async () => {
+          if (!box.childNodes.length) {
+            const { wrong } = await call('mistakes', { attempt: a.id });
+            box.append(...(wrong.length ? wrong.map(w => el('p', {}, el('b', {}, w.q), el('br'), `❌ ${w.picked}`, el('br'), `✅ ${w.correct}`)) : ["Xatosi yo'q 🏆"]));
+          }
+          box.hidden = !box.hidden;
+          row.setAttribute('aria-expanded', String(!box.hidden));
+        }) }, el('span', {}, el('b', {}, a.title), el('small', {}, a.at.slice(8, 10) + '.' + a.at.slice(5, 7) + ', ' + a.at.slice(11, 16))), el('span', { class: 'end' }, `${a.score}/${a.total}`));
+        return el('div', {}, row, box);
+      }) : [el('div', { class: 'card' }, el('p', {}, 'Hali test yechmagan.'))]), block);
+  };
+}, onBack);
+
+// ---------- Boshlanish ----------
+
+/** Havola orqali kelgan bo'lsa (?t=5), shu test ochiladi */
+let linked = +new URLSearchParams(location.search).get('t') || 0;
+function openLink() {
+  const id = linked;
+  if (home.role === 'guest') return false; // avval sinf kodi, test keyin ochiladi
+  if (home.role === 'child' && !home.name) return false;
+  linked = 0;
+  if (!id) return false;
+  if (home.role === 'teacher') { openTest(id); return true; } // boshqa sinfida bo'lishi mumkin
+  if (!home.tests.some(t => t.id === id)) return false;
+  play(id);
+  return true;
+}
+if (!tg || !tg.initData) show(null, el('h1', {}, 'Quiz 🎈'), el('div', { class: 'card' }, el('p', {}, "Bu sahifa Telegram'dagi bot ichida ochiladi.")));
+else open(async () => { home = await call('load'); return () => openLink() || paintHome(); });
+</script>
+</body>
+</html>

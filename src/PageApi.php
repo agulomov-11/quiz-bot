@@ -1,0 +1,436 @@
+<?php
+
+/**
+ * Sahifa so'rovlari (api.php orqali). $user imzosi tekshirilgan Telegram foydalanuvchisi.
+ *
+ * Bola:       faqat o'zi kirgan sinflarning testlari va o'z natijasi.
+ * O'qituvchi: faqat o'z sinflari. Har bir amal ownClass() yoki ownTest() dan o'tadi.
+ * Bot egasi:  (config'dagi admin_id) o'qituvchi, yana o'qituvchilarni qo'shadi va to'xtatadi.
+ *             Boshqalarning sinfidagi bolalar va natijalarni u ham ko'rmaydi.
+ */
+class PageApi
+{
+    /** @param string $jobDir AI uchun yuborilgan fayllar vaqtincha shu papkada turadi */
+    public function __construct(private Database $db, private array $config, private string $jobDir, private string $botName = '')
+    {
+    }
+
+    public static function isOwner(array $config, int $userId): bool
+    {
+        return in_array((string) $userId, array_map('trim', explode(',', (string) $config['admin_id'])), true);
+    }
+
+    public static function isTeacher(array $config, Database $db, int $userId): bool
+    {
+        return self::isOwner($config, $userId) || !empty($db->teacher($userId)['active']);
+    }
+
+    /** O'qituvchining hozirgi sinfi. Birinchi marta kirgan bo'lsa, sinf ochiladi. */
+    public static function classFor(array $config, Database $db, array $user): array
+    {
+        $id = (int) $user['id'];
+        if ($db->teacher($id) === null) {
+            $db->ensureTeacher($id, Questions::text($user['first_name'] ?? '', 40) ?: "O'qituvchi");
+        }
+        $class = $db->currentClass($id);
+        if (self::isOwner($config, $id)) {
+            $db->adoptOld((int) $class['id']);
+        }
+        return $class;
+    }
+
+    public static function stars(int $score, int $total): int
+    {
+        return $score >= $total * 0.9 ? 3 : ($score >= $total * 0.6 ? 2 : 1);
+    }
+
+    public function handle(array $user, array $in): array
+    {
+        $id     = (int) $user['id'];
+        $action = is_string($in['action'] ?? null) ? $in['action'] : '';
+        try {
+            $result = self::isTeacher($this->config, $this->db, $id)
+                ? $this->teacher($user, $action, $in)
+                : $this->child($user, $action, $in);
+            return ['ok' => true] + ($result ?? throw new InvalidArgumentException("Noma'lum so'rov."));
+        } catch (InvalidArgumentException $e) {
+            return ['ok' => false, 'error' => $e->getMessage()];
+        }
+    }
+
+    private static function int(array $in, string $key): int
+    {
+        return is_int($in[$key] ?? null) ? $in[$key] : throw new InvalidArgumentException("Noto'g'ri so'rov.");
+    }
+
+    // ---------- Bola ----------
+
+    private function child(array $user, string $action, array $in): ?array
+    {
+        $id = (int) $user['id'];
+        if ($action === 'join') {
+            $code = Questions::text($in['code'] ?? '', 20);
+            $this->db->join($id, $code) ?? throw new InvalidArgumentException("Bunday kod yo'q. O'qituvchingizdan qayta so'rang.");
+        }
+        $classes = $this->db->memberships($id);
+        $open    = array_column(array_filter($classes, fn($m) => !$m['blocked']), 'class_id');
+        if ($open === []) {
+            if ($classes !== []) {
+                throw new InvalidArgumentException("Siz bu sinf ro'yxatida yo'qsiz. O'qituvchingizga ayting.");
+            }
+            return $action === 'load' ? ['role' => 'guest'] : null;
+        }
+        switch ($action) {
+            case 'load':
+            case 'join':
+                return $this->childHome($id);
+            case 'name':
+                return $this->saveName($user, $in);
+            case 'start':
+                $test = $this->db->test(self::int($in, 'test'));
+                if ($test === null || !in_array($test['class_id'], $open, true) || $this->db->player($id) === null) {
+                    throw new InvalidArgumentException('Bu test topilmadi.');
+                }
+                return $test['published'] ? $this->start($id, $test) : throw new InvalidArgumentException('Bu test hozir yopiq.');
+            case 'answer':
+                return $this->answer($id, $in);
+        }
+        return null;
+    }
+
+    private function childHome(int $id): array
+    {
+        $player = $this->db->player($id);
+        if ($player === null) {
+            return ['role' => 'child', 'name' => null, 'tests' => []];
+        }
+        $best = [];
+        foreach ($this->db->finished($id) as $a) {
+            $best[$a['test_id']] = max($best[$a['test_id']] ?? 0, self::stars((int) $a['score'], (int) $a['total']));
+        }
+        return ['role' => 'child', 'name' => $player['name'], 'tests' => array_map(fn($t) => [
+            'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'],
+        ], $this->db->openTests($id))];
+    }
+
+    private function saveName(array $user, array $in): array
+    {
+        $name = Questions::text($in['name'] ?? '', 40);
+        if (!preg_match('/\p{L}.*\p{L}/u', $name)) {
+            throw new InvalidArgumentException('Ism va familiyani yozing.');
+        }
+        $this->db->savePlayer((int) $user['id'], $name, is_string($user['username'] ?? null) ? $user['username'] : null);
+        return $this->childHome((int) $user['id']);
+    }
+
+    private function start(int $id, array $test): array
+    {
+        if ($test['questions'] === [] || Questions::unanswered($test['questions']) > 0) {
+            throw new InvalidArgumentException("Avval hamma savolning to'g'ri javobini belgilang.");
+        }
+        $a = $this->db->startAttempt($id, $test);
+        return [
+            'attempt'   => (int) $a['id'],
+            'title'     => $test['title'],
+            'questions' => array_map(fn($q) => ['q' => $q['q'], 'o' => $q['o']], $a['questions']), // to'g'ri javobsiz
+            'answered'  => count($a['answers']),
+            'score'     => (int) $a['score'],
+        ];
+    }
+
+    private function answer(int $id, array $in): array
+    {
+        $n = self::int($in, 'n');
+        $a = $this->db->answer(self::int($in, 'attempt'), $id, $n, self::int($in, 'option'))
+            ?? throw new InvalidArgumentException('Testni qaytadan oching.');
+        $done = $a['finished_at'] !== null;
+        return [
+            'picked'  => $a['answers'][$n],
+            'correct' => $a['questions'][$n]['c'],
+            'score'   => (int) $a['score'],
+            'done'    => $done,
+            'stars'   => $done ? self::stars((int) $a['score'], (int) $a['total']) : null,
+        ];
+    }
+
+    // ---------- O'qituvchi ----------
+
+    private function ownClass(int $id, array $in): array
+    {
+        $class = $this->db->classById(self::int($in, 'class'));
+        return $class !== null && (int) $class['teacher_id'] === $id ? $class : throw new InvalidArgumentException('Bu sinf topilmadi.');
+    }
+
+    private function ownTest(int $id, array $in): array
+    {
+        $test  = $this->db->test(self::int($in, 'test'));
+        $class = $test === null ? null : $this->db->classById((int) $test['class_id']);
+        return $class !== null && (int) $class['teacher_id'] === $id ? $test : throw new InvalidArgumentException('Bu test topilmadi.');
+    }
+
+    private function teacher(array $user, string $action, array $in): ?array
+    {
+        $id      = (int) $user['id'];
+        $current = self::classFor($this->config, $this->db, $user);
+        switch ($action) {
+            case 'load':
+                return $this->teacherHome($id, $current);
+            case 'join': // o'qituvchi o'z havolasini bosib ko'rsa, bola bo'lib qo'shilmaydi
+                return $this->teacherHome($id, $current);
+            case 'class':
+                $class = $this->ownClass($id, $in);
+                $this->db->chooseClass($id, (int) $class['id']);
+                return $this->teacherHome($id, $class);
+            case 'class_add':
+                if (count($this->db->classes($id)) >= 20) {
+                    throw new InvalidArgumentException("Ko'pi bilan 20 ta sinf ochsa bo'ladi.");
+                }
+                $class = $this->db->addClass($id, $this->className($in));
+                $this->db->chooseClass($id, $class);
+                return $this->teacherHome($id, $this->db->classById($class));
+            case 'class_rename':
+                $class = $this->ownClass($id, $in);
+                $this->db->renameClass((int) $class['id'], $this->className($in));
+                return $this->teacherHome($id, $this->db->classById((int) $class['id']));
+            case 'invite':
+                return self::isOwner($this->config, $id) ? ['invite' => $this->db->addInvite()] : null;
+            case 'teacher_active':
+                $who = self::int($in, 'teacher');
+                if (!self::isOwner($this->config, $id) || self::isOwner($this->config, $who)) {
+                    return null;
+                }
+                $this->db->activateTeacher($who, ($in['on'] ?? null) === true);
+                return $this->teacherHome($id, $current);
+            case 'start':
+                return $this->start($id, $this->ownTest($id, $in));
+            case 'answer':
+                return $this->answer($id, $in);
+            case 'test':
+                return ['test' => $this->testView($this->ownTest($id, $in))];
+            case 'save':
+                return $this->saveTest($this->ownTest($id, $in), $in);
+            case 'publish':
+                return $this->publish($this->ownTest($id, $in), $in);
+            case 'delete':
+                $this->db->deleteTest((int) $this->ownTest($id, $in)['id']);
+                return $this->teacherHome($id, $current);
+            case 'announce':
+                $test = $this->ownTest($id, $in);
+                if (!$test['published']) {
+                    throw new InvalidArgumentException('Avval testni bolalarga oching.');
+                }
+                $this->db->addJob($id, 'announce', ['test' => (int) $test['id']]);
+                return [];
+            case 'results':
+                return $this->results($this->ownTest($id, $in));
+            case 'child':
+                return $this->childResults($this->ownClass($id, $in), self::int($in, 'child'));
+            case 'mistakes':
+                return $this->mistakes($id, self::int($in, 'attempt'));
+            case 'block':
+                $class = $this->ownClass($id, $in);
+                $this->db->blockChild((int) $class['id'], self::int($in, 'child'), ($in['on'] ?? null) === true);
+                return $this->teacherHome($id, $class);
+            case 'import':
+                $class = $this->ownClass($id, $in);
+                $file  = $this->file($in) ?? throw new InvalidArgumentException('Faylni tanlang.');
+                $found = FileImport::read($file[0], $file[1]);
+                $test  = $this->db->addTest((int) $class['id'], $found['title'], $found['questions']);
+                return ['test' => $this->testView($this->db->test($test)), 'skipped' => $found['skipped']];
+            case 'ai':
+                return $this->askAi($id, $this->ownClass($id, $in), $in);
+            case 'job':
+                $job = $this->db->job(self::int($in, 'job'));
+                if ($job === null || (int) $job['user_id'] !== $id) {
+                    return null;
+                }
+                return ['status' => $job['status'], 'test' => $job['test_id'] === null ? null : (int) $job['test_id'], 'message' => $job['error']];
+        }
+        return null;
+    }
+
+    private function className(array $in): string
+    {
+        return Questions::text($in['name'] ?? '', 40) ?: throw new InvalidArgumentException('Sinf nomini yozing.');
+    }
+
+    private function teacherHome(int $id, array $class): array
+    {
+        $children = $this->db->children((int) $class['id']);
+        $active   = array_column(array_filter($children, fn($p) => !$p['blocked']), 'user_id');
+        $byTest   = $byChild = [];
+        foreach ($this->db->finished(null, null, (int) $class['id']) as $a) {
+            if (in_array($a['user_id'], $active, true)) {
+                $byTest[$a['test_id']][$a['user_id']] = true;
+            }
+            $byChild[$a['user_id']][$a['test_id']] = true;
+        }
+        $home = [
+            'role'  => 'teacher',
+            'ai'    => ($this->config['ai_key'] ?? '') !== '',
+            'bot'   => $this->botName,
+            'class' => ['id' => (int) $class['id'], 'name' => $class['name'], 'code' => $class['code']],
+            'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name']], $this->db->classes($id)),
+            'tests' => array_map(fn($t) => [
+                'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']),
+                'published' => (bool) $t['published'], 'solved' => count($byTest[$t['id']] ?? []),
+            ], $this->db->tests((int) $class['id'])),
+            'children' => array_map(fn($p) => [
+                'id' => (int) $p['user_id'], 'name' => $p['name'], 'username' => $p['username'],
+                'blocked' => (bool) $p['blocked'], 'solved' => count($byChild[$p['user_id']] ?? []),
+            ], $children),
+        ];
+        if (self::isOwner($this->config, $id)) {
+            $home['teachers'] = array_map(fn($t) => [
+                'id' => (int) $t['user_id'], 'name' => $t['name'], 'active' => (bool) $t['active'],
+                'owner' => self::isOwner($this->config, (int) $t['user_id']), 'classes' => (int) $t['classes'], 'children' => (int) $t['children'],
+            ], $this->db->teachers());
+        }
+        return $home;
+    }
+
+    private function testView(array $t): array
+    {
+        return ['id' => (int) $t['id'], 'class' => (int) $t['class_id'], 'title' => $t['title'], 'questions' => $t['questions'], 'published' => (bool) $t['published']];
+    }
+
+    private function saveTest(array $test, array $in): array
+    {
+        $title     = Questions::text($in['title'] ?? '', 80);
+        $questions = Questions::clean($in['questions'] ?? null);
+        if ($title === '') {
+            throw new InvalidArgumentException('Test nomini yozing.');
+        }
+        if ($test['published'] && ($questions === [] || Questions::unanswered($questions) > 0)) {
+            throw new InvalidArgumentException("Test bolalarga ochiq: hamma savolning to'g'ri javobi belgilangan bo'lsin.");
+        }
+        if ($title !== $test['title'] || $questions !== $test['questions']) {
+            $this->db->saveTest((int) $test['id'], $title, $questions);
+        }
+        return ['test' => $this->testView($this->db->test((int) $test['id']))];
+    }
+
+    private function publish(array $test, array $in): array
+    {
+        $on = ($in['on'] ?? null) === true;
+        if ($on && $test['questions'] === []) {
+            throw new InvalidArgumentException("Testda savol yo'q.");
+        }
+        $left = Questions::unanswered($test['questions']);
+        if ($on && $left > 0) {
+            throw new InvalidArgumentException("{$left} ta savolning to'g'ri javobi belgilanmagan.");
+        }
+        $this->db->publish((int) $test['id'], $on);
+        return ['test' => $this->testView($this->db->test((int) $test['id']))];
+    }
+
+    /** Hamma bolalar: yechganlar ham, hali yechmaganlar ham */
+    private function results(array $test): array
+    {
+        $byChild = [];
+        foreach ($this->db->finished(null, (int) $test['id']) as $a) {
+            $byChild[$a['user_id']][] = $a;
+        }
+        $rows = [];
+        foreach ($this->db->children((int) $test['class_id']) as $p) {
+            if (!$p['blocked']) {
+                $rows[] = ['id' => (int) $p['user_id'], 'name' => $p['name']] + self::summary($byChild[$p['user_id']] ?? []);
+            }
+        }
+        return ['title' => $test['title'], 'rows' => $rows];
+    }
+
+    /** Birinchi va eng yaxshi natija foizda: test o'zgargan bo'lsa ham solishtirsa bo'ladi */
+    private static function summary(array $attempts): array
+    {
+        $percents = array_map(fn($a) => (int) round(100 * $a['score'] / $a['total']), $attempts);
+        return ['tries' => count($attempts), 'first' => $percents[0] ?? null, 'best' => $percents === [] ? null : max($percents)];
+    }
+
+    private function childResults(array $class, int $userId): array
+    {
+        $p = array_column($this->db->children((int) $class['id']), null, 'user_id')[$userId] ?? throw new InvalidArgumentException('Bola topilmadi.');
+        return [
+            'child' => ['id' => $userId, 'name' => $p['name'], 'username' => $p['username'], 'blocked' => (bool) $p['blocked']],
+            'attempts' => array_map(fn($a) => [
+                'id' => (int) $a['id'], 'title' => $a['title'], 'score' => (int) $a['score'], 'total' => (int) $a['total'], 'at' => $a['finished_at'],
+            ], array_reverse($this->db->finished($userId, null, (int) $class['id']))),
+        ];
+    }
+
+    private function mistakes(int $id, int $attemptId): array
+    {
+        $a = $this->db->attempt($attemptId) ?? throw new InvalidArgumentException('Natija topilmadi.');
+        $this->ownTest($id, ['test' => (int) $a['test_id']]); // begona sinfning natijasi ko'rinmaydi
+        $wrong = [];
+        foreach ($a['questions'] as $n => $q) {
+            if ($a['answers'][$n] !== $q['c']) {
+                $wrong[] = ['q' => $q['q'], 'picked' => $q['o'][$a['answers'][$n]], 'correct' => $q['o'][$q['c']]];
+            }
+        }
+        return ['wrong' => $wrong];
+    }
+
+    /** @return array{0: string, 1: string}|null nomi va ichi */
+    private function file(array $in): ?array
+    {
+        if (!isset($in['file'])) {
+            return null;
+        }
+        $name = $in['file']['name'] ?? null;
+        $data = is_string($in['file']['data'] ?? null) ? base64_decode($in['file']['data'], true) : false;
+        if (!is_string($name) || $data === false || $data === '') {
+            throw new InvalidArgumentException("Fayl o'qilmadi.");
+        }
+        if (strlen($data) > FileImport::MAX_BYTES) {
+            throw new InvalidArgumentException('Fayl juda katta. 5 MB dan oshmasin.');
+        }
+        return [mb_substr($name, 0, 200), $data];
+    }
+
+    private function askAi(int $id, array $class, array $in): array
+    {
+        if (($this->config['ai_key'] ?? '') === '') {
+            throw new InvalidArgumentException('AI kaliti config.php da yozilmagan.');
+        }
+        $topic = is_string($in['topic'] ?? null) ? trim($in['topic']) : '';
+        if (mb_strlen($topic) > 20000) {
+            throw new InvalidArgumentException('Matn juda uzun. Uni fayl qilib yuboring.');
+        }
+        $file  = $this->file($in);
+        if ($topic === '' && $file === null) {
+            throw new InvalidArgumentException('Mavzuni yozing yoki fayl tanlang.');
+        }
+        $ext = $file === null ? '' : strtolower(pathinfo($file[0], PATHINFO_EXTENSION));
+        if ($file !== null && $ext !== 'pdf' && !isset(AiMaker::IMAGES[$ext])) {
+            FileImport::text($file[0], $file[1]); // ochilmasa, xatoni darhol aytamiz
+        }
+        $grade = self::int($in, 'grade');
+        $count = self::int($in, 'count');
+        $lang  = $in['language'] ?? '';
+        if ($grade < 1 || $grade > 11 || $count < 1 || $count > 30 || !is_string($lang) || !isset(AiMaker::LANGUAGES[$lang])) {
+            throw new InvalidArgumentException("Noto'g'ri so'rov.");
+        }
+
+        $perDay = (int) $this->config['ai_per_day'];
+        $path   = null;
+        if ($file !== null) {
+            if (!is_dir($this->jobDir)) {
+                mkdir($this->jobDir);
+            }
+            $path = $this->jobDir . '/' . bin2hex(random_bytes(8)) . '.bin';
+            file_put_contents($path, $file[1]);
+        }
+        $job = $this->db->addAiJob($id, [
+            'topic' => $topic, 'grade' => $grade, 'count' => $count, 'language' => $lang,
+            'file' => $file[0] ?? null, 'path' => $path, 'class' => (int) $class['id'],
+        ], $perDay, self::isOwner($this->config, $id) ? $perDay : (int) ($this->config['ai_per_teacher'] ?? 5));
+        if ($job === null) {
+            if ($path !== null) {
+                unlink($path);
+            }
+            throw new InvalidArgumentException("Bugungi AI testlar tugadi. Ertaga davom eting.");
+        }
+        return ['job' => $job];
+    }
+}

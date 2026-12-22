@@ -1,0 +1,15 @@
+# Loyiha haqida: yordamchi uchun
+
+Bolalar uchun Telegram quiz bot (PHP 8.2, SQLite). Egasi o'zbekcha (lotin) yozadi. Javoblar oddiy va qisqa bo'lsin.
+Tuzilma va ishga tushirish: `README.md`.
+
+## Qoidalar
+- Har o'zgarishdan keyin `php tests/run.php` ni ishga tushiring, yangi imkoniyatga tekshiruv qo'shing.
+- `config.php` (token, AI kaliti) va `data/` (bolalar ismi va natijalari) hech qachon GitHub'ga va chatga chiqmaydi.
+- Bola faqat o'z natijasini va o'z sinflarining testlarini ko'radi. O'qituvchi faqat o'z sinflarini: yangi amal `PageApi::ownClass()` yoki
+  `ownTest()` dan o'tsin va testdagi "begona o'qituvchi" ro'yxatiga qo'shilsin. AI ga bolalar ma'lumoti yuborilmaydi.
+- To'g'ri javob sahifaga bola javob bergandan keyingina yuboriladi (`PageApi::start` da yo'q).
+- Cheklovlar (kunlik AI soni, javobni bir marta yozish) yozuv bilan bitta qulf ichida: `Database::locked()`.
+- `php -S` bir vaqtda bitta so'rovni bajaradi: uzoq ish `api.php` da qilinmaydi, `jobs` orqali `worker.php` ga beriladi.
+- `.ps1` fayllar faqat ASCII: Windows PowerShell 5.1 boshqasini noto'g'ri o'qiydi.
+- Port 8788, tunnel nomi `QuizTunnel`: yonidagi barbershop-bot (8787) bilan to'qnashmasin.

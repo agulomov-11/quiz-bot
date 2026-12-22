@@ -1,0 +1,8 @@
+# Tokenlar GitHub'ga chiqib ketmasligi uchun
+config.php
+
+# Baza (bolalarning ismlari va natijalari bor)
+data/
+
+# Kutubxonalar: composer install o'rnatadi
+vendor/

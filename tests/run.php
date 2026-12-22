@@ -1,0 +1,355 @@
+<?php
+// Hamma testlar: php tests/run.php
+// Soxta Telegram, soxta AI va vaqtinchalik baza bilan ishlaydi: haqiqiy bazaga, tokenga va pulga tegmaydi.
+require dirname(__DIR__) . '/src/load.php';
+date_default_timezone_set('Asia/Tashkent');
+set_error_handler(function ($n, $m, $f, $l) { if (!(error_reporting() & $n)) return false; throw new ErrorException("$m ($f:$l)"); });
+
+$count = $bad = 0;
+function check(string $name, bool $ok, mixed $got = null): void
+{
+    global $count, $bad;
+    $count++;
+    if (!$ok) {
+        $bad++;
+        echo "XATO  {$name}  " . json_encode($got, JSON_UNESCAPED_UNICODE) . "\n";
+    }
+}
+function fails(callable $f, string $class = InvalidArgumentException::class): bool
+{
+    try { $f(); return false; } catch (Throwable $e) { return $e instanceof $class; }
+}
+/** Bitta savolni qisqa yozuvda: "savol|a|b*|c" */
+function brief(array $qs): array
+{
+    return array_map(fn($q) => implode('|', [$q['q'], ...array_map(fn($o, $i) => $o . ($i === $q['c'] ? '*' : ''), $q['o'], array_keys($q['o']))]), $qs);
+}
+function zip(array $files): string
+{
+    $body = $dir = '';
+    foreach ($files as $name => $text) {
+        $z = gzdeflate($text);
+        $h = pack('vvvvvVVVvv', 20, 0, 8, 0, 0, crc32($text), strlen($z), strlen($text), strlen($name), 0);
+        $dir  .= "PK\x01\x02" . pack('v', 20) . $h . pack('vvvVV', 0, 0, 0, 0, strlen($body)) . $name;
+        $body .= "PK\x03\x04" . $h . $name . $z;
+    }
+    return $body . $dir . "PK\x05\x06" . pack('vvvvVVv', 0, 0, count($files), count($files), strlen($dir), strlen($body), 0);
+}
+
+// ---------- Matn ----------
+$text = fn(string $t) => brief(FileImport::fromText($t)[0]);
+foreach ([
+    'oddiy'             => ["1. Qaysi biri meva?\nA) Sabzi\nB) Olma\nC) Non\nJavob: B\n\n2) 2+2=?\nA) 3\nB) 4\nJavob: 4", ['Qaysi biri meva?|Sabzi|Olma*|Non', '2+2=?|3|4*']],
+    'yulduzcha'         => ["1. Poytaxt?\n*A) Toshkent\nB) Andijon\n2. Rang?\nA) Ko'k\nB) Tosh +", ['Poytaxt?|Toshkent*|Andijon', "Rang?|Ko'k|Tosh*"]],
+    'bitta qatorda'     => ["1. 5-3=? A) 1 B) 2 C) 3\nJavob: B\n2. 1+1=? a) 2 b) 3\njavob: a", ['5-3=?|1|2*|3', '1+1=?|2*|3']],
+    'kalit oxirida'     => ["1. X?\nA) p\nB) q\n2. Y?\nA) r\nB) s\n\nJavoblar: 1-A, 2-B", ['X?|p*|q', 'Y?|r|s*']],
+    'kalit ustunda'     => ["1. X?\nA) p\nB) q\n2. Y?\nA) r\nB) s\nJavoblar\n1. B\n2. A", ['X?|p|q*', 'Y?|r*|s']],
+    'kirillcha'         => ["1. Қайси?\nА) бир\nБ) икки\nВ) уч\nJavob: В", ['Қайси?|бир|икки|уч*']],
+    'kirill harfli ABC' => ["1. X?\nА) p\nВ) q\nС) r\nJavob: B", ['X?|p|q*|r']],
+    'minus plyus'       => ["1. Hayvon?\n- stol\n+ mushuk\n- tosh", ['Hayvon?|stol|mushuk*|tosh']],
+    'manfiy son'        => ["1. 3-5=?\nA) -2\nB) 2\nJavob: A", ['3-5=?|-2*|2']],
+    'HEMIS'             => ["Savol bir\n====\n# to'g'ri\n====\nxato\n++++\nSavol ikki\n====\na\n====\n#b\n++++\n", ["Savol bir|to'g'ri*|xato", 'Savol ikki|a|b*']],
+    'raqamsiz'          => ["Matematika testi\n\nNechta oyoq?\nA) 2\nB) 4\n\nQaysi rang?\nA) qizil\nB) non", ['Nechta oyoq?|2|4', 'Qaysi rang?|qizil|non']],
+    'uzun savol'        => ["1. Alida 3 olma bor.\nU yana 2 ta oldi. Nechta bo'ldi?\nA) 5\nB) 6\nTo'g'ri javob: A", ["Alida 3 olma bor. U yana 2 ta oldi. Nechta bo'ldi?|5*|6"]],
+    'javobsiz'          => ["1. X?\nA) p\nB) q", ['X?|p|q']],
+    'qavsda'            => ["1. X?\nA) p\nB) q (to'g'ri)", ['X?|p|q*']],
+    'CRLF'              => ["1. X?\r\nA) p\r\nB) q\r\nJavob: A\r\n", ['X?|p*|q']],
+    'oddiy insho'       => ["Bugun havo yaxshi. Biz bog'ga bordik.\nKeyin uyga qaytdik.", []],
+] as $name => [$in, $want]) {
+    check("matn: {$name}", $text($in) === $want, $text($in));
+}
+check('matn: tashlab ketilgan sanaladi', FileImport::fromText("1. X?\nA) p\n2. Y?\nA) r\nB) s")[1] === 1);
+check('fayl: savolsiz', fails(fn() => FileImport::read('a.txt', 'salom')));
+check('fayl: eski doc', fails(fn() => FileImport::read('a.doc', 'x')));
+check('fayl: exe', fails(fn() => FileImport::read('a.exe', 'x')));
+check('fayl: katta', fails(fn() => FileImport::read('a.txt', str_repeat('a', FileImport::MAX_BYTES + 1))));
+check('fayl: 1251', brief(FileImport::read('t.txt', mb_convert_encoding("1. Что?\nА) да\nБ) нет\nОтвет: Б", 'Windows-1251', 'UTF-8'))['questions']) === ['Что?|да|нет*']);
+check('fayl: UTF-16', brief(FileImport::read('t.txt', "\xFF\xFE" . mb_convert_encoding("1. X?\nA) p\nB) q", 'UTF-16LE', 'UTF-8'))['questions']) === ['X?|p|q']);
+
+// ---------- Word ----------
+$W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+$p = fn($t, $num = '', $b = false) => '<w:p>' . ($num !== '' ? "<w:pPr><w:numPr><w:ilvl w:val=\"{$num[0]}\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>" : '') . '<w:r>' . ($b ? '<w:rPr><w:b/></w:rPr>' : '') . "<w:t>{$t}</w:t></w:r></w:p>";
+$docx = fn($body) => zip([
+    'word/document.xml'  => "<?xml version=\"1.0\"?><w:document {$W}><w:body>{$body}</w:body></w:document>",
+    'word/numbering.xml' => "<w:numbering {$W}><w:abstractNum w:abstractNumId=\"0\"><w:lvl w:ilvl=\"0\"><w:numFmt w:val=\"decimal\"/></w:lvl><w:lvl w:ilvl=\"1\"><w:numFmt w:val=\"upperLetter\"/></w:lvl></w:abstractNum><w:num w:numId=\"1\"><w:abstractNumId w:val=\"0\"/></w:num></w:numbering>",
+]);
+$r = FileImport::read('Ona tili.docx', $docx($p('Birinchi?', '0') . $p('ha', '1') . $p("yo'q", '1', true) . $p('Ikkinchi?', '0', true) . $p('bir', '1', true) . $p('ikki', '1')));
+check('word: avto raqam va qalin javob', brief($r['questions']) === ["Birinchi?|ha|yo'q*", 'Ikkinchi?|bir*|ikki'] && $r['title'] === 'Ona tili', $r);
+$r = FileImport::read('a.docx', $docx($p('1. X?', '', true) . $p('A) p', '', true) . $p('B) q', '', true)));
+check('word: hammasi qalin bo\'lsa taxmin qilinmaydi', brief($r['questions']) === ['X?|p|q'], $r);
+$r = FileImport::read('a.docx', $docx($p('1. X?') . $p('A) p') . $p('B) q', '', true) . $p('Javob: A')));
+check('word: aniq javob qalindan ustun', brief($r['questions']) === ['X?|p*|q'], $r);
+$styled = fn($s, $t) => "<w:p><w:pPr><w:pStyle w:val=\"{$s}\"/></w:pPr><w:r><w:t>{$t}</w:t></w:r></w:p>";
+$r = FileImport::read('a.docx', zip([
+    'word/document.xml'  => "<w:document {$W}><w:body>" . $styled('Heading1', 'Matematika') . $styled('ListNumber', 'X?') . $p('A) p') . $p('B) q') . $styled('ListNumber', 'Y?') . $p('A) r') . $p('B) s') . $p('Javoblar: 1-B, 2-A') . '</w:body></w:document>',
+    'word/styles.xml'    => "<w:styles {$W}><w:style w:styleId=\"ListNumber\"><w:pPr><w:numPr><w:numId w:val=\"1\"/></w:numPr></w:pPr></w:style></w:styles>",
+    'word/numbering.xml' => "<w:numbering {$W}><w:abstractNum w:abstractNumId=\"0\"><w:lvl w:ilvl=\"0\"><w:numFmt w:val=\"decimal\"/></w:lvl></w:abstractNum><w:num w:numId=\"1\"><w:abstractNumId w:val=\"0\"/></w:num></w:numbering>",
+]));
+check('word: stildagi raqam va sarlavha', brief($r['questions']) === ['X?|p|q*', 'Y?|r*|s'], $r);
+check('word: DOCTYPE rad', fails(fn() => FileImport::read('a.docx', zip(['word/document.xml' => '<!DOCTYPE a [<!ENTITY x SYSTEM "file:///etc/passwd">]><a>&x;</a>']))));
+check('word: buzilgan', fails(fn() => FileImport::read('a.docx', 'PK salom')) && fails(fn() => FileImport::read('a.docx', substr($docx($p('1. X?')), 0, 200))));
+check('word: bomba', fails(fn() => FileImport::read('a.docx', zip(['word/document.xml' => str_repeat(' ', 25_000_000)]))));
+
+// ---------- Excel va CSV ----------
+$xlsx = function (array $rows): string {
+    $s = [];
+    $x = '';
+    foreach ($rows as $i => $row) {
+        $x .= '<row>';
+        foreach ($row as $j => $v) {
+            $ref = chr(65 + $j) . ($i + 1);
+            if (is_int($v)) { $x .= "<c r=\"{$ref}\"><v>{$v}</v></c>"; }
+            elseif ($v !== '') { $s[] = "<si><t>{$v}</t></si>"; $x .= "<c r=\"{$ref}\" t=\"s\"><v>" . (count($s) - 1) . '</v></c>'; }
+        }
+        $x .= '</row>';
+    }
+    $ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+    return zip(['xl/worksheets/sheet1.xml' => "<worksheet {$ns}><sheetData>{$x}</sheetData></worksheet>", 'xl/sharedStrings.xml' => "<sst {$ns}>" . implode('', $s) . '</sst>']);
+};
+foreach ([
+    'sarlavhali'    => [[['Savol', 'A', 'B', 'C', "To'g'ri javob"], ['2+2', 3, 4, 5, 'B'], ['Meva?', 'olma', 'tosh', '', 'A']], ['2+2|3|4*|5', 'Meva?|olma*|tosh']],
+    'javob 1..3'    => [[['№', 'Savol', 'Javob 1', 'Javob 2', "To'g'ri"], [1, 'X?', 'p', 'q', 2]], ['X?|p|q*']],
+    'sarlavhasiz'   => [[['X?', 'p', 'q', 'r', 'C'], ['2+3', 4, 5, 6, 5]], ['X?|p|q|r*', '2+3|4|5*|6']],
+    'tartib raqami' => [[[1, 'X?', 'p', 'q'], [2, 'Y?', 'r', 's']], ['X?|p|q', 'Y?|r|s']],
+] as $name => [$rows, $want]) {
+    $got = brief(FileImport::read('a.xlsx', $xlsx($rows))['questions']);
+    check("excel: {$name}", $got === $want, $got);
+}
+check('csv', brief(FileImport::read('a.csv', "\xEF\xBB\xBFSavol;A;B;Javob\n\"X; Y?\";p;q;q\n")['questions']) === ['X; Y?|p|q*']);
+
+// ---------- Imzo ----------
+function sign(array $f, string $token): string
+{
+    ksort($f);
+    $s = implode("\n", array_map(fn($k, $v) => "$k=$v", array_keys($f), $f));
+    return http_build_query($f + ['hash' => hash_hmac('sha256', $s, hash_hmac('sha256', $token, 'WebAppData', true))]);
+}
+$now = 1_800_000_000;
+$u   = json_encode(['id' => 5, 'first_name' => "O'g'il"]);
+check('imzo: to\'g\'ri', InitData::user(sign(['auth_date' => $now, 'user' => $u], 'T'), 'T', $now)['id'] === 5);
+check('imzo: begona token', InitData::user(sign(['auth_date' => $now, 'user' => $u], 'B'), 'T', $now) === null);
+check('imzo: eskirgan', InitData::user(sign(['auth_date' => $now - 90000, 'user' => $u], 'T'), 'T', $now) === null);
+
+// ---------- Sahifa ----------
+$tmp = sys_get_temp_dir() . '/quiz-test-' . getmypid();
+mkdir($tmp);
+$config = ['admin_id' => '900', 'ai_key' => 'k', 'ai_per_day' => 3, 'ai_per_teacher' => 1] + require dirname(__DIR__) . '/config.example.php';
+$db  = new Database("{$tmp}/q.sqlite");
+$api = new PageApi($db, $config, "{$tmp}/jobs", 'quiz_bot');
+$do  = fn(int $id, string $action, array $in = []) => $api->handle(['id' => $id, 'username' => "u{$id}", 'first_name' => "T{$id}"], ['action' => $action] + $in);
+$doc = fn(string $n, string $d) => ['file' => ['name' => $n, 'data' => base64_encode($d)]];
+
+// Egasining birinchi sinfi o'zi ochiladi, 901 esa taklif bilan o'qituvchi bo'ladi
+$h  = $do(900, 'load');
+$A  = $h['class']['id'];
+check('egasi: bitta sinf tayyor', count($h['classes']) === 1 && $h['class']['name'] === 'Mening sinfim' && strlen($h['class']['code']) === 6 && isset($h['teachers']), $h);
+check('begona odam: kod so\'raladi', $do(1, 'load')['role'] === 'guest' && !$do(1, 'name', ['name' => 'Ali Valiyev'])['ok']);
+check('noto\'g\'ri kod', !$do(1, 'join', ['code' => 'YOQYOQ'])['ok'] && !$do(1, 'join', ['code' => ['x']])['ok']);
+check('kod kichik harfda ham bo\'ladi', $do(1, 'join', ['code' => strtolower($h['class']['code'])])['role'] === 'child');
+$do(2, 'join', ['code' => $h['class']['code']]);
+$inv = $do(900, 'invite')['invite'];
+check('taklif bir marta ishlaydi', $db->useInvite($inv, 901, 'Ikkinchi ustoz') && !$db->useInvite($inv, 902, 'x') && !$db->useInvite('yoq', 902, 'x'));
+$B2 = $do(901, 'load');
+$B  = $B2['class']['id'];
+check('ikkinchi o\'qituvchi: o\'z sinfi, egasi bo\'limisiz', $B !== $A && $B2['children'] === [] && !isset($B2['teachers']), $B2);
+check('faqat egasi taklif qiladi va to\'xtatadi', !$do(901, 'invite')['ok'] && !$do(901, 'teacher_active', ['teacher' => 900, 'on' => false])['ok'] && !$do(900, 'teacher_active', ['teacher' => 900, 'on' => false])['ok']);
+
+check('yangi bola: ism so\'raladi', $do(1, 'load')['name'] === null);
+check('ismsiz yecholmaydi', !$do(1, 'start', ['test' => 1])['ok']);
+check('bo\'sh ism rad', !$do(1, 'name', ['name' => ' 12 '])['ok']);
+$do(1, 'name', ['name' => ' Ali   Valiyev ']);
+check('ism tozalanadi', $do(1, 'load')['name'] === 'Ali Valiyev');
+foreach (['test', 'save', 'publish', 'delete', 'announce', 'results', 'child', 'mistakes', 'block', 'import', 'ai', 'job', 'class', 'class_add', 'class_rename', 'invite', 'teacher_active', 'yoq', ''] as $a) {
+    check("bola uchun yopiq: {$a}", !$do(1, $a, ['class' => $A, 'name' => 'x', 'teacher' => 901, 'test' => 1, 'child' => 1, 'attempt' => 1, 'job' => 1, 'on' => true])['ok']);
+}
+$r = $do(900, 'import', ['class' => $A] + $doc('Mevalar.txt', "1. Meva?\nA) olma\nB) tosh\nC) non\nJavob: A\n2. Rang?\nA) qizil\nB) stol"));
+$t = $r['test'];
+check('import', $r['ok'] && count($t['questions']) === 2 && !$t['published'], $r);
+check('javobsiz ochilmaydi', !$do(900, 'publish', ['test' => $t['id'], 'on' => true])['ok']);
+$t['questions'][1]['c'] = 0;
+check('saqlash', $do(900, 'save', ['test' => $t['id'], 'title' => 'Mevalar', 'questions' => $t['questions']])['ok']);
+check('yopiq test bolada yo\'q', $do(1, 'load')['tests'] === [] && !$do(1, 'start', ['test' => $t['id']])['ok']);
+check('ochish', $do(900, 'publish', ['test' => $t['id'], 'on' => true])['test']['published']);
+foreach ([
+    'bitta variant' => [['q' => 'x', 'o' => ['a'], 'c' => 0]], 'bo\'sh variant' => [['q' => 'x', 'o' => ['a', ' '], 'c' => 0]],
+    'takror' => [['q' => 'x', 'o' => ['a', 'a'], 'c' => 0]], 'javob chegaradan tashqari' => [['q' => 'x', 'o' => ['a', 'b'], 'c' => 5]],
+    'ochiq testda javobsiz' => [['q' => 'x', 'o' => ['a', 'b'], 'c' => null]], 'bo\'sh ro\'yxat' => [], 'matn' => 'x',
+] as $name => $q) {
+    check("saqlash rad: {$name}", !$do(900, 'save', ['test' => $t['id'], 'title' => 'x', 'questions' => $q])['ok']);
+}
+
+$s = $do(1, 'start', ['test' => $t['id']]);
+check('to\'g\'ri javob oldindan yuborilmaydi', array_keys($s['questions'][0]) === ['q', 'o'], $s);
+$right = fn($s, $n) => array_search(['olma', 'qizil'][$n], $s['questions'][$n]['o'], true);
+check('sakrab javob berib bo\'lmaydi', !$do(1, 'answer', ['attempt' => $s['attempt'], 'n' => 1, 'option' => 0])['ok']);
+check('begona urinish', !$do(2, 'answer', ['attempt' => $s['attempt'], 'n' => 0, 'option' => 0])['ok']);
+$wrong = $right($s, 0) === 0 ? 1 : 0;
+$a = $do(1, 'answer', ['attempt' => $s['attempt'], 'n' => 0, 'option' => $wrong]);
+check('xato javob', $a['ok'] && $a['score'] === 0 && $a['correct'] === $right($s, 0) && !$a['done'], $a);
+$a = $do(1, 'answer', ['attempt' => $s['attempt'], 'n' => 0, 'option' => $right($s, 0)]);
+check('javobni almashtirib bo\'lmaydi', $a['picked'] === $wrong && $a['score'] === 0, $a);
+$again = $do(1, 'start', ['test' => $t['id']]);
+check('davom ettirish', $again['attempt'] === $s['attempt'] && $again['answered'] === 1 && $again['questions'] === $s['questions']);
+$a = $do(1, 'answer', ['attempt' => $s['attempt'], 'n' => 1, 'option' => $right($s, 1)]);
+check('tugadi', $a['done'] && $a['score'] === 1 && $a['stars'] === 1, $a);
+check('tugagandan keyin yozilmaydi', !$do(1, 'answer', ['attempt' => $s['attempt'], 'n' => 2, 'option' => 0])['ok']);
+$s2 = $do(1, 'start', ['test' => $t['id']]);
+foreach ([0, 1] as $n) $a = $do(1, 'answer', ['attempt' => $s2['attempt'], 'n' => $n, 'option' => $right($s2, $n)]);
+check('ikkinchi urinish 3 yulduz', $a['stars'] === 3 && $do(1, 'load')['tests'][0]['stars'] === 3);
+
+$do(2, 'name', ['name' => 'Vali']);
+$sa = $do(900, 'start', ['test' => $t['id']]);
+foreach ([0, 1] as $n) $do(900, 'answer', ['attempt' => $sa['attempt'], 'n' => $n, 'option' => 0]);
+$r = $do(900, 'results', ['test' => $t['id']]);
+check('natijalar: hamma bola, o\'qituvchisiz', array_column($r['rows'], 'tries', 'name') === ['Ali Valiyev' => 2, 'Vali' => 0] && $r['rows'][0]['first'] === 50 && $r['rows'][0]['best'] === 100, $r);
+$h = $do(900, 'load');
+check('o\'qituvchi bosh sahifasi', $h['tests'][0]['solved'] === 1 && count($h['children']) === 2, $h);
+$c = $do(900, 'child', ['class' => $A, 'child' => 1]);
+$m = $do(900, 'mistakes', ['attempt' => $c['attempts'][1]['id']]);
+// Begona o'qituvchi hech qaysi yo'l bilan bu sinfga kira olmaydi
+$T = ['test' => $t['id']];
+foreach ([
+    ['test', $T], ['save', $T + ['title' => 'x', 'questions' => $t['questions']]], ['publish', $T + ['on' => false]], ['delete', $T], ['announce', $T],
+    ['results', $T], ['start', $T], ['class', ['class' => $A]], ['class_rename', ['class' => $A, 'name' => 'x']], ['child', ['class' => $A, 'child' => 1]],
+    ['child', ['class' => $B, 'child' => 1]], ['mistakes', ['attempt' => $c['attempts'][1]['id']]], ['block', ['class' => $A, 'child' => 1, 'on' => true]],
+    ['import', ['class' => $A] + $doc('a.txt', "1. X?\nA) p\nB) q")], ['ai', ['class' => $A, 'topic' => 'x', 'grade' => 1, 'count' => 5, 'language' => 'uz']],
+] as [$action, $in]) {
+    check("begona o'qituvchi: {$action}", !$do(901, $action, $in)['ok']);
+}
+$do(901, 'block', ['class' => $B, 'child' => 1, 'on' => true]);
+check('begona sinfdan chiqarish ta\'sir qilmaydi', $do(1, 'load')['ok'] && count($do(1, 'load')['tests']) === 1);
+$tb = $do(901, 'import', ['class' => $B] + $doc('Begona.txt', "1. X?\nA) p\nB) q\nJavob: A"))['test'];
+$do(901, 'publish', ['test' => $tb['id'], 'on' => true]);
+check('bola boshqa sinf testini ko\'rmaydi', count($do(1, 'load')['tests']) === 1 && !$do(1, 'start', ['test' => $tb['id']])['ok']);
+$do(1, 'join', ['code' => $B2['class']['code']]);
+check('ikki sinfdagi bola ikkalasini ko\'radi', array_column($do(1, 'load')['tests'], 'class') === ['Mening sinfim', 'Mening sinfim'] && $do(1, 'start', ['test' => $tb['id']])['ok']);
+check('o\'qituvchi bolaning boshqa sinfdagi natijasini ko\'rmaydi', $do(901, 'child', ['class' => $B, 'child' => 1])['attempts'] === []);
+check('sinf qo\'shish va nomlash', ($n = $do(901, 'class_add', ['name' => '2-B']))['class']['name'] === '2-B' && $do(901, 'load')['class']['name'] === '2-B'
+    && $do(901, 'class_rename', ['class' => $n['class']['id'], 'name' => '3-B'])['class']['name'] === '3-B' && !$do(901, 'class_add', ['name' => ' '])['ok']);
+$tl = array_column($do(900, 'load')['teachers'], null, 'id');
+check('egasi o\'qituvchilarni sanoq bilan ko\'radi', $tl[901]['classes'] === 2 && $tl[901]['children'] === 1 && $tl[900]['owner'], $tl);
+$do(900, 'teacher_active', ['teacher' => 901, 'on' => false]);
+check('to\'xtatilgan o\'qituvchi kira olmaydi', !$do(901, 'test', ['test' => $tb['id']])['ok'] && $do(901, 'load')['role'] === 'guest');
+$do(900, 'teacher_active', ['teacher' => 901, 'on' => true]);
+check('qaytarilgan o\'qituvchi', $do(901, 'test', ['test' => $tb['id']])['ok']);
+
+check('xatolari', count($c['attempts']) === 2 && count($m['wrong']) === 1 && $m['wrong'][0]['correct'] === 'olma', $m);
+
+// Test o'zgarsa, eski natija joyida, yarim qolgan urinish yangidan boshlanadi
+$half = $do(2, 'start', ['test' => $t['id']]);
+$t['questions'][] = ['q' => 'Yangi?', 'o' => ['a', 'b'], 'c' => 1];
+$do(900, 'save', ['test' => $t['id'], 'title' => 'Mevalar', 'questions' => $t['questions']]);
+check('o\'zgargan test yangidan', ($n = $do(2, 'start', ['test' => $t['id']]))['attempt'] !== $half['attempt'] && count($n['questions']) === 3);
+check('eski natija o\'zgarmaydi', $do(900, 'results', ['test' => $t['id']])['rows'][0]['best'] === 100);
+
+$do(900, 'block', ['class' => $A, 'child' => 2, 'on' => true]);
+check('chiqarilgan bola kira olmaydi', !$do(2, 'load')['ok'] && !$do(2, 'name', ['name' => 'Boshqa'])['ok'] && !$do(2, 'join', ['code' => $h['class']['code']])['ok'] && !$do(2, 'start', $T)['ok'] && count($do(900, 'results', ['test' => $t['id']])['rows']) === 1);
+$do(900, 'block', ['class' => $A, 'child' => 2, 'on' => false]);
+check('qaytarish', $do(2, 'load')['ok']);
+
+// ---------- AI navbati ----------
+$ask = ['class' => $A, 'topic' => 'Qo\'shish', 'grade' => 1, 'count' => 5, 'language' => 'uz'];
+check('AI: mavzusiz rad', !$do(900, 'ai', ['topic' => ' '] + $ask)['ok']);
+check('AI: noto\'g\'ri son', !$do(900, 'ai', ['count' => 500] + $ask)['ok']);
+check('AI: yaroqsiz fayl', !$do(900, 'ai', $ask + $doc('a.docx', 'x'))['ok']);
+$j = $do(900, 'ai', $ask + $doc('b.png', 'rasm'));
+check('AI: navbatga tushdi', $j['ok'] && $do(900, 'job', ['job' => $j['job']])['status'] === 'new', $j);
+check('AI: begona ish ko\'rinmaydi', !$do(901, 'job', ['job' => $j['job']])['ok']);
+$do(900, 'ai', $ask);
+$askB = ['class' => $B] + $ask;
+check('AI: o\'qituvchi chegarasi', $do(901, 'ai', $askB)['ok'] && !$do(901, 'ai', $askB)['ok']);
+check('AI: kunlik chegara', !$do(900, 'ai', $ask + $doc('b.png', 'rasm'))['ok'] && count(glob("{$tmp}/jobs/*")) === 1);
+$job = $db->takeJob();
+check('AI: ish olinadi', (int) $job['id'] === $j['job'] && file_get_contents($job['params']['path']) === 'rasm');
+$db->failRunning();
+check('AI: to\'xtab qolgan ish xato bo\'ladi', $do(900, 'job', ['job' => $j['job']])['status'] === 'error');
+
+// ---------- AI so'rovi (soxta server) ----------
+if (is_file(dirname(__DIR__) . '/vendor/autoload.php')) {
+    require dirname(__DIR__) . '/vendor/autoload.php';
+    restore_error_handler();
+    $sent = null;
+    $ai = function (array|int $reply, string $stop = 'end_turn') use (&$sent, $config) {
+        $body = is_int($reply)
+            ? ['type' => 'error', 'error' => ['type' => 'x', 'message' => 'x']]
+            : ['id' => 'm', 'type' => 'message', 'role' => 'assistant', 'model' => 'x', 'stop_reason' => $stop, 'stop_sequence' => null,
+               'content' => [['type' => 'text', 'text' => json_encode($reply)]], 'usage' => ['input_tokens' => 1, 'output_tokens' => 1]];
+        $http = new GuzzleHttp\Client(['handler' => function ($req) use (&$sent, $body, $reply) {
+            $sent = [$req->getHeaderLine('anthropic-beta'), json_decode((string) $req->getBody(), true), $req->getHeaderLine('x-api-key')];
+            return GuzzleHttp\Promise\Create::promiseFor(new GuzzleHttp\Psr7\Response(is_int($reply) ? $reply : 200, ['Content-Type' => 'application/json'], json_encode($body)));
+        }]);
+        return new AiMaker($config, new Anthropic\Client(apiKey: 'k', requestOptions: ['transporter' => $http, 'maxRetries' => 0]));
+    };
+    $q = ['question' => '🍎🍎 Nechta?', 'options' => ['1', '2', '3'], 'correct_index' => 1];
+    $p = $ask + ['file' => null, 'path' => null];
+    $r = $ai(['title' => 'Sanash', 'questions' => [$q, ['options' => ['1', '1']] + $q, ['correct_index' => 9] + $q]])->make($p, null);
+    check('AI: yaroqsiz savollar tashlanadi', brief($r['questions']) === ['🍎🍎 Nechta?|1|2*|3'] && $r['title'] === 'Sanash', $r);
+    check('AI: so\'rov tuzilishi', $sent[1]['model'] === 'claude-opus-5-6' && $sent[1]['max_tokens'] === 16000 && $sent[1]['fallbacks'] === 'default'
+        && $sent[1]['output_config']['format']['type'] === 'json_schema' && $sent[1]['output_config']['effort'] === 'medium' && str_contains($sent[0], 'server-side-fallback'), $sent);
+    $ai(['title' => 'x', 'questions' => [$q]])->make(['file' => 'k.PDF'] + $p, 'pdfdata');
+    check('AI: PDF', $sent[1]['messages'][0]['content'][0] === ['type' => 'document', 'source' => ['type' => 'base64', 'data' => base64_encode('pdfdata'), 'media_type' => 'application/pdf']]
+        || $sent[1]['messages'][0]['content'][0]['source']['media_type'] === 'application/pdf', $sent[1]['messages']);
+    $ai(['title' => 'x', 'questions' => [$q]])->make(['file' => 'rasm.jpg'] + $p, 'img');
+    check('AI: rasm', $sent[1]['messages'][0]['content'][0]['source']['media_type'] === 'image/jpeg');
+    check('AI: rad etdi', fails(fn() => $ai(['title' => 'x'], 'refusal')->make($p, null), RuntimeException::class));
+    check('AI: yarim javob', fails(fn() => $ai(['title' => 'x', 'questions' => [$q]], 'max_tokens')->make($p, null), RuntimeException::class));
+    foreach ([401 => 'kaliti', 429 => 'band', 500 => 'javob bermadi'] as $code => $word) {
+        $msg = '';
+        try { $ai($code)->make($p, null); } catch (RuntimeException $e) { $msg = $e->getMessage(); }
+        check("AI: {$code}", str_contains($msg, $word), $msg);
+    }
+} else {
+    echo "vendor/ yo'q: AI testlari o'tkazib yuborildi (composer install)\n";
+}
+
+// ---------- Chat ----------
+class Fake extends Telegram
+{
+    public array $log = [];
+    public ?string $file = null;
+    public function __construct() {}
+    public function request(string $m, array $p = []): array { $this->log[] = $p; return ['ok' => true]; }
+    public function download(string $id, int $max): ?string { return $this->file; }
+}
+$tg  = new Fake;
+$bot = new QuizBot($tg, $db, $config, $tmp);
+$say = function (int $id, array $m) use ($tg, $bot) { $tg->log = []; $bot->handleUpdate(['message' => $m + ['from' => ['id' => $id], 'chat' => ['id' => $id, 'type' => 'private']]]); return $tg->log; };
+check('chat: sahifa yo\'q', str_contains($say(1, ['text' => '/start'])[0]['text'], 'yoqilmoqda') && !isset($tg->log[0]['reply_markup']));
+file_put_contents("{$tmp}/api-url.txt", 'https://a-b.trycloudflare.com');
+$code = $h['class']['code'];
+check('chat: noto\'g\'ri havola', str_contains($say(7, ['text' => '/start sYOQYOQ'])[0]['text'], 'eskirgan') && $db->memberships(7) === []);
+check('chat: havola', $say(7, ['text' => "/start s{$code}_7"])[0]['reply_markup']['inline_keyboard'][0][0]['web_app']['url'] === 'https://a-b.trycloudflare.com/?t=7');
+check('chat: havola sinfga qo\'shadi', $db->memberships(7) === [['class_id' => $A, 'blocked' => 0]]);
+$say(900, ['text' => "/start s{$code}"]);
+check('chat: o\'qituvchi bola bo\'lib qo\'shilmaydi', $db->memberships(900) === []);
+check('chat: taklif', str_contains($say(903, ['text' => '/start o' . $db->addInvite()])[0]['text'], 'ustoz') && PageApi::isTeacher($config, $db, 903));
+check('chat: soxta taklif', str_contains($say(904, ['text' => '/start o' . str_repeat('a', 24)])[0]['text'], 'taklif') && !PageApi::isTeacher($config, $db, 904));
+check('chat: myid', str_contains($say(1, ['text' => '/myid'])[0]['text'], '<code>1</code>'));
+$tg->file = "1. X?\nA) p\nB) q";
+$before = count($db->tests($A));
+$say(1, ['document' => ['file_id' => 'f', 'file_name' => 'a.txt']]);
+check('chat: bolaning fayli olinmaydi', count($db->tests($A)) === $before);
+check('chat: o\'qituvchi fayli', str_contains($say(900, ['document' => ['file_id' => 'f', 'file_name' => '<b>.txt']])[0]['text'], '&lt;b&gt;') && count($db->tests($A)) === $before + 1, $tg->log);
+$tg->log = [];
+$bot->handleUpdate(['message' => ['from' => ['id' => 1], 'chat' => ['id' => -5, 'type' => 'group'], 'text' => '/start']]);
+check('chat: guruhda jim', $tg->log === []);
+$db->backup("{$tmp}/copy.sqlite");
+check('nusxa', count((new Database("{$tmp}/copy.sqlite"))->children($A)) === 2);
+
+// ---------- Sinflar yo'q paytdagi baza ----------
+$old = new PDO("sqlite:{$tmp}/old.sqlite");
+$old->exec("CREATE TABLE tests (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, questions TEXT NOT NULL, published INTEGER NOT NULL DEFAULT 0, deleted INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL);
+    CREATE TABLE players (user_id INTEGER PRIMARY KEY, name TEXT NOT NULL, username TEXT, blocked INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+    INSERT INTO tests (title, questions, published, created_at) VALUES ('Eski', '[]', 1, 'x'); INSERT INTO players VALUES (5, 'Eski bola', NULL, 0, 'x'), (6, 'Chiqarilgan', NULL, 1, 'x')");
+$old  = null;
+$oldDb = new Database("{$tmp}/old.sqlite");
+$oh   = (new PageApi($oldDb, $config, $tmp))->handle(['id' => 900, 'first_name' => 'E'], ['action' => 'load']);
+check('eski baza egasining sinfiga o\'tadi', array_column($oh['tests'], 'title') === ['Eski'] && array_column($oh['children'], 'blocked', 'name') === ['Eski bola' => false, 'Chiqarilgan' => true], $oh);
+$oldDb = null;
+
+unset($db, $api, $bot);
+array_map(fn($f) => @unlink($f), [...glob("{$tmp}/jobs/*"), ...glob("{$tmp}/*.*")]);
+@rmdir("{$tmp}/jobs");
+@rmdir($tmp);
+echo $bad === 0 ? "HAMMA TESTLAR O'TDI: {$count} ta\n" : "{$bad} ta XATO, jami {$count}\n";
+exit($bad === 0 ? 0 : 1);

@@ -1,0 +1,52 @@
+# 🎈 Quiz bot (PHP)
+
+Telegram bot: bolalar testni Telegram ichida ochiladigan sahifada yechadi va yulduzcha yig'adi.
+O'qituvchi test tuzadi (fayldan yoki AI bilan), o'z sinfidagi bolalar ro'yxati va natijalarini ko'radi.
+
+## Ishga tushirish (Windows, XAMPP)
+1. @BotFather → `/newbot` → tokenni oling. **Yangi bot oching**, boshqa ishlab turgan botning tokenini qo'ymang.
+2. `config.example.php` ni `config.php` ga nusxalang, `token` ni yozing.
+3. `cloudflared.exe` kerak: yonidagi `barbershop-bot` papkasida bo'lsa, o'zi topadi.
+   Bo'lmasa [yuklab](https://github.com/cloudflare/cloudflared/releases), `data/bin/cloudflared.exe` ga qo'ying.
+4. `start-bot.bat` ni oching. Botga `/myid` yozing, chiqqan raqamni `config.php` dagi `admin_id` ga qo'ying va oynani qayta oching.
+5. Bir daqiqada chatda «Ochish» tugmasi chiqadi.
+
+Kompyuter yonganda o'zi yoqilishi uchun: `deploy/windows/enable-autostart.ps1`.
+
+**AI** (ixtiyoriy, pullik): kalitni https://platform.claude.com dan olib, `ai_key` ga yozing.
+`vendor/` papkasi bo'lmasa, avval `composer install` ni bajaring. Qolgan hamma narsa usiz ham ishlaydi.
+
+## Sinflar va o'qituvchilar
+- **Bot egasi** (`admin_id`) o'zi ham o'qituvchi. Birinchi marta ochganda unga bitta sinf tayyor turadi.
+- **Bolalar** sinf havolasi yoki 6 belgili kod orqali kiradi: «Bolalar» → «Sinf havolasini ulashish». Havolasiz kirgan odam hech narsa ko'rmaydi.
+- **Yangi o'qituvchi:** sinf nomini bosing → «O'qituvchilar» → «O'qituvchi taklif qilish». Havola 7 kun va faqat bir kishi uchun ishlaydi.
+- Har o'qituvchi faqat o'z sinflarini ko'radi. Bot egasi boshqalarda nechta sinf va bola borligini ko'radi, ismlar va natijalarni emas.
+- AI hisobidan pul egasidan ketadi, shuning uchun taklif qilingan o'qituvchiga kunlik chegara bor (`ai_per_teacher`).
+
+## Savollar fayli
+Word (.docx) va TXT:
+```
+1. Qaysi biri meva?
+A) Sabzi
+B) Olma
+C) Kartoshka
+Javob: B
+```
+To'g'ri javobni boshqacha ham belgilasa bo'ladi: `*B) Olma`, `B) Olma +`, Word'da faqat shu variantni qalin qilish,
+yoki oxirida `Javoblar: 1-B, 2-A`. HEMIS ko'rinishi (`====`, `++++`, `#`) ham o'qiladi.
+
+Excel va CSV: `Savol | A | B | C | To'g'ri javob` ustunlari.
+
+Javobi topilmagan savollar sahifada sariq ramka bilan ko'rinadi, uni bosib belgilaysiz.
+
+## Tuzilma
+| Fayl | Vazifasi |
+|---|---|
+| `bot.php`, `src/QuizBot.php` | Chat: «Ochish» tugmasi, o'qituvchi yuborgan fayl |
+| `api.php`, `src/PageApi.php`, `src/InitData.php` | Sahifa so'rovlari, Telegram imzosi va ruxsatlar |
+| `page/index.html` | Sahifa (Telegram Mini App): bola va o'qituvchi qismi |
+| `src/FileImport.php`, `src/Questions.php` | Fayldan savol ajratish va tekshirish |
+| `worker.php`, `src/AiMaker.php` | AI test va hamma bolaga xabar, alohida jarayonda |
+| `src/Database.php` | SQLite (`data/quiz.sqlite`), har kuni nusxasi `data/backup/` da |
+
+Testlar: `php tests/run.php` (haqiqiy bot, baza va AI hisobiga tegmaydi).
