@@ -13,6 +13,10 @@ O'qituvchi test tuzadi (fayldan yoki AI bilan), o'z sinfidagi bolalar ro'yxati v
 
 Kompyuter yonganda o'zi yoqilishi uchun: `deploy/windows/enable-autostart.ps1`.
 
+**Chatlar ro'yxatida «Ochish» tugmasi** (BotFather → Mini App): unga doimiy manzil kerak, tunnelniki esa har safar o'zgaradi.
+GitHub'da Settings → Pages → `main` / `docs` ni yoqing, `config.php` da `publish_address` ni `true` qiling va BotFather'ga
+`https://<egasi>.github.io/<repo>/` ni yozing. Bot faqat sahifa manzilini `manzil` tarmog'iga yuklab turadi (`publish.php`).
+
 **AI** (ixtiyoriy, pullik): kalitni https://platform.claude.com dan olib, `ai_key` ga yozing.
 `vendor/` papkasi bo'lmasa, avval `composer install` ni bajaring. Qolgan hamma narsa usiz ham ishlaydi.
 
@@ -51,6 +55,7 @@ Javobi topilmagan savollar sahifada sariq ramka bilan ko'rinadi, uni bosib belgi
 | `bot.php`, `src/QuizBot.php` | Chat: «Ochish» tugmasi, o'qituvchi yuborgan fayl |
 | `api.php`, `src/PageApi.php`, `src/InitData.php` | Sahifa so'rovlari, Telegram imzosi va ruxsatlar |
 | `page/index.html` | Sahifa (Telegram Mini App): bola va o'qituvchi qismi |
+| `docs/index.html`, `publish.php` | Doimiy manzil: hozirgi sahifani topib ochadi |
 | `src/FileImport.php`, `src/Questions.php` | Fayldan savol ajratish va tekshirish |
 | `worker.php`, `src/AiMaker.php` | AI test va hamma bolaga xabar, alohida jarayonda |
 | `src/Database.php` | SQLite (`data/quiz.sqlite`), har kuni nusxasi `data/backup/` da |

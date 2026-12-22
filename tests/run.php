@@ -367,6 +367,23 @@ check('chat: guruhda jim', $tg->log === []);
 $db->backup("{$tmp}/copy.sqlite");
 check('nusxa', count((new Database("{$tmp}/copy.sqlite"))->children($A)) === 2);
 
+// ---------- Doimiy manzil: faqat manzil yuklanadi, main ga tegmaydi ----------
+$pub = "{$tmp}/pub";
+mkdir("{$pub}/data", 0777, true);
+copy(dirname(__DIR__) . '/publish.php', "{$pub}/publish.php");
+file_put_contents("{$pub}/data/api-url.txt", "https://a-b.trycloudflare.com\n");
+$sh = fn(string $c) => trim((string) shell_exec($c . ' 2>&1'));
+$sh('git init -q --bare ' . escapeshellarg("{$pub}/o.git") . ' && git -C ' . escapeshellarg($pub) . ' init -q && git -C ' . escapeshellarg($pub) . ' remote add origin ' . escapeshellarg("{$pub}/o.git"));
+$run = fn() => $sh(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("{$pub}/publish.php"));
+$run();
+$in = 'git -C ' . escapeshellarg("{$pub}/o.git");
+check('manzil yuklandi', $sh("{$in} show manzil:manzil.txt") === 'https://a-b.trycloudflare.com' && $sh("{$in} ls-tree -r --name-only manzil") === 'manzil.txt', @file_get_contents("{$pub}/data/publish.log"));
+file_put_contents("{$pub}/data/api-url.txt", 'https://yomon.example.com');
+$run();
+check('begona manzil yuklanmaydi', $sh("{$in} show manzil:manzil.txt") === 'https://a-b.trycloudflare.com' && str_contains(file_get_contents("{$pub}/data/publish.log"), 'XATO'));
+$rm = function (string $d) use (&$rm) { foreach (array_diff(scandir($d), ['.', '..']) as $f) { is_dir("{$d}/{$f}") ? $rm("{$d}/{$f}") : (@chmod("{$d}/{$f}", 0666) && @unlink("{$d}/{$f}")); } @rmdir($d); };
+$rm($pub);
+
 // ---------- Sinflar yo'q paytdagi baza ----------
 $old = new PDO("sqlite:{$tmp}/old.sqlite");
 $old->exec("CREATE TABLE tests (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, questions TEXT NOT NULL, published INTEGER NOT NULL DEFAULT 0, deleted INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL);

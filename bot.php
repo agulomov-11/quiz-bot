@@ -35,6 +35,7 @@ $run    = bin2hex(random_bytes(8)); // worker shu belgi o'zgarsa yoki eskirsa, o
 $worker = null;
 $url    = null;
 $offset = 0;
+$publishedAt = 0;
 while (true) {
     file_put_contents("{$data}/bot-alive.txt", $run);
     if ($worker === null || !proc_get_status($worker)['running']) {
@@ -51,6 +52,14 @@ while (true) {
             $url = $now;
             echo $now === '' ? "Sahifa hali ochilmagan\n" : "Sahifa: {$now}\n";
         }
+    }
+
+    // BotFather'dagi doimiy sahifa (docs/) shu manzilni GitHub'dan o'qiydi
+    if (!empty($config['publish_address']) && $now !== '' && time() - $publishedAt >= 60
+        && $now !== rtrim((string) @file_get_contents("{$data}/published-url.txt"), '/') . '/') {
+        $publishedAt = time();
+        $command = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/publish.php');
+        pclose(popen(PHP_OS_FAMILY === 'Windows' ? "start /B \"\" {$command} >NUL 2>&1" : "{$command} >/dev/null 2>&1 &", 'r'));
     }
 
     // Bazaning kunlik nusxasi, oxirgi 14 tasi saqlanadi

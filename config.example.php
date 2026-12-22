@@ -20,4 +20,8 @@ return [
 
     // Faqat serverda: sahifaning doimiy manzili (https://...). Kompyuterda bo'sh qolsin, tunnel o'zi topadi.
     'webapp_url' => '',
+
+    // true: hozirgi sahifa manzili GitHub'dagi "manzil" tarmog'iga yozib turiladi, BotFather'ga qo'yilgan doimiy sahifa
+    // (docs/, GitHub Pages) shuni o'qiydi. Kompyuterda git shu repoga yoza olishi kerak.
+    'publish_address' => false,
 ];

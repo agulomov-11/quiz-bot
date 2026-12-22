@@ -23,6 +23,7 @@ header('X-Content-Type-Options: nosniff');
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     if ($path === '/health') {
+        header('Access-Control-Allow-Origin: *'); // docs/index.html shu bilan manzil ishlayotganini biladi
         answer(200, ['service' => 'quiz']); // ishlab turganini tekshirish uchun
     }
     if ($path !== '/') {
