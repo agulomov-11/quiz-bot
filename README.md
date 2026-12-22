@@ -5,11 +5,11 @@ O'qituvchi test tuzadi (fayldan yoki AI bilan), o'z sinfidagi bolalar ro'yxati v
 
 ## Ishga tushirish (Windows, XAMPP)
 1. @BotFather → `/newbot` → tokenni oling. **Yangi bot oching**, boshqa ishlab turgan botning tokenini qo'ymang.
-2. `config.example.php` ni `config.php` ga nusxalang, `token` ni yozing.
+2. `sozlash.bat` ni ikki marta bosing: token va Telegram ID ni so'raydi, `config.php` ni o'zi yozadi va botni yoqadi.
+   ID ni bilmasangiz, @userinfobot ga yozing. Qo'lda qilish: `config.example.php` ni `config.php` ga nusxalab to'ldiring.
 3. `cloudflared.exe` kerak: yonidagi `barbershop-bot` papkasida bo'lsa, o'zi topadi.
    Bo'lmasa [yuklab](https://github.com/cloudflare/cloudflared/releases), `data/bin/cloudflared.exe` ga qo'ying.
-4. `start-bot.bat` ni oching. Botga `/myid` yozing, chiqqan raqamni `config.php` dagi `admin_id` ga qo'ying va oynani qayta oching.
-5. Bir daqiqada chatda «Ochish» tugmasi chiqadi.
+4. Bir daqiqada chatda «Ochish» tugmasi chiqadi. Keyingi safar faqat `start-bot.bat` ni oching.
 
 Kompyuter yonganda o'zi yoqilishi uchun: `deploy/windows/enable-autostart.ps1`.
 
