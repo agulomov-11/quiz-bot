@@ -12,6 +12,7 @@ Tuzilma va ishga tushirish: `README.md`.
 - Cheklovlar (kunlik AI soni, javobni bir marta yozish) yozuv bilan bitta qulf ichida: `Database::locked()`.
 - Fanlar: `PageApi::SUBJECTS`. Tayyor testning fani papkasidan yoki fayldagi «Fan:» qatoridan olinadi, fayl ko'chirilmaydi.
 - `php -S` bir vaqtda bitta so'rovni bajaradi: uzoq ish `api.php` da qilinmaydi, `jobs` orqali `worker.php` ga beriladi.
+- Ingliz tili ovozlari: `page/ovoz/royxat.txt` ga matn qo'shib, `deploy/windows/make-voices.ps1` ni ishga tushiring. Ovozi bor matn yonida 🔊 o'zi chiqadi (`PageApi::sound`). mp3 fayllar GitHub'ga yuklanmaydi, yangi kompyuterda shu skript qayta yaratadi.
 - `.ps1` fayllar faqat ASCII: Windows PowerShell 5.1 boshqasini noto'g'ri o'qiydi.
 - Port 8788, tunnel nomi `QuizTunnel`: yonidagi barbershop-bot (8787) bilan to'qnashmasin.
 - Savol matni: «kim» faqat odamga, hayvon va narsaga «nima» yoki «qaysi». Uch va undan ko'p narsa solishtirilsa «eng» yoziladi. Savol to'liq gap bo'lsin.

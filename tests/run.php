@@ -221,6 +221,29 @@ check('begona sinfdan chiqarish ta\'sir qilmaydi', $do(1, 'load')['ok'] && count
 
 // ---------- Tayyor testlar ----------
 $ready = (new Library(dirname(__DIR__) . '/kitoblar'))->all();
+
+// Ingliz tili ovozlari: ro'yxatdagi har matnning fayli bor, testdagi inglizcha variantlar ovozsiz qolmagan
+if (glob(dirname(__DIR__) . '/page/ovoz/*.mp3') === []) echo "ovoz fayllari yo'q: ovoz testlari o'tkazib yuborildi (make-voices.ps1)\n"; else {
+$lines = file(dirname(__DIR__) . '/page/ovoz/royxat.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+check('ovoz: har matnning fayli bor', array_filter($lines, fn($x) => PageApi::sound($x) === null) === []);
+check('ovoz: ortiqcha fayl yo\'q', count(glob(dirname(__DIR__) . '/page/ovoz/*.mp3')) === count(array_unique(array_map(PageApi::sound(...), $lines))));
+check('ovoz: o\'zbekcha matn va yo\'lda yo\'q', array_filter(array_map(PageApi::sound(...), ['Mushuk', "Yo'q", '🍎', '', '../config', '10'])) === []);
+$half = [];
+foreach ($ready as $key => $r) {
+    if (!str_starts_with($key, '1-sinf/ingliz-tili/')) continue;
+    foreach ($r['questions'] as $i => $q) {
+        $n = count(array_filter(array_map(PageApi::sound(...), $q['o'])));
+        if ($n !== 0 && $n !== count($q['o'])) $half[] = "{$key} #" . ($i + 1); // bir variantda ovoz bo'lib, boshqasida bo'lmasa, javobni sezdirib qo'yadi
+    }
+}
+check('ovoz: variantlarning hammasida yoki hech birida', $half === [], $half);
+$r = $ready['1-sinf/ingliz-tili/05-animals'];
+$db->addReady($A, ['1-sinf/ingliz-tili/05-animals' => $r]);
+$en = array_values(array_filter($do(900, 'load', ['class' => $A])['tests'], fn($x) => $x['title'] === $r['title']))[0];
+$sq = $do(900, 'start', ['test' => $en['id']])['questions'][0];
+check('ovoz: savol bilan boradi, javobni aytmaydi', count(array_filter($sq['os'])) === 3 && !isset($sq['c']), $sq);
+$do(900, 'delete', ['test' => $en['id']]);
+}
 $keys  = array_keys($ready);
 check('tayyor testlar o\'qiladi, hammasida javob bor', count($ready) >= 38 && array_sum(array_map(fn($t) => Questions::unanswered($t['questions']), $ready)) === 0, count($ready));
 check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/08-qoshish-10']['title'] === "8. Qo'shish (10 ichida)" && str_ends_with($ready['1-sinf/matematika/01-narsalar-farqi']['group'], ': Boshlanish'));

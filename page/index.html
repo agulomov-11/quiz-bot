@@ -160,6 +160,13 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; margin-bottom: 10px;
   text-align: left; font-size: 20px; font-weight: 600; border: 3px solid var(--line); border-radius: 18px; background: var(--card);
 }
+.hears { display: flex; gap: 8px; margin-bottom: 10px; }
+.hears .opt { flex: 1; min-width: 0; margin: 0; }
+.hear { flex: none; display: grid; place-items: center; width: 58px; padding: 0; border: 3px solid var(--line); border-radius: 18px; background: var(--card); color: var(--go); }
+.hear .ic { width: 28px; height: 28px; }
+.hear.on { background: var(--go-bg); border-color: var(--go); }
+.ask .hear { display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 48px; margin: 14px auto 0; padding: 6px 18px; font-size: 17px; font-weight: 700; }
+.ask > .hear { display: flex; width: fit-content; }
 .opt span { min-width: 0; overflow-wrap: anywhere; }
 .opt i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; background: var(--c); }
 .opt:disabled { cursor: default; color: inherit; }
@@ -263,6 +270,7 @@ const ICONS = {
   boshlangich: 'M12 3l4.5 7.5h-9zM4 14h6.5v6.5H4zM13.8 17.2a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0',
   matematika: 'M4 7h6M7 4v6M14 7h6M5 15l4 4M9 15l-4 4M14 15.5h6M14 19h6', 'ona-tili-va-oqish': 'M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14',
   'ingliz-tili': 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3c3 2.6 3.6 6 3.6 9S15 18.400 12 21c-3-2.600-3.600-6-3.600-9S9 5.600 12 3', 'tabiiy-fanlar': 'M5 19C4 10 9 4 20 4c0 11-6 16-13 14M5 21c1-5 4-9 9-11',
+  sound: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11',
   tarbiya: 'M12 20s-8-4.700-8-10.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15.300 12 20 12 20z', all: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
 };
 function icon(name) {
@@ -295,6 +303,7 @@ function show(onBack, ...nodes) {
   nav.querySelectorAll('button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   tab = null;
   screen++;
+  silence();
   dirty = false;
   back = onBack;
   if (tg && tg.isVersionAtLeast('6.1')) onBack ? tg.BackButton.show() : tg.BackButton.hide();
@@ -511,6 +520,35 @@ function play(testId) {
   }, leave);
 }
 
+/* Inglizcha so'zlar ovozi. Fayl savol chiqishi bilan yuklanadi: iPhone'da ovoz faqat bosilgan zahoti yangray oladi */
+const player = new Audio(), sounds = {}; // nom => blob manzili yoki yuklanayotgan Promise
+let hearing = null; // hozir yangrayotgan tugma
+function silence() { player.pause(); if (hearing) hearing.classList.remove('on'); hearing = null; }
+player.onended = silence;
+function loadSound(name) {
+  if (!sounds[name]) {
+    sounds[name] = fetch('/ovoz/' + name + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(b => sounds[name] = URL.createObjectURL(b)).catch(() => { delete sounds[name]; });
+  }
+  return sounds[name];
+}
+function hear(name, label, text) {
+  loadSound(name);
+  const start = url => {
+    silence();
+    if (!url || !b.isConnected) return;
+    hearing = b;
+    b.classList.add('on');
+    player.src = url;
+    player.play().catch(() => { if (hearing === b) silence(); });
+  };
+  const b = el('button', { class: 'hear', 'aria-label': 'Eshitish: ' + label, onclick: () => {
+    const s = loadSound(name);
+    typeof s === 'string' ? start(s) : s.then(start);
+  } }, icon('sound'), text);
+  return b;
+}
+
 function question(g) {
   const q = g.questions[g.n], total = g.questions.length, last = g.n === total - 1;
   const fill = el('i', { style: `width:${100 * g.n / total}%` });
@@ -554,7 +592,8 @@ function question(g) {
   }
   show(to(g.leave.label, () => ask("Testdan chiqasanmi? Keyin shu joydan davom etasan.", g.leave)),
     el('div', { class: 'bar' }, fill), el('div', { class: 'row muted' }, el('span', {}, `Savol ${g.n + 1} / ${total}`), el('span', {}, `⭐ ${g.score}`)),
-    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : /^[\d\s+−×:()]+= \?$/.test(q.q) && q.q.length < 16 ? ' sum' : '') }, q.q), ...options, say, next);
+    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : /^[\d\s+−×:()]+= \?$/.test(q.q) && q.q.length < 16 ? ' sum' : '') }, q.q, q.s && hear(q.s, 'savoldagi so\'z', 'Eshitish')),
+    ...options.map((o, i) => q.os && q.os[i] ? el('div', { class: 'hears' }, o, hear(q.os[i], q.o[i])) : o), say, next);
 }
 
 function finish(g, r) {

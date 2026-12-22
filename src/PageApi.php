@@ -269,13 +269,29 @@ class PageApi
             throw new InvalidArgumentException("Avval hamma savolning to'g'ri javobini belgilang.");
         }
         $a = $this->db->startAttempt($id, $test);
+        $english = self::subjectOf($test) === 'ingliz-tili';
         return [
             'attempt'   => (int) $a['id'],
             'title'     => $test['title'],
-            'questions' => array_map(fn($q) => ['q' => $q['q'], 'o' => $q['o']], $a['questions']), // to'g'ri javobsiz
+            'questions' => array_map(fn($q) => ['q' => $q['q'], 'o' => $q['o']] + ($english ? self::sounds($q) : []), $a['questions']), // to'g'ri javobsiz
             'answered'  => count($a['answers']),
             'score'     => (int) $a['score'],
         ];
+    }
+
+    /** Matnning ovoz fayli nomi (page/ovoz/NOM.mp3), ovozi bo'lmasa null. Nom qoidasi make-voices.ps1 dagi bilan bir xil */
+    public static function sound(string $text): ?string
+    {
+        $name = trim(preg_replace('/[^a-z0-9]+/', '-', str_replace("'", '', strtolower($text))), '-');
+        return $name !== '' && is_file(dirname(__DIR__) . "/page/ovoz/{$name}.mp3") ? $name : null;
+    }
+
+    /** Savoldagi («» ichidagi yoki butun) inglizcha matn va variantlarning ovozi */
+    private static function sounds(array $q): array
+    {
+        preg_match_all('/«([^»]+)»/u', $q['q'], $m);
+        $ask = array_values(array_filter(array_map(self::sound(...), [...$m[1], $q['q']])));
+        return ['s' => $ask[0] ?? null, 'os' => array_map(self::sound(...), $q['o'])];
     }
 
     private function answer(int $id, array $in): array

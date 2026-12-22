@@ -1,0 +1,155 @@
+Hello!
+Goodbye!
+Thank you!
+Please.
+Sorry!
+Good morning!
+Good night!
+What's your name?
+My name's Ali.
+My name's Lola.
+I'm fine.
+I'm fine, thank you.
+How are you?
+How old are you?
+I'm seven.
+I'm Ali.
+I'm Lola.
+Yes.
+No.
+Hi!
+Bye!
+red
+blue
+green
+yellow
+black
+white
+orange
+purple
+brown
+pink
+What colour is it?
+It's red.
+It's yellow.
+It's blue.
+It's black.
+It's green.
+It's white.
+green apple
+a blue car
+a red car
+one
+two
+three
+four
+five
+six
+seven
+eight
+nine
+ten
+How many?
+How many apples?
+How many stars?
+mother
+father
+brother
+sister
+grandmother
+grandfather
+family
+baby
+mum
+dad
+friend
+This is my mother.
+This is my father.
+This is my brother.
+This is my sister.
+Who is this?
+cat
+dog
+bird
+fish
+cow
+horse
+duck
+rabbit
+lion
+monkey
+elephant
+It's a cat.
+It's a dog.
+It's a big elephant.
+meow
+moo
+quack
+book
+pen
+pencil
+bag
+ruler
+desk
+chair
+school
+teacher
+rubber
+Open your book.
+Sit down.
+Stand up.
+It's a pencil.
+ball
+car
+doll
+bike
+teddy bear
+train
+kite
+plane
+robot
+balloon
+toy
+I've got a ball.
+eye
+ear
+nose
+mouth
+hand
+foot
+head
+hair
+eyes
+ears
+hands
+feet
+Clap your hands.
+Touch your nose.
+apple
+banana
+milk
+bread
+egg
+cake
+water
+ice cream
+carrot
+tomato
+I like apples.
+I don't like milk.
+Do you like bananas?
+Yes, I do.
+run
+jump
+swim
+sing
+read
+write
+sleep
+dance
+fly
+eat
+I can jump.
+Can you swim?
+Yes, I can.
+Let's play!

@@ -26,11 +26,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Access-Control-Allow-Origin: *'); // docs/index.html shu bilan manzil ishlayotganini biladi
         answer(200, ['service' => 'quiz']); // ishlab turganini tekshirish uchun
     }
+    if (preg_match('~^/ovoz/([a-z0-9-]{1,80})\.mp3$~D', (string) $path, $m) && is_file($mp3 = __DIR__ . "/page/ovoz/{$m[1]}.mp3")) {
+        header('Content-Type: audio/mpeg');
+        header('Content-Length: ' . filesize($mp3));
+        header('Cache-Control: public, max-age=604800'); // telefon har safar qayta yuklamasin
+        readfile($mp3);
+        exit;
+    }
     if ($path !== '/') {
         answer(404, ['ok' => false]);
     }
     header('Content-Type: text/html; charset=utf-8');
-    header("Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data: blob: https://t.me https://*.telegram.org; connect-src 'self'; base-uri 'none'; form-action 'none'");
+    header("Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data: blob: https://t.me https://*.telegram.org; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'");
     readfile(__DIR__ . '/page/index.html');
     exit;
 }

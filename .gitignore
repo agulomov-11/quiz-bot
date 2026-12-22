@@ -7,5 +7,8 @@ data/
 # Kutubxonalar: composer install o'rnatadi
 vendor/
 
+# Ovozlar Windows'ning ovozi bilan yaratiladi: deploy/windows/make-voices.ps1
+page/ovoz/*.mp3
+
 # Darsliklarning o'zi (mualliflik huquqi bor, repo ochiq). Ulardan tuzilgan testlar yuklanadi.
 kitoblar/*/*/kitob/
