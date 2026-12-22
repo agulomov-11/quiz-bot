@@ -379,6 +379,8 @@ check('chat: guruhda jim', $tg->log === []);
 $db->backup("{$tmp}/copy.sqlite");
 check('nusxa', count((new Database("{$tmp}/copy.sqlite"))->children($A)) === 2);
 
+check('orqaga tugmasi doim bor', str_contains((string) file_get_contents(dirname(__DIR__) . '/page/index.html'), "const own = onBack && el('button', { class: 'link', onclick: goBack }"));
+
 // ---------- Doimiy manzil: faqat manzil yuklanadi, main ga tegmaydi ----------
 $pub = "{$tmp}/pub";
 mkdir("{$pub}/data", 0777, true);

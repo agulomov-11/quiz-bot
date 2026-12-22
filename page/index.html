@@ -157,8 +157,8 @@ function show(onBack, ...nodes) {
   dirty = false;
   back = onBack;
   if (tg && tg.isVersionAtLeast('6.1')) onBack ? tg.BackButton.show() : tg.BackButton.hide();
-  // Telegram tashqarisida yoki eski versiyada sahifadagi tugma ishlaydi
-  const own = onBack && !(tg && tg.isVersionAtLeast('6.1')) ? el('button', { class: 'link', onclick: goBack }, '← Orqaga') : null;
+  // Telegram'ning o'z tugmasi ba'zi telefonlarda chiqmaydi, shuning uchun sahifadagisi doim turadi
+  const own = onBack && el('button', { class: 'link', onclick: goBack }, '← Orqaga');
   app.replaceChildren(...[own, ...nodes].filter(Boolean));
   document.querySelectorAll('.party').forEach(p => p.remove());
   scrollTo(0, 0);
