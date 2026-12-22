@@ -12,12 +12,17 @@ $ask  = function (string $text): string {
     return $line === false ? exit("\nBekor qilindi.\n") : trim($line, " \t\r\n'\"");
 };
 
-if (file_exists($file) && strtolower($ask("config.php allaqachon bor. Token va ID yangilansinmi? (ha/yoq): ")) !== 'ha') {
+// Token oldindan yozilgan, faqat ID yetishmayapti: tokenni qayta so'ramaymiz
+$old   = file_exists($file) ? require $file : [];
+$ready = preg_match('/^\d{6,}:[A-Za-z0-9_-]{30,}$/', $old['token'] ?? '') && ($old['admin_id'] ?? '') === '';
+
+if (file_exists($file) && !$ready && strtolower($ask("config.php allaqachon bor. Token va ID yangilansinmi? (ha/yoq): ")) !== 'ha') {
     exit("O'zgarmadi.\n");
 }
 
 while (true) {
-    $token = $ask("\n1) @BotFather bergan tokenni qo'ying (o'ng tugma) va Enter bosing:\n> ");
+    $token = $ready ? $old['token'] : $ask("\n1) @BotFather bergan tokenni qo'ying (o'ng tugma) va Enter bosing:\n> ");
+    $ready = false; // qabul qilinmasa, keyingi safar so'raymiz
     if (!preg_match('/^\d{6,}:[A-Za-z0-9_-]{30,}$/', $token)) {
         echo "Bu tokenga o'xshamaydi. U 1234567890:AAH... ko'rinishida bo'ladi.\n";
         continue;
