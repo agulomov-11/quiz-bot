@@ -527,7 +527,7 @@ function silence() { player.pause(); if (hearing) hearing.classList.remove('on')
 player.onended = silence;
 function loadSound(name) {
   if (!sounds[name]) {
-    sounds[name] = fetch('/ovoz/' + name + '.mp3?v=2').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    sounds[name] = fetch('/ovoz/' + name + '.mp3?v=3').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
       .then(b => sounds[name] = URL.createObjectURL(b)).catch(() => { delete sounds[name]; });
   }
   return sounds[name];
