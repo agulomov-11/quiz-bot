@@ -6,3 +6,6 @@ data/
 
 # Kutubxonalar: composer install o'rnatadi
 vendor/
+
+# Darsliklarning o'zi (mualliflik huquqi bor, repo ochiq). Ulardan tuzilgan testlar yuklanadi.
+kitoblar/*/*/kitob/
