@@ -1,0 +1,92 @@
+Mavzu: 7. How many? Nechta? Nimadan yasalgan?
+Bo'lim: 1. School
+
+1. ✏️✏️ «How many pencils?»
+A) three
+B) two
+C) one
+Javob: B
+
+2. 📖📖📖📖 «How many books?»
+A) four
+B) five
+C) three
+Javob: A
+
+3. 🪑 «How many chairs?»
+A) two
+B) one
+C) ten
+Javob: B
+
+4. 🚪🚪🚪 «How many doors?»
+A) two
+B) three
+C) six
+Javob: B
+
+5. 🎒🎒🎒🎒🎒🎒 «How many bags?»
+A) six
+B) five
+C) seven
+Javob: A
+
+6. «How many books can you see?» nimani so'raydi?
+A) Nechta kitob ko'ryapsan?
+B) Kitob qanday rangda?
+C) Kitob qayerda?
+Javob: A
+
+7. «wood» o'zbekcha nima?
+A) Temir
+B) Shisha
+C) Yog'och
+Javob: C
+
+8. «glass» o'zbekcha nima?
+A) Yog'och
+B) Qog'oz
+C) Shisha
+Javob: C
+
+9. «metal» o'zbekcha nima?
+A) Paxta
+B) Temir
+C) Shisha
+Javob: B
+
+10. «paper» o'zbekcha nima?
+A) Yog'och
+B) Temir
+C) Qog'oz
+Javob: C
+
+11. Deraza oynasi nimadan yasalgan?
+A) glass
+B) paper
+C) wood
+Javob: A
+
+12. Kitob nimadan yasalgan?
+A) glass
+B) metal
+C) paper
+Javob: C
+
+13. Daraxtdan nima olamiz?
+A) metal
+B) glass
+C) wood
+Javob: C
+
+14. «Stand up, please.» o'zbekcha nima?
+A) Iltimos, o'tiring.
+B) Iltimos, turing.
+C) Iltimos, yozing.
+Javob: B
+
+15. «Sit down, please.» o'zbekcha nima?
+A) Iltimos, turing.
+B) Iltimos, o'tiring.
+C) Iltimos, eshiting.
+Javob: B

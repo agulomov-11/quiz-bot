@@ -1,0 +1,90 @@
+Mavzu: 28. Elephants are big. Katta va kichik
+Bo'lim: 8. Animals
+
+1. «big» o'zbekcha nima?
+A) Kichik
+B) Uzun
+C) Katta
+Javob: C
+
+2. «small» o'zbekcha nima?
+A) Kichik
+B) Katta
+C) Baland
+Javob: A
+
+3. «long» o'zbekcha nima?
+A) Uzun
+B) Qisqa
+C) Kichik
+Javob: A
+
+4. «tall» o'zbekcha nima?
+A) Kichkina
+B) Yumshoq
+C) Baland bo'yli
+Javob: C
+
+5. «Elephants are big.» o'zbekcha nima?
+A) Fillar kichik.
+B) Fillar katta.
+C) Fillar uchadi.
+Javob: B
+
+6. «Spiders are small.» o'zbekcha nima?
+A) O'rgimchaklar katta.
+B) O'rgimchaklar kichik.
+C) Ilonlar kichik.
+Javob: B
+
+7. «Giraffes are tall.» o'zbekcha nima?
+A) Jirafalar baland bo'yli.
+B) Jirafalar kichkina.
+C) Jirafalar suzadi.
+Javob: A
+
+8. 🐘 Fil qanday?
+A) big
+B) small
+Javob: A
+
+9. 🐜 Chumoli qanday?
+A) big
+B) small
+Javob: B
+
+10. «trunk» filda nima?
+A) Quloq
+B) Xartum
+C) Dum
+Javob: B
+
+11. «tail» o'zbekcha nima?
+A) Bosh
+B) Oyoq
+C) Dum
+Javob: C
+
+12. 🐦 Qush qanday harakatlanadi?
+A) swim
+B) read
+C) fly
+Javob: C
+
+13. 🐟 Baliq qanday harakatlanadi?
+A) swim
+B) fly
+C) write
+Javob: A
+
+14. «walk» o'zbekcha nima?
+A) Uchmoq
+B) Yurmoq
+C) Suzmoq
+Javob: B
+
+15. “Zebralar yugura oladi.” inglizcha qaysi?
+A) Zebras can run.
+B) Zebras can fly.
+C) Zebras are small.
+Javob: A

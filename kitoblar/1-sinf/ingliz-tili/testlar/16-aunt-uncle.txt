@@ -1,0 +1,92 @@
+Mavzu: 12. Aunt, uncle, cousin. Qarindoshlar
+Bo'lim: 3. Family
+
+1. «aunt» o'zbekcha nima?
+A) Amaki yoki tog'a
+B) Xola yoki amma
+C) Buvi
+Javob: B
+
+2. «uncle» o'zbekcha nima?
+A) Xola yoki amma
+B) Amaki yoki tog'a
+C) Bobo
+Javob: B
+
+3. «grandma» o'zbekcha nima?
+A) Opa
+B) Ona
+C) Buvi
+Javob: C
+
+4. «grandpa» o'zbekcha nima?
+A) Bobo
+B) Aka
+C) Ota
+Javob: A
+
+5. «mom» o'zbekcha nima?
+A) Oyi
+B) Dada
+C) Singil
+Javob: A
+
+6. «dad» o'zbekcha nima?
+A) Oyi
+B) Tog'a
+C) Dada
+Javob: C
+
+7. «cousin» kim?
+A) Mening akam
+B) Mening bobom
+C) Xola yoki amakining bolasi
+Javob: C
+
+8. 👵 Bu kim?
+A) grandpa
+B) grandma
+C) dad
+Javob: B
+
+9. 👴 Bu kim?
+A) grandma
+B) grandpa
+C) mom
+Javob: B
+
+10. Onamning singlisi menga kim bo'ladi?
+A) aunt
+B) uncle
+C) brother
+Javob: A
+
+11. Dadamning akasi menga kim bo'ladi?
+A) uncle
+B) aunt
+C) sister
+Javob: A
+
+12. Onamning onasi menga kim bo'ladi?
+A) aunt
+B) mom
+C) grandma
+Javob: C
+
+13. Dadamning dadasi menga kim bo'ladi?
+A) grandpa
+B) uncle
+C) brother
+Javob: A
+
+14. Xolamning o'g'li menga kim bo'ladi?
+A) dad
+B) cousin
+C) grandpa
+Javob: B
+
+15. Qaysi so'z erkak kishini bildiradi?
+A) aunt
+B) uncle
+C) mom
+Javob: B

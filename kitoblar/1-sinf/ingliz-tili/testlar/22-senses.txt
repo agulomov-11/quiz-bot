@@ -1,0 +1,92 @@
+Mavzu: 19. My senses. Sezgilar va tozalik
+Bo'lim: 5. My body
+
+1. «see» o'zbekcha nima?
+A) Eshitmoq
+B) Ko'rmoq
+C) Hidlamoq
+Javob: B
+
+2. «hear» o'zbekcha nima?
+A) Eshitmoq
+B) Ko'rmoq
+C) Ushlamoq
+Javob: A
+
+3. «smell» o'zbekcha nima?
+A) Hidlamoq
+B) Eshitmoq
+C) Tatib ko'rmoq
+Javob: A
+
+4. «taste» o'zbekcha nima?
+A) Ko'rmoq
+B) Hidlamoq
+C) Tatib ko'rmoq
+Javob: C
+
+5. «touch» o'zbekcha nima?
+A) Ushlab ko'rmoq
+B) Eshitmoq
+C) Ko'rmoq
+Javob: A
+
+6. 👁️ Ko'z bilan nima qilamiz?
+A) hear
+B) smell
+C) see
+Javob: C
+
+7. 👂 Quloq bilan nima qilamiz?
+A) see
+B) hear
+C) taste
+Javob: B
+
+8. 👃 Burun bilan nima qilamiz?
+A) smell
+B) hear
+C) see
+Javob: A
+
+9. ✋ Qo'l bilan nima qilamiz?
+A) touch
+B) hear
+C) smell
+Javob: A
+
+10. 👅 Til bilan nima qilamiz?
+A) see
+B) taste
+C) hear
+Javob: B
+
+11. «Wash your hands.» o'zbekcha nima?
+A) Oyog'ingni yuv.
+B) Qo'lingni ko'tar.
+C) Qo'lingni yuv.
+Javob: C
+
+12. «Wash your feet, please.» deyilsa, nimani yuvamiz?
+A) Oyoqni
+B) Qo'lni
+C) Sochni
+Javob: A
+
+13. Ovqatdan oldin onamiz nima deydi?
+A) Wash your hands.
+B) Clap your hands.
+C) Good night!
+Javob: A
+
+14. «clean» o'zbekcha nima?
+A) Kir
+B) Toza
+C) Katta
+Javob: B
+
+15. «dirty» o'zbekcha nima?
+A) Toza
+B) Kichik
+C) Kir
+Javob: C

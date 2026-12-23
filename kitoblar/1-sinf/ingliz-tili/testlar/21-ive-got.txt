@@ -1,0 +1,92 @@
+Mavzu: 18. I've got two arms. Menda bor
+Bo'lim: 5. My body
+
+1. «arms» o'zbekcha nima?
+A) Oyoqlar
+B) Quloqlar
+C) Qo'llar
+Javob: C
+
+2. «legs» o'zbekcha nima?
+A) Qo'llar
+B) Ko'zlar
+C) Oyoqlar
+Javob: C
+
+3. «hands» o'zbekcha nima?
+A) Oyoq panjalari
+B) Qo'l panjalari
+C) Quloqlar
+Javob: B
+
+4. «feet» o'zbekcha nima?
+A) Oyoq panjalari
+B) Qo'l panjalari
+C) Sochlar
+Javob: A
+
+5. 🦵 Yurish uchun nima kerak?
+A) ears
+B) legs
+C) hair
+Javob: B
+
+6. 💪 Bu qaysi a'zo?
+A) leg
+B) nose
+C) arm
+Javob: C
+
+7. «I've got two eyes.» o'zbekcha nima?
+A) Menda ikkita ko'z bor.
+B) Menda bitta ko'z bor.
+C) Menda ikkita quloq bor.
+Javob: A
+
+8. «I've got black hair.» o'zbekcha nima?
+A) Mening sochim sariq.
+B) Mening ko'zim qora.
+C) Mening sochim qora.
+Javob: C
+
+9. «I've got green eyes.» o'zbekcha nima?
+A) Mening ko'zlarim yashil.
+B) Mening ko'zlarim qora.
+C) Mening sochim yashil.
+Javob: A
+
+10. «Have you got a ball?» o'zbekcha nima?
+A) Bu koptokmi?
+B) Koptok qayerda?
+C) Sende koptok bormi?
+Javob: C
+
+11. “Ha, bor.” inglizcha qaysi?
+A) No, I haven't.
+B) Yes, I have.
+C) Yes, it is.
+Javob: B
+
+12. “Yo'q, menda yo'q.” inglizcha qaysi?
+A) No, I haven't.
+B) Yes, I have.
+C) Yes, I can.
+Javob: A
+
+13. «How many legs?» Odamda nechta?
+A) four
+B) one
+C) two
+Javob: C
+
+14. 🐱 «How many legs?» Mushukda nechta?
+A) four
+B) two
+C) six
+Javob: A
+
+15. “Menda ikkita qo'l bor.” inglizcha qaysi?
+A) I've got two arms.
+B) I've got two legs.
+C) I've got two eyes.
+Javob: A

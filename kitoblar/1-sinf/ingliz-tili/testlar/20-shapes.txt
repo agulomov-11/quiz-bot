@@ -1,0 +1,92 @@
+Mavzu: 16. Shapes. Shakllar
+Bo'lim: 4. At home
+
+1. 🔴 Bu qaysi shakl?
+A) square
+B) circle
+C) triangle
+Javob: B
+
+2. 🔺 Bu qaysi shakl?
+A) triangle
+B) circle
+C) square
+Javob: A
+
+3. ⬛ Bu qaysi shakl?
+A) triangle
+B) square
+C) circle
+Javob: B
+
+4. «circle» o'zbekcha nima?
+A) Kvadrat
+B) Uchburchak
+C) Doira
+Javob: C
+
+5. «triangle» o'zbekcha nima?
+A) Doira
+B) Uchburchak
+C) Kvadrat
+Javob: B
+
+6. «square» o'zbekcha nima?
+A) Kvadrat
+B) Uchburchak
+C) Doira
+Javob: A
+
+7. «rectangle» o'zbekcha nima?
+A) Doira
+B) To'g'ri to'rtburchak
+C) Uchburchak
+Javob: B
+
+8. Qaysi shaklning burchagi yo'q?
+A) square
+B) triangle
+C) circle
+Javob: C
+
+9. Qaysi shaklning 3 ta tomoni bor?
+A) circle
+B) square
+C) triangle
+Javob: C
+
+10. Hamma tomoni teng 4 burchakli shakl qaysi?
+A) square
+B) circle
+C) triangle
+Javob: A
+
+11. ⚽ Koptok qaysi shaklga o'xshaydi?
+A) square
+B) circle
+C) triangle
+Javob: B
+
+12. 🚪 Eshik qaysi shaklga o'xshaydi?
+A) rectangle
+B) circle
+C) triangle
+Javob: A
+
+13. 🔵 «What shape is it?»
+A) It's a square.
+B) It's a circle.
+C) It's a triangle.
+Javob: B
+
+14. 🔴🔴🔴 «How many circles?»
+A) two
+B) four
+C) three
+Javob: C
+
+15. «What shape is it?» nimani so'raydi?
+A) Shaklini
+B) Rangini
+C) Ismini
+Javob: A

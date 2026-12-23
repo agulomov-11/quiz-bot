@@ -1,0 +1,92 @@
+Mavzu: 9. More toys. Yana o'yinchoqlar
+Bo'lim: 2. Toys
+
+1. 📷 Bu inglizcha nima?
+A) computer
+B) doll
+C) camera
+Javob: C
+
+2. 💻 Bu inglizcha nima?
+A) camera
+B) kite
+C) computer
+Javob: C
+
+3. 🎮 Bu inglizcha nima?
+A) art set
+B) computer game
+C) ball
+Javob: B
+
+4. 🎨 Bu inglizcha nima?
+A) art set
+B) bike
+C) camera
+Javob: A
+
+5. 🧸 Buni toping
+A) doll
+B) robot
+C) teddy bear
+Javob: C
+
+6. «camera» nima qiladi?
+A) Ovqat pishiradi
+B) Uchadi
+C) Rasmga oladi
+Javob: C
+
+7. «art set» bilan nima qilamiz?
+A) Rasm chizamiz
+B) Koptok tepamiz
+C) Uxlaymiz
+Javob: A
+
+8. «bike» o'zbekcha nima?
+A) Velosiped
+B) Samolyot
+C) Koptok
+Javob: A
+
+9. «kite» o'zbekcha nima?
+A) Qo'g'irchoq
+B) Koptok
+C) Varrak
+Javob: C
+
+10. Pedal bosib yuramiz. Bu nima?
+A) kite
+B) bike
+C) doll
+Javob: B
+
+11. Rasmga olish uchun nima kerak?
+A) ball
+B) camera
+C) kite
+Javob: B
+
+12. Qaysi biri elektr bilan ishlaydi?
+A) computer
+B) ball
+C) kite
+Javob: A
+
+13. Qaysi biri elektrsiz o'ynaladi?
+A) computer
+B) ball
+C) computer game
+Javob: B
+
+14. «Happy birthday!» qachon aytiladi?
+A) Tug'ilgan kunda
+B) Uxlashdan oldin
+C) Darsda
+Javob: A
+
+15. Tug'ilgan kunda do'stimizga nima deymiz?
+A) Good night!
+B) Sorry!
+C) Happy birthday!
+Javob: C

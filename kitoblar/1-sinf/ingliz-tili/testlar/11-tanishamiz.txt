@@ -1,0 +1,92 @@
+Mavzu: 4. What's your name? Tanishamiz
+Bo'lim: Hello!
+
+1. Birinchi marta ko'rishganda nima deymiz?
+A) Hello!
+B) Goodbye!
+C) Good night!
+Javob: A
+
+2. Ismimizni qanday aytamiz?
+A) I'm seven.
+B) I'm Ali.
+C) It's red.
+Javob: B
+
+3. «What's your name?» deb so'rashdi. Javobni toping
+A) I'm fine.
+B) My name's Lola.
+C) Yes.
+Javob: B
+
+4. «How old are you?» deb so'rashdi. Javobni toping
+A) I'm Lola.
+B) It's blue.
+C) I'm six.
+Javob: C
+
+5. «I'm six.» o'zbekcha nima?
+A) Men yetti yoshdaman.
+B) Men olti yoshdaman.
+C) Mening ismim Ali.
+Javob: B
+
+6. «I'm seven.» o'zbekcha nima?
+A) Men yetti yoshdaman.
+B) Men olti yoshdaman.
+C) Men yaxshiman.
+Javob: A
+
+7. Ketayotganda nima deymiz?
+A) Hello!
+B) Please.
+C) Goodbye!
+Javob: C
+
+8. «My name's Ali.» o'zbekcha nima?
+A) Ali mening akam.
+B) Bu Ali emas.
+C) Mening ismim Ali.
+Javob: C
+
+9. Sovg'a olganda nima deymiz?
+A) Sorry!
+B) Thank you!
+C) Goodbye!
+Javob: B
+
+10. «Look!» deyilsa, nima qilamiz?
+A) Uxlaymiz
+B) Yozamiz
+C) Qaraymiz
+Javob: C
+
+11. «Listen!» deyilsa, nima qilamiz?
+A) Chizamiz
+B) Eshitamiz
+C) Yuguramiz
+Javob: B
+
+12. 🎂 7 yoshga to'lgan bola nima deydi?
+A) I'm five.
+B) I'm seven.
+C) I'm ten.
+Javob: B
+
+13. Do'stimiz ahvolimizni qanday so'raydi?
+A) What's this?
+B) How many?
+C) How are you?
+Javob: C
+
+14. Kim gapiryapti? «I'm Lola.»
+A) Lola
+B) Ali
+C) Ustoz
+Javob: A
+
+15. «How are you?» deb so'rashdi. Javobni toping
+A) I'm six.
+B) My name's Ali.
+C) I'm fine, thank you.
+Javob: C

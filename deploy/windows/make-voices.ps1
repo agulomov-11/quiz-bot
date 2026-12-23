@@ -8,9 +8,9 @@ $say = @{ 'read' = 'reed' } # spelled so that the voice says it right
 # Words that are clearer at another speed (checked with speech recognition), the rest use $Rate
 $speed = @{}
 'elephant', 'bird', 'dog', 'robot', 'cake', 'duck', 'dance' | ForEach-Object { $speed[$_] = -2 }
-'father', 'family', 'friend', 'fish', 'feet', 'fly', 'teddy bear', 'eye', 'toy', 'bike', 'rubber', 'egg', 'sleep', 'ear', 'ears', 'book', 'bag', 'eight', 'dad', 'red', 'swim', 'Open your book.' | ForEach-Object { $speed[$_] = -4 }
-'Thank you!', 'two', 'five', 'pen', 'school' | ForEach-Object { $speed[$_] = -5 }
-'run', 'Stand up.' | ForEach-Object { $speed[$_] = -6 }
+'father', 'family', 'friend', 'fish', 'feet', 'fly', 'teddy bear', 'eye', 'toy', 'bike', 'rubber', 'egg', 'sleep', 'ear', 'ears', 'book', 'bag', 'eight', 'dad', 'red', 'swim', 'Open your book.', 'computer', 'Happy birthday!', 'cousin', 'legs', 'leg', 'Close your book.', 'long', 'I can''t swim.', 'I can''t run.' | ForEach-Object { $speed[$_] = -4 }
+'Thank you!', 'two', 'five', 'pen', 'school', 'computer game', 'my family', 'living room', 'hear', 'clean', 'cheese', 'crocodile' | ForEach-Object { $speed[$_] = -5 }
+'run', 'Stand up.', 'Have you got a ball?' | ForEach-Object { $speed[$_] = -6 }
 
 Add-Type -AssemblyName System.Speech
 Add-Type -AssemblyName System.Runtime.WindowsRuntime

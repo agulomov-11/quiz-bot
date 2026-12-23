@@ -216,7 +216,7 @@ class PageApi
             $info      = $index[$t['source'] ?? ''] ?? null;
             $subject   = self::subjectOf($t);
             $t['part'] = $info['part'] ?? null;
-            $keys[]    = [(int) $t['class_id'], $info === null ? 0 : 1, $info === null ? '' : $subject, in_array($subject, ['matematika', 'ona-tili-va-oqish'], true) ? $info['no'] ?? 0 : 0, $i];
+            $keys[]    = [(int) $t['class_id'], $info === null ? 0 : 1, $info === null ? '' : $subject, in_array($subject, ['matematika', 'ona-tili-va-oqish', 'ingliz-tili'], true) ? $info['no'] ?? 0 : 0, $i];
         }
         unset($t);
         array_multisort($keys, $tests);

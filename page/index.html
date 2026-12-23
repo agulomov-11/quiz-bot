@@ -469,7 +469,7 @@ const shownSubjects = () => home.subjects.filter(s => ['boshlangich', 'matematik
 /** Bu fanlar avval bo'limlarini ko'rsatadi: Qo'shish, Ayirish... Bo'limsiz testlar «Boshqa testlar» da */
 let openPart = null; // hozir ochiq bo'lim
 const OTHER = 'Boshqa testlar';
-const PARTED = ['matematika', 'ona-tili-va-oqish'];
+const PARTED = ['matematika', 'ona-tili-va-oqish', 'ingliz-tili'];
 const inParts = list => list.length > 5 && PARTED.includes(list[0].subject) && new Set(list.map(t => t.part)).size > 1;
 function partCards(id, list, foot, done) {
   return [...new Set(list.map(t => t.part || OTHER))].map(p => {
@@ -479,7 +479,8 @@ function partCards(id, list, foot, done) {
   });
 }
 const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', 'Shakl va chiziqlar': '📐', Yakuniy: '🏆',
-  'Nutq va gap': '💬', 'Tovush va harf': '🔤', 'Unli tovushlar': '🅰️', 'Undosh tovushlar': '🅱️', "Bo'g'in va so'z": '🧩', 'Shaxs va narsa': '👧', 'Bosh harf': '🔠', Harakat: '🏃', Belgi: '🎨', 'Sanoq va tartib': '🥇', "O'qish": '📚' };
+  'Nutq va gap': '💬', 'Tovush va harf': '🔤', 'Unli tovushlar': '🅰️', 'Undosh tovushlar': '🅱️', "Bo'g'in va so'z": '🧩', 'Shaxs va narsa': '👧', 'Bosh harf': '🔠', Harakat: '🏃', Belgi: '🎨', 'Sanoq va tartib': '🥇', "O'qish": '📚',
+  'Hello!': '👋', '1. School': '🏫', '2. Toys': '🧸', '3. Family': '👪', '4. At home': '🏠', '5. My body': '✋', '6. Food': '🍎', '7. Actions': '🤸', '8. Animals': '🦁' };
 /** Bo'lim ochiq bo'lsa: [ko'rinadigan testlar, orqaga, sarlavha]. Bo'limda test qolmagan bo'lsa, fan sahifasi */
 function partView(id, all) {
   const list = openPart && inParts(all) ? all.filter(t => (t.part || OTHER) === openPart) : [];

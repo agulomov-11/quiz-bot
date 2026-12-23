@@ -1,0 +1,89 @@
+Mavzu: 25. Can you...? Qila olasanmi?
+Bo'lim: 7. Actions
+
+1. «I can swim.» o'zbekcha nima?
+A) Men suza olmayman.
+B) Men yugura olaman.
+C) Men suza olaman.
+Javob: C
+
+2. «I can't swim.» o'zbekcha nima?
+A) Men suza olmayman.
+B) Men suza olaman.
+C) Men sakray olmayman.
+Javob: A
+
+3. «Can you ride a bike?» o'zbekcha nima?
+A) Velosiping bormi?
+B) Velosiped hayday olasanmi?
+C) Velosiped qayerda?
+Javob: B
+
+4. «Can you sing?» o'zbekcha nima?
+A) Kuylay olasanmi?
+B) Suza olasanmi?
+C) Yoza olasanmi?
+Javob: A
+
+5. Suza olaman. «Can you swim?»
+A) No, I can't.
+B) Yes, I can.
+Javob: B
+
+6. Kuylay olmayman. «Can you sing?»
+A) Yes, I can.
+B) No, I can't.
+Javob: B
+
+7. “Men yugura olaman.” inglizcha qaysi?
+A) I can run.
+B) I can swim.
+C) I can't run.
+Javob: A
+
+8. “Men sakray olaman.” inglizcha qaysi?
+A) I can jump.
+B) I can sing.
+C) I can run.
+Javob: A
+
+9. 🐟 Baliq nima deyishi mumkin edi?
+A) I can sing.
+B) I can swim.
+C) I can run.
+Javob: B
+
+10. Baliq nimani qila olmaydi?
+A) swim
+B) run
+Javob: B
+
+11. Qush nimani qila oladi?
+A) read
+B) write
+C) fly
+Javob: C
+
+12. «You can do it!» qachon aytiladi?
+A) Do'stimizni qo'llaganda
+B) Xayrlashganda
+C) Uxlashdan oldin
+Javob: A
+
+13. «Help!» o'zbekcha nima?
+A) Yordam bering!
+B) Salom!
+C) Rahmat!
+Javob: A
+
+14. «Let's dance!» o'zbekcha nima?
+A) Kel, uxlaymiz!
+B) Kel, raqsga tushamiz!
+C) Kel, yozamiz!
+Javob: B
+
+15. «Yes, I can.» o'zbekcha nima?
+A) Yo'q, qila olmayman.
+B) Ha, qila olaman.
+C) Ha, yoqtiraman.
+Javob: B

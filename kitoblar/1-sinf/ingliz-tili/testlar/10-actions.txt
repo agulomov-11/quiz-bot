@@ -1,5 +1,5 @@
-Mavzu: 10. Actions. Harakatlar
-Bo'lim: O'zim haqimda
+Mavzu: 23. Actions. Harakatlar
+Bo'lim: 7. Actions
 
 1. «run» o'zbekcha nima?
 A) Uxlamoq

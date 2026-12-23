@@ -1,0 +1,92 @@
+Mavzu: 14. My house. Uyim va xonalar
+Bo'lim: 4. At home
+
+1. 🏠 Bu inglizcha nima?
+A) school
+B) car
+C) house
+Javob: C
+
+2. «kitchen» o'zbekcha nima?
+A) Yotoqxona
+B) Oshxona
+C) Hovli
+Javob: B
+
+3. «bedroom» o'zbekcha nima?
+A) Yotoqxona
+B) Oshxona
+C) Hammom
+Javob: A
+
+4. «bathroom» o'zbekcha nima?
+A) Balkon
+B) Hammom
+C) Mehmonxona
+Javob: B
+
+5. «living room» o'zbekcha nima?
+A) Hammom
+B) Mehmonxona
+C) Hovli
+Javob: B
+
+6. «dining room» qanday xona?
+A) Uxlaydigan xona
+B) Yuvinadigan xona
+C) Ovqatlanadigan xona
+Javob: C
+
+7. «yard» o'zbekcha nima?
+A) Hovli
+B) Oshxona
+C) Yo'lak
+Javob: A
+
+8. «hallway» o'zbekcha nima?
+A) Hovli
+B) Yo'lak
+C) Yotoqxona
+Javob: B
+
+9. «apartment» o'zbekcha nima?
+A) Bog'
+B) Kvartira
+C) Maktab
+Javob: B
+
+10. 🛏️ Qayerda uxlaymiz?
+A) kitchen
+B) bathroom
+C) bedroom
+Javob: C
+
+11. 🍳 Qayerda ovqat pishiramiz?
+A) bedroom
+B) hallway
+C) kitchen
+Javob: C
+
+12. 🛁 Qayerda cho'milamiz?
+A) living room
+B) bathroom
+C) kitchen
+Javob: B
+
+13. Uyning tashqarisida nima bor?
+A) kitchen
+B) bedroom
+C) yard
+Javob: C
+
+14. Baland uyda ko'chaga chiqib turgan ochiq joy qaysi?
+A) bathroom
+B) balcony
+C) kitchen
+Javob: B
+
+15. Butun oila birga televizor ko'radigan xona qaysi?
+A) living room
+B) bathroom
+C) hallway
+Javob: A

@@ -1,5 +1,5 @@
 Mavzu: 3. Numbers 1-10. Sonlar
-Bo'lim: Tanishuv
+Bo'lim: Hello!
 
 1. «one» o'zbekcha nima?
 A) 1

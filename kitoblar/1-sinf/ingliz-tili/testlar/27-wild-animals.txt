@@ -1,0 +1,92 @@
+Mavzu: 27. Wild animals. Yovvoyi hayvonlar
+Bo'lim: 8. Animals
+
+1. 🦒 Bu inglizcha nima?
+A) zebra
+B) giraffe
+C) hippo
+Javob: B
+
+2. 🦓 Bu inglizcha nima?
+A) zebra
+B) lion
+C) snake
+Javob: A
+
+3. 🐊 Bu inglizcha nima?
+A) hippo
+B) crocodile
+C) monkey
+Javob: B
+
+4. 🐍 Bu inglizcha nima?
+A) snake
+B) spider
+C) bird
+Javob: A
+
+5. 🕷️ Bu inglizcha nima?
+A) snake
+B) spider
+C) crocodile
+Javob: B
+
+6. 🦛 Bu inglizcha nima?
+A) giraffe
+B) hippo
+C) elephant
+Javob: B
+
+7. «crocodile» o'zbekcha nima?
+A) Timsoh
+B) Ilon
+C) Sher
+Javob: A
+
+8. «spider» o'zbekcha nima?
+A) O'rgimchak
+B) Chumoli
+C) Ilon
+Javob: A
+
+9. «snake» o'zbekcha nima?
+A) Timsoh
+B) Ilon
+C) Baliq
+Javob: B
+
+10. «zebra» qanday?
+A) Qizil dumaloq
+B) Oq-qora yo'l-yo'l
+C) Butunlay yashil
+Javob: B
+
+11. Qaysi hayvonning bo'yni eng uzun?
+A) giraffe
+B) hippo
+C) lion
+Javob: A
+
+12. Qaysi hayvonning oyog'i yo'q?
+A) zebra
+B) monkey
+C) snake
+Javob: C
+
+13. Qaysi hayvonning 8 ta oyog'i bor?
+A) lion
+B) bird
+C) spider
+Javob: C
+
+14. Qaysi hayvonning uzun xartumi bor?
+A) giraffe
+B) elephant
+C) crocodile
+Javob: B
+
+15. Qaysi hayvon bananni yaxshi ko'radi?
+A) lion
+B) snake
+C) monkey
+Javob: C

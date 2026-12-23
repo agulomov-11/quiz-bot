@@ -1,0 +1,92 @@
+Mavzu: 15. Where are you? Qayerdasan?
+Bo'lim: 4. At home
+
+1. «Where are you?» o'zbekcha nima?
+A) Sen kimsan?
+B) Sen necha yoshdasan?
+C) Sen qayerdasan?
+Javob: C
+
+2. «I'm in the kitchen.» o'zbekcha nima?
+A) Men oshxonadaman.
+B) Men hovlidaman.
+C) Men maktabdaman.
+Javob: A
+
+3. «I'm in the bedroom.» o'zbekcha nima?
+A) Men oshxonadaman.
+B) Men hammomdaman.
+C) Men yotoqxonadaman.
+Javob: C
+
+4. «Where's the doll?» o'zbekcha nima?
+A) Qo'g'irchoq qayerda?
+B) Qo'g'irchoq kimniki?
+C) Bu qo'g'irchoqmi?
+Javob: A
+
+5. “Men hovlidaman.” inglizcha qaysi?
+A) I'm in the yard.
+B) I'm in the kitchen.
+C) I'm in the bathroom.
+Javob: A
+
+6. Men uxlayapman. «Where are you?»
+A) I'm in the kitchen.
+B) I'm in the bedroom.
+C) I'm in the yard.
+Javob: B
+
+7. Men osh pishiryapman. «Where are you?»
+A) I'm in the bathroom.
+B) I'm in the kitchen.
+C) I'm in the bedroom.
+Javob: B
+
+8. Men tishimni yuvyapman. «Where are you?»
+A) I'm in the yard.
+B) I'm in the kitchen.
+C) I'm in the bathroom.
+Javob: C
+
+9. «It's in the living room.» o'zbekcha nima?
+A) U oshxonada.
+B) U mehmonxonada.
+C) U hovlida.
+Javob: B
+
+10. «in the yard» o'zbekcha nima?
+A) Uyda
+B) Maktabda
+C) Hovlida
+Javob: C
+
+11. Koptok hovlida. «Where's the ball?»
+A) It's in the yard.
+B) It's in the kitchen.
+C) It's in the living room.
+Javob: A
+
+12. Qo'g'irchoq oshxonada. «Where's the doll?»
+A) It's in the yard.
+B) It's in the living room.
+C) It's in the kitchen.
+Javob: C
+
+13. «Where» nimani so'raydi?
+A) Rangni
+B) Yoshni
+C) Joyni
+Javob: C
+
+14. Koptok yo'qoldi. Qaysi savolni beramiz?
+A) What's your name?
+B) Where's the ball?
+C) How old are you?
+Javob: B
+
+15. “Oshxonada” inglizcha qaysi?
+A) in the yard
+B) in the kitchen
+C) in the bedroom
+Javob: B

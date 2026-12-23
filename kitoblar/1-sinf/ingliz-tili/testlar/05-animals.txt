@@ -1,5 +1,5 @@
-Mavzu: 5. Animals. Hayvonlar
-Bo'lim: Atrofimiz
+Mavzu: 26. Animals. Hayvonlar
+Bo'lim: 8. Animals
 
 1. 🐱 Bu inglizcha nima?
 A) dog

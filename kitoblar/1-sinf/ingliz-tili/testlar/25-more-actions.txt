@@ -1,0 +1,92 @@
+Mavzu: 24. Climb, draw, paint. Yana harakatlar
+Bo'lim: 7. Actions
+
+1. «climb» o'zbekcha nima?
+A) Suzmoq
+B) Tirmashib chiqmoq
+C) Uxlamoq
+Javob: B
+
+2. «draw» o'zbekcha nima?
+A) Yugurmoq
+B) Rasm chizmoq
+C) Yemoq
+Javob: B
+
+3. «paint» o'zbekcha nima?
+A) Bo'yamoq
+B) Sakramoq
+C) Kuylamoq
+Javob: A
+
+4. «play football» o'zbekcha nima?
+A) Velosiped haydamoq
+B) Futbol o'ynamoq
+C) Rasm chizmoq
+Javob: B
+
+5. «ride a bike» o'zbekcha nima?
+A) Velosiped haydamoq
+B) Futbol o'ynamoq
+C) Raqsga tushmoq
+Javob: A
+
+6. 🚴 U nima qilyapti?
+A) play football
+B) swim
+C) ride a bike
+Javob: C
+
+7. 🏊 U nima qilyapti?
+A) climb
+B) draw
+C) swim
+Javob: C
+
+8. 🏃 U nima qilyapti?
+A) sleep
+B) run
+C) paint
+Javob: B
+
+9. 💃 U nima qilyapti?
+A) swim
+B) dance
+C) climb
+Javob: B
+
+10. ✏️ Qalam bilan nima qilamiz?
+A) swim
+B) run
+C) draw
+Javob: C
+
+11. 🎨 Bo'yoq bilan nima qilamiz?
+A) paint
+B) climb
+C) sleep
+Javob: A
+
+12. ⚽ Koptok bilan nima qilamiz?
+A) ride a bike
+B) paint
+C) play football
+Javob: C
+
+13. 🎤 Mikrofon bilan nima qilamiz?
+A) climb
+B) sing
+C) run
+Javob: B
+
+14. Maymun daraxtda nima qiladi?
+A) climb
+B) paint
+C) read
+Javob: A
+
+15. Suvda nima qilamiz?
+A) swim
+B) run
+C) draw
+Javob: A

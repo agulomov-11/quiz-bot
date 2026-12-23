@@ -1,5 +1,5 @@
-Mavzu: 6. My school. Maktabim
-Bo'lim: Atrofimiz
+Mavzu: 5. My school. Maktabim
+Bo'lim: 1. School
 
 1. 📖 Bu inglizcha nima?
 A) book

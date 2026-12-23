@@ -153,3 +153,180 @@ I can jump.
 Can you swim?
 Yes, I can.
 Let's play!
+I'm six.
+Look!
+Listen!
+I'm five.
+I'm ten.
+What's this?
+door
+window
+board
+eraser
+pencil case
+Open the door.
+Close your book.
+How many pencils?
+How many books?
+How many chairs?
+How many doors?
+How many bags?
+How many books can you see?
+wood
+glass
+metal
+paper
+Stand up, please.
+Sit down, please.
+camera
+computer
+computer game
+art set
+Happy birthday!
+It's a ball.
+It's a doll.
+It's a kite.
+It's a robot.
+It's a bike.
+It's a camera.
+Is it a ball?
+Yes, it is.
+No, it isn't.
+Is it a doll?
+Is it a kite?
+Is it a bike?
+Is it a robot?
+aunt
+uncle
+grandma
+grandpa
+mom
+cousin
+Who's this?
+Who's that?
+This is my grandma.
+This is my dad.
+This is my grandpa.
+This is my mom.
+my family
+Hello, Grandma!
+I love my family.
+Hello, Grandpa!
+Hello, Mom!
+house
+kitchen
+bedroom
+bathroom
+living room
+dining room
+yard
+hallway
+apartment
+balcony
+Where are you?
+I'm in the kitchen.
+I'm in the bedroom.
+Where's the doll?
+I'm in the yard.
+I'm in the bathroom.
+It's in the living room.
+in the yard
+Where's the ball?
+It's in the yard.
+It's in the kitchen.
+Where
+in the kitchen
+in the bedroom
+circle
+square
+triangle
+rectangle
+What shape is it?
+It's a circle.
+It's a square.
+It's a triangle.
+How many circles?
+arms
+legs
+arm
+leg
+I've got two eyes.
+I've got black hair.
+I've got green eyes.
+Have you got a ball?
+Yes, I have.
+No, I haven't.
+How many legs?
+I've got two arms.
+I've got two legs.
+see
+hear
+smell
+taste
+touch
+Wash your hands.
+Wash your feet, please.
+clean
+dirty
+cheese
+chicken
+juice
+I like bananas.
+I don't like cheese.
+Do you like eggs?
+Do you like apples?
+No, I don't.
+Do you like fish?
+I like milk.
+It's milk.
+Can I have an apple, please?
+Can I have four apples, please?
+Here you are.
+Can I have water, please?
+I don't like water.
+It's water.
+I'm hungry.
+I'm thirsty.
+climb
+draw
+paint
+play football
+ride a bike
+I can swim.
+I can't swim.
+Can you ride a bike?
+Can you sing?
+No, I can't.
+I can run.
+I can't run.
+I can sing.
+You can do it!
+Help!
+Let's dance!
+giraffe
+zebra
+hippo
+snake
+crocodile
+spider
+big
+small
+long
+tall
+Elephants are big.
+Spiders are small.
+Giraffes are tall.
+trunk
+tail
+walk
+Zebras can run.
+Zebras can fly.
+Zebras are small.
+It's a book.
+It's a pen.
+Is it a teddy bear?
+I've got two ears.
+Do you like oranges?
+Can I have milk, please?
+Can you jump?
+Snakes are long.

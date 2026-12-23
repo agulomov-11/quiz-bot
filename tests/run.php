@@ -286,6 +286,10 @@ check('matematika: raqamlar takrorsiz, bo\'limlar ajralib turadi', $nos === rang
 $ona = array_values(array_filter((new Library(dirname(__DIR__) . '/kitoblar'))->index(), fn($k) => str_contains($k, '/ona-tili-va-oqish/'), ARRAY_FILTER_USE_KEY));
 $seen = array_values(array_filter(array_column($ona, 'part'), fn($x, $i) => $i === 0 || $ona[$i - 1]['part'] !== $x, ARRAY_FILTER_USE_BOTH));
 check('ona tili: raqamlar takrorsiz, bo\'limlar ajralib turadi', array_column($ona, 'no') === range(1, count($ona)) && count($seen) === count(array_unique($seen)), $seen);
+$eng = array_values(array_filter((new Library(dirname(__DIR__) . '/kitoblar'))->index(), fn($k) => str_contains($k, '/ingliz-tili/'), ARRAY_FILTER_USE_KEY));
+usort($eng, fn($a, $b) => $a['no'] <=> $b['no']);
+$seen = array_values(array_filter(array_column($eng, 'part'), fn($x, $i) => $i === 0 || $eng[$i - 1]['part'] !== $x, ARRAY_FILTER_USE_BOTH));
+check('ingliz tili: raqamlar takrorsiz, bo\'limlar ajralib turadi', array_column($eng, 'no') === range(1, count($eng)) && count($seen) === count(array_unique($seen)), $seen);
 $pc = $do2(901, 'class_add', ['name' => 'Bolim'])['class']['id'];
 $do2(901, 'import', ['class' => $pc, 'subject' => 'matematika', 'file' => ['name' => 'a.txt', 'data' => base64_encode("Mavzu: Oz testim\n1. 2 + 2 = ?\nA) 4\nB) 5\nJavob: A")]]);
 $ph = $do2(901, 'library_add', ['class' => $pc, 'keys' => $keys])['tests'];

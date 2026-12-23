@@ -1,0 +1,92 @@
+Mavzu: 13. Who's this? Who's that?
+Bo'lim: 3. Family
+
+1. «Who's this?» o'zbekcha nima?
+A) Bu kim?
+B) Bu nima?
+C) Nechta?
+Javob: A
+
+2. «Who's that?» o'zbekcha nima?
+A) Anavi nima?
+B) Qayerda?
+C) Anavi kim?
+Javob: C
+
+3. Uzoqda turgan odam kimligini qanday so'raymiz?
+A) What's this?
+B) Who's that?
+C) How are you?
+Javob: B
+
+4. 👵 «Who's this?»
+A) This is my dad.
+B) This is my brother.
+C) This is my grandma.
+Javob: C
+
+5. 👴 «Who's this?»
+A) This is my grandpa.
+B) This is my mom.
+C) This is my sister.
+Javob: A
+
+6. «This is my dad.» o'zbekcha nima?
+A) Bu mening dadam.
+B) Bu mening akam.
+C) Bu mening bobom.
+Javob: A
+
+7. «This is my sister.» o'zbekcha nima?
+A) Bu mening onam.
+B) Bu mening opam.
+C) Bu mening xolam.
+Javob: B
+
+8. «This is my mom.» o'zbekcha nima?
+A) Bu mening opam.
+B) Bu mening buvim.
+C) Bu mening oyim.
+Javob: C
+
+9. “Bu mening singlim.” inglizcha qaysi?
+A) This is my brother.
+B) This is my sister.
+C) This is my mom.
+Javob: B
+
+10. “Bu mening dadam.” inglizcha qaysi?
+A) This is my dad.
+B) This is my grandpa.
+C) This is my brother.
+Javob: A
+
+11. «my family» o'zbekcha nima?
+A) Mening do'stim
+B) Mening uyim
+C) Mening oilam
+Javob: C
+
+12. «Hello, Grandma!» kimga aytiladi?
+A) Boboga
+B) Ukaga
+C) Buviga
+Javob: C
+
+13. «I love my family.» o'zbekcha nima?
+A) Men maktabga boraman.
+B) Men oilamni sevaman.
+C) Bu mening uyim.
+Javob: B
+
+14. Bobomiz bilan inglizcha salomlashamiz
+A) Hello, Grandpa!
+B) Hello, Grandma!
+C) Hello, Mom!
+Javob: A
+
+15. Qaysi biri oila haqida savol?
+A) Who's this?
+B) How many?
+C) What colour is it?
+Javob: A

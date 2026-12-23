@@ -1,0 +1,90 @@
+Mavzu: 22. Do you like...? Can I have...?
+Bo'lim: 6. Food
+
+1. «I like bananas.» o'zbekcha nima?
+A) Men bananni yaxshi ko'raman.
+B) Men bananni yoqtirmayman.
+C) Menda banan bor.
+Javob: A
+
+2. «I don't like cheese.» o'zbekcha nima?
+A) Men pishloqni yaxshi ko'raman.
+B) Men pishloqni yoqtirmayman.
+C) Menda pishloq yo'q.
+Javob: B
+
+3. «Do you like eggs?» o'zbekcha nima?
+A) Tuxum bormi?
+B) Tuxumni yoqtirasanmi?
+C) Tuxum qayerda?
+Javob: B
+
+4. Menga yoqadi. «Do you like apples?»
+A) Yes, I do.
+B) No, I don't.
+Javob: A
+
+5. Menga yoqmaydi. «Do you like fish?»
+A) Yes, I do.
+B) No, I don't.
+Javob: B
+
+6. 😋 Menga sut yoqadi. Inglizcha qaysi?
+A) I don't like milk.
+B) It's milk.
+C) I like milk.
+Javob: C
+
+7. Menga sut yoqmaydi. Inglizcha qaysi?
+A) I like milk.
+B) I don't like milk.
+C) It's milk.
+Javob: B
+
+8. «Can I have an apple, please?» o'zbekcha nima?
+A) Bu olmami?
+B) Menga olma bering, iltimos.
+C) Men olmani yoqtirmayman.
+Javob: B
+
+9. «Can I have four apples, please?» deyilsa, nechta olma beramiz?
+A) Uchta
+B) Beshta
+C) To'rtta
+Javob: C
+
+10. «Here you are.» qachon aytiladi?
+A) Narsani uzatganda
+B) Uxlashdan oldin
+C) Salomlashganda
+Javob: A
+
+11. Bizga olma berishdi. Nima deymiz?
+A) Goodbye!
+B) Sorry!
+C) Thank you!
+Javob: C
+
+12. Odob bilan suv so'raymiz. Qaysi gap to'g'ri?
+A) Can I have water, please?
+B) I don't like water.
+C) It's water.
+Javob: A
+
+13. 🍌 «Do you like bananas?» Ha desak
+A) Yes, I do.
+B) Yes, it is.
+C) No, I don't.
+Javob: A
+
+14. «I'm hungry.» o'zbekcha nima?
+A) Chanqadim.
+B) Qornim och.
+C) Uyqum keldi.
+Javob: B
+
+15. «I'm thirsty.» o'zbekcha nima?
+A) Qornim och.
+B) Chanqadim.
+C) Charchadim.
+Javob: B

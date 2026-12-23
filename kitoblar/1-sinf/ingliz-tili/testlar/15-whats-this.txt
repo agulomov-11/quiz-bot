@@ -1,0 +1,88 @@
+Mavzu: 10. What's this? Bu nima?
+Bo'lim: 2. Toys
+
+1. «What's this?» o'zbekcha nima?
+A) Bu kim?
+B) Bu qayerda?
+C) Bu nima?
+Javob: C
+
+2. ⚽ «What's this?»
+A) It's a doll.
+B) It's a kite.
+C) It's a ball.
+Javob: C
+
+3. 🤖 «What's this?»
+A) It's a robot.
+B) It's a bike.
+C) It's a ball.
+Javob: A
+
+4. 🚲 «What's this?»
+A) It's a robot.
+B) It's a bike.
+C) It's a camera.
+Javob: B
+
+5. 📷 «What's this?»
+A) It's a kite.
+B) It's a doll.
+C) It's a camera.
+Javob: C
+
+6. ⚽ «Is it a ball?»
+A) Yes, it is.
+B) No, it isn't.
+Javob: A
+
+7. 🤖 «Is it a doll?»
+A) Yes, it is.
+B) No, it isn't.
+Javob: B
+
+8. 🪁 «Is it a kite?»
+A) No, it isn't.
+B) Yes, it is.
+Javob: B
+
+9. 🚗 «Is it a bike?»
+A) No, it isn't.
+B) Yes, it is.
+Javob: A
+
+10. «Is it a robot?» o'zbekcha nima?
+A) Bu robot emas.
+B) Robot qayerda?
+C) Bu robotmi?
+Javob: C
+
+11. «Yes, it is.» o'zbekcha nima?
+A) Yo'q, unday emas.
+B) Bilmayman.
+C) Ha, shunday.
+Javob: C
+
+12. «No, it isn't.» o'zbekcha nima?
+A) Ha, shunday.
+B) Yo'q, unday emas.
+C) Rahmat.
+Javob: B
+
+13. «It's a doll.» o'zbekcha nima?
+A) Bu qo'g'irchoq.
+B) Bu koptok.
+C) Bu varrak.
+Javob: A
+
+14. “Bu koptok.” inglizcha qaysi?
+A) It's a doll.
+B) It's a bike.
+C) It's a ball.
+Javob: C
+
+15. Do'stimiz o'yinchoq bersa, nima deymiz?
+A) Goodbye!
+B) Sorry!
+C) Thank you!
+Javob: C

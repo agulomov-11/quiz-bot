@@ -1,0 +1,92 @@
+Mavzu: 21. Cheese, chicken, juice. Yana ovqatlar
+Bo'lim: 6. Food
+
+1. 🧀 Bu inglizcha nima?
+A) cheese
+B) bread
+C) egg
+Javob: A
+
+2. 🍗 Bu inglizcha nima?
+A) fish
+B) cake
+C) chicken
+Javob: C
+
+3. «juice» o'zbekcha nima?
+A) Sharbat
+B) Sut
+C) Suv
+Javob: A
+
+4. «chicken» o'zbekcha nima?
+A) Pishloq
+B) Tovuq go'shti
+C) Baliq
+Javob: B
+
+5. «cheese» o'zbekcha nima?
+A) Non
+B) Tuxum
+C) Pishloq
+Javob: C
+
+6. «bread» o'zbekcha nima?
+A) Tort
+B) Pishloq
+C) Non
+Javob: C
+
+7. Mevadan tayyorlanadigan ichimlik qaysi?
+A) juice
+B) milk
+C) water
+Javob: A
+
+8. Qaysi biri ichimlik?
+A) cheese
+B) juice
+C) bread
+Javob: B
+
+9. Qaysi biri ichimlik emas?
+A) egg
+B) milk
+C) water
+Javob: A
+
+10. Qaysi biri meva?
+A) egg
+B) cheese
+C) orange
+Javob: C
+
+11. Sigirdan nima olamiz?
+A) egg
+B) juice
+C) milk
+Javob: C
+
+12. Tovuq nima beradi?
+A) egg
+B) milk
+C) bread
+Javob: A
+
+13. Olma daraxtida nima o'sadi?
+A) cheese
+B) egg
+C) apple
+Javob: C
+
+14. Sutdan nima tayyorlanadi?
+A) juice
+B) bread
+C) cheese
+Javob: C
+
+15. Qaysi biri hayvondan emas, daraxtdan olinadi?
+A) apple
+B) milk
+C) egg
+Javob: A
