@@ -1,0 +1,92 @@
+Mavzu: 62. Simmetriya va teng shakllar 🦋
+Bo'lim: Shakl va chiziqlar
+
+1. 🦋 Kapalakning ikki qanoti qanday?
+A) Biri kvadrat
+B) Bir xil
+C) Bittasi yo'q
+Javob: B
+
+2. Shaklni o'rtasidan buklasak, ikki yarmi ustma-ust tushdi. Bu nima?
+A) Simmetriya
+B) Perimetr
+C) Uzunlik
+Javob: A
+
+3. Buklash chizig'i nima deyiladi?
+A) Siniq chiziq
+B) Simmetriya o'qi
+C) Kesma uchi
+Javob: B
+
+4. Qaysi biri simmetrik?
+A) 👢 Etik
+B) 🔑 Kalit
+C) ❤️ Yurak
+Javob: C
+
+5. Teng shakllar ustma-ust qo'yilsa, nima bo'ladi?
+A) Biri katta chiqadi
+B) Burchagi yo'qoladi
+C) To'liq mos tushadi
+Javob: C
+
+6. Qaysi ikki shakl teng?
+A) 🟦 va 🟦
+B) 🟦 va 🔵
+C) 🔺 va 🟦
+Javob: A
+
+7. Qaysi harf simmetrik?
+A) F
+B) A
+C) G
+Javob: B
+
+8. Qaysi harfning o'ng va chap yarmi bir xil emas?
+A) F
+B) M
+C) T
+Javob: A
+
+9. Qaysi raqamning o'ng va chap yarmi bir xil?
+A) 7
+B) 0
+C) 4
+Javob: B
+
+10. Oynaga qarasak, unda nimani ko'ramiz?
+A) Boshqa odamni
+B) Hech narsani
+C) O'zimizning aksimizni
+Javob: C
+
+11. Kapalakning chap qanotida 3 ta xol bor. O'ng qanotida nechta xol bo'lishi kerak?
+A) 3
+B) 6
+C) 2
+Javob: A
+
+12. Simmetrik archaning chap tomonida 4 ta shar bor. Ikki tomonida jami nechta shar bor?
+A) 4
+B) 6
+C) 8
+Javob: C
+
+13. Ikki kvadrat teng. Birining tomoni 3 sm. Ikkinchisining tomoni necha sm?
+A) 6
+B) 4
+C) 3
+Javob: C
+
+14. Kvadratni o'rtasidan bukladik. Nechta teng qism bo'ldi?
+A) 1
+B) 2
+C) 3
+Javob: B
+
+15. Kvadratning nechta simmetriya o'qi bor?
+A) 4
+B) 1
+C) 3
+Javob: A

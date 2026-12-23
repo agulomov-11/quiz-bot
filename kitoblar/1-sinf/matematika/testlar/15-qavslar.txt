@@ -1,4 +1,4 @@
-Mavzu: 38. Qavslar
+Mavzu: 40. Qavslar
 Bo'lim: Aralash misollar
 
 1. Qavsli misolda avval qaysi amal bajariladi?

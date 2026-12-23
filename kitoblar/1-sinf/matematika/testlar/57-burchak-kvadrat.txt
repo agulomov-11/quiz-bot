@@ -1,0 +1,92 @@
+Mavzu: 61. Burchak, to'g'ri to'rtburchak va kvadrat
+Bo'lim: Shakl va chiziqlar
+
+1. Uchburchakning nechta burchagi bor?
+A) 3
+B) 4
+C) 2
+Javob: A
+
+2. Kvadratning nechta burchagi bor?
+A) 4
+B) 3
+C) 5
+Javob: A
+
+3. Kvadratning tomonlari qanday?
+A) Hammasi har xil
+B) Hammasi teng
+C) Bittasi uzun
+Javob: B
+
+4. Daftar varag'i qaysi shaklga o'xshaydi?
+A) Doira
+B) To'g'ri to'rtburchak
+C) Uchburchak
+Javob: B
+
+5. Kitobning burchagi qanday burchak?
+A) O'tkir burchak
+B) O'tmas burchak
+C) To'g'ri burchak
+Javob: C
+
+6. To'g'ri to'rtburchakning nechta to'g'ri burchagi bor?
+A) 2
+B) 4
+C) 1
+Javob: B
+
+7. To'g'ri to'rtburchakning qarama-qarshi tomonlari qanday?
+A) Har xil
+B) Egri
+C) Teng
+Javob: C
+
+8. To'g'ri burchakdan kichik burchak nima deyiladi?
+A) O'tkir burchak
+B) O'tmas burchak
+C) Katta burchak
+Javob: A
+
+9. To'g'ri burchakdan katta burchak nima deyiladi?
+A) O'tkir burchak
+B) Kichik burchak
+C) O'tmas burchak
+Javob: C
+
+10. Soat 3 bo'lganda millar qanday burchak hosil qiladi?
+A) O'tkir burchak
+B) O'tmas burchak
+C) To'g'ri burchak
+Javob: C
+
+11. Soat 1 bo'lganda millar qanday burchak hosil qiladi?
+A) To'g'ri burchak
+B) O'tkir burchak
+C) O'tmas burchak
+Javob: B
+
+12. Qaysi gap to'g'ri?
+A) Kvadratning 3 ta tomoni bor
+B) Har bir kvadrat to'g'ri to'rtburchakdir
+C) Doiraning 4 ta burchagi bor
+Javob: B
+
+13. Kvadratning bir tomoni 6 sm. Qolgan tomonlari necha sm dan?
+A) 6
+B) 3
+C) 12
+Javob: A
+
+14. To'g'ri to'rtburchakning bir tomoni 5 sm. Uning qarshisidagi tomoni necha sm?
+A) 10
+B) 5
+C) 4
+Javob: B
+
+15. 2 ta kvadratning hammasi bo'lib nechta burchagi bor?
+A) 6
+B) 4
+C) 8
+Javob: C

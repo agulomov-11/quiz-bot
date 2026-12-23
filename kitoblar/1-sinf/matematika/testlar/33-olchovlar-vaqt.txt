@@ -1,4 +1,4 @@
-Mavzu: 49. O'lchovlar va vaqt
+Mavzu: 52. O'lchovlar va vaqt
 Bo'lim: O'lchov, soat, pul
 
 1. Qalamning uzunligi nimada o'lchanadi?

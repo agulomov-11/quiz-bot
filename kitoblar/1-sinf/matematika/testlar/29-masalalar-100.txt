@@ -1,4 +1,4 @@
-Mavzu: 46. Masalalar (100 ichida)
+Mavzu: 50. Masalalar (100 ichida)
 Bo'lim: Masalalar
 
 1. Bog'da 20 ta olma va 10 ta nok daraxti bor. Hammasi bo'lib nechta daraxt bor?

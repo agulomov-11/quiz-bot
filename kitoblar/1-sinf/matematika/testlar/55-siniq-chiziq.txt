@@ -1,0 +1,92 @@
+Mavzu: 59. Siniq chiziq va ko'pburchak
+Bo'lim: Shakl va chiziqlar
+
+1. Siniq chiziq nimalardan tuziladi?
+A) Kesmalardan
+B) Doiralardan
+C) Sonlardan
+Javob: A
+
+2. Siniq chiziqning uzunligini qanday topamiz?
+A) Kesmalarini ayiramiz
+B) Kesmalarini qo'shamiz
+C) Nuqtalarini sanaymiz
+Javob: B
+
+3. Kesmalari 3 sm va 2 sm. Siniq chiziq necha sm?
+A) 1
+B) 6
+C) 5
+Javob: C
+
+4. Kesmalari 4 sm va 6 sm. Siniq chiziq necha sm?
+A) 2
+B) 10
+C) 9
+Javob: B
+
+5. 3 ta burchagi bor ko'pburchak nima deyiladi?
+A) Uchburchak
+B) To'rtburchak
+C) Beshburchak
+Javob: A
+
+6. Beshburchakning nechta burchagi bor?
+A) 4
+B) 6
+C) 5
+Javob: C
+
+7. Oltiburchakning nechta tomoni bor?
+A) 5
+B) 7
+C) 6
+Javob: C
+
+8. Qaysi biri ko'pburchak emas?
+A) Kvadrat
+B) Doira
+C) Uchburchak
+Javob: B
+
+9. Siniq chiziqning ikki uchini tutashtirsak, nima hosil bo'ladi?
+A) Ko'pburchak
+B) Doira
+C) Nuqta
+Javob: A
+
+10. Kesmalari 5 sm, 2 sm va 1 sm. Siniq chiziq necha sm?
+A) 8
+B) 7
+C) 9
+Javob: A
+
+11. Siniq chiziq 9 sm. Bir kesmasi 4 sm. Ikkinchi kesmasi necha sm?
+A) 13
+B) 6
+C) 5
+Javob: C
+
+12. 4 ta tayoqchadan qaysi shakl yasaladi?
+A) Uchburchak
+B) To'rtburchak
+C) Beshburchak
+Javob: B
+
+13. Bitta uchburchak va bitta beshburchakning hammasi nechta tomoni bor?
+A) 8
+B) 7
+C) 9
+Javob: A
+
+14. Siniq chiziqda 3 ta kesma bor, har biri 2 sm. Uzunligi necha sm?
+A) 5
+B) 6
+C) 8
+Javob: B
+
+15. Birinchi siniq chiziq 12 sm, ikkinchisi 7 sm. Birinchisi necha sm uzun?
+A) 19
+B) 5
+C) 6
+Javob: B

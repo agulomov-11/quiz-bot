@@ -1,4 +1,4 @@
-Mavzu: 24. Qo'shish va ayirish do'st
+Mavzu: 25. Qo'shish va ayirish do'st
 Bo'lim: Yashiringan son
 
 1. 2 + 3 = 5. Unda 3 + 2 nechta?

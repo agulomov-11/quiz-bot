@@ -1,0 +1,92 @@
+Mavzu: 60. Perimetr
+Bo'lim: Shakl va chiziqlar
+
+1. Perimetr nima?
+A) Burchaklari soni
+B) Hamma tomonlari yig'indisi
+C) Eng uzun tomoni
+Javob: B
+
+2. Uchburchakning tomonlari 1 sm, 2 sm va 2 sm. Perimetri necha sm?
+A) 4
+B) 6
+C) 5
+Javob: C
+
+3. Uchburchakning tomonlari 2 sm, 3 sm va 4 sm. Perimetri necha sm?
+A) 9
+B) 8
+C) 10
+Javob: A
+
+4. Uchburchakning tomonlari 3 sm, 4 sm va 5 sm. Perimetri necha sm?
+A) 11
+B) 12
+C) 9
+Javob: B
+
+5. Uchburchakning hamma tomoni 2 sm. Perimetri necha sm?
+A) 4
+B) 6
+C) 8
+Javob: B
+
+6. Kvadratning tomoni 1 sm. Perimetri necha sm?
+A) 1
+B) 3
+C) 4
+Javob: C
+
+7. Kvadratning tomoni 2 sm. Perimetri necha sm?
+A) 4
+B) 6
+C) 8
+Javob: C
+
+8. Kvadratning tomoni 5 sm. Perimetri necha sm?
+A) 10
+B) 20
+C) 15
+Javob: B
+
+9. To'rtburchakning tomonlari 3 sm, 1 sm, 3 sm va 1 sm. Perimetri necha sm?
+A) 4
+B) 7
+C) 8
+Javob: C
+
+10. To'rtburchakning tomonlari 4 sm, 2 sm, 4 sm va 2 sm. Perimetri necha sm?
+A) 6
+B) 12
+C) 10
+Javob: B
+
+11. Perimetr qaysi birlikda o'lchanadi?
+A) Santimetrda
+B) Kilogrammda
+C) Litrda
+Javob: A
+
+12. Uchburchakning perimetri 10 sm. Ikki tomoni 3 sm va 4 sm. Uchinchi tomoni necha sm?
+A) 7
+B) 4
+C) 3
+Javob: C
+
+13. Qaysi shaklning perimetri katta?
+A) Tomoni 4 sm kvadrat
+B) Tomoni 3 sm kvadrat
+C) Tomoni 2 sm kvadrat
+Javob: A
+
+14. Beshburchakning hamma tomoni 2 sm. Perimetri necha sm?
+A) 8
+B) 7
+C) 10
+Javob: C
+
+15. Kvadratning perimetri 12 sm. Bitta tomoni necha sm?
+A) 3
+B) 4
+C) 6
+Javob: A

@@ -1,0 +1,92 @@
+Mavzu: 7. Rim raqamlari 🏛️
+Bo'lim: Sonlar
+
+1. Rim raqami I qaysi son?
+A) 1
+B) 5
+C) 10
+Javob: A
+
+2. Rim raqami II qaysi son?
+A) 11
+B) 2
+C) 3
+Javob: B
+
+3. Rim raqami III qaysi son?
+A) 111
+B) 3
+C) 5
+Javob: B
+
+4. Rim raqami V qaysi son?
+A) 10
+B) 1
+C) 5
+Javob: C
+
+5. Rim raqami X qaysi son?
+A) 5
+B) 10
+C) 20
+Javob: B
+
+6. Rim raqami VI qaysi son?
+A) 6
+B) 4
+C) 7
+Javob: A
+
+7. Rim raqami IV qaysi son?
+A) 6
+B) 5
+C) 4
+Javob: C
+
+8. 7 soni Rim raqami bilan qanday yoziladi?
+A) VI
+B) IIX
+C) VII
+Javob: C
+
+9. 9 soni Rim raqami bilan qanday yoziladi?
+A) XI
+B) IX
+C) VIII
+Javob: B
+
+10. Rim raqami XI qaysi son?
+A) 9
+B) 12
+C) 11
+Javob: C
+
+11. Qaysi son eng katta?
+A) V
+B) X
+C) IX
+Javob: B
+
+12. Qaysi qatorda sonlar tartib bilan yozilgan?
+A) I, III, II
+B) I, II, III
+C) III, I, II
+Javob: B
+
+13. IV dan keyin qaysi son keladi?
+A) III
+B) VI
+C) V
+Javob: C
+
+14. II + III nechta bo'ladi?
+A) V
+B) IV
+C) VI
+Javob: A
+
+15. X − I nechta bo'ladi?
+A) XI
+B) VIII
+C) IX
+Javob: C

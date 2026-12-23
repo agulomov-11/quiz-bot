@@ -1,0 +1,92 @@
+Mavzu: 46. Masala nimadan tuziladi?
+Bo'lim: Masalalar
+
+1. «Nechta qoldi?» Bu masalaning qaysi qismi?
+A) Sharti
+B) Savoli
+C) Javobi
+Javob: B
+
+2. «Alida 5 ta shar bor edi, 2 tasi uchib ketdi.» Bu masalaning qaysi qismi?
+A) Sharti
+B) Savoli
+C) Javobi
+Javob: A
+
+3. Masalada avval nima qilamiz?
+A) Javobini yozamiz
+B) Shartini o'qiymiz
+C) Boshqasiga o'tamiz
+Javob: B
+
+4. Masalaning oxirida nima yozamiz?
+A) Shartini
+B) Javobini
+C) Ismimizni
+Javob: B
+
+5. «3 ta olma bor edi, yana 4 ta oldik.» Qaysi savol mos keladi?
+A) Nechta olma bo'ldi?
+B) Nechta nok qoldi?
+C) Soat necha?
+Javob: A
+
+6. «6 ta qush bor edi, 2 tasi uchib ketdi.» Qaysi savol mos keladi?
+A) Nechta qush qoldi?
+B) Nechta qush keldi?
+C) Nechta baliq bor?
+Javob: A
+
+7. «Vazada 5 ta gul bor.» «Yana nechta gul qo'yildi?» deb so'raldi. Nima yetishmaydi?
+A) Vazaning rangi
+B) Gulning nomi
+C) Jami nechta bo'lgani
+Javob: C
+
+8. Qaysi biri masala?
+A) 2 + 3 = 5
+B) It va mushuk do'st.
+C) 2 ta it, 3 ta mushuk bor. Jami nechta?
+Javob: C
+
+9. «Jami nechta?» deb so'ralsa, ko'pincha qaysi amal kerak?
+A) Ayirish
+B) Qo'shish
+C) Bo'lish
+Javob: B
+
+10. «Nechta qoldi?» deb so'ralsa, ko'pincha qaysi amal kerak?
+A) Qo'shish
+B) Ko'paytirish
+C) Ayirish
+Javob: C
+
+11. 4 ta qizil, 3 ta ko'k shar bor. Jami nechta? Qaysi misol to'g'ri?
+A) 4 + 3
+B) 4 − 3
+C) 3 + 3
+Javob: A
+
+12. 9 ta konfet bor edi, 5 tasini yedik. Nechta qoldi? Qaysi misol to'g'ri?
+A) 9 + 5
+B) 5 + 4
+C) 9 − 5
+Javob: C
+
+13. «8 ta kitob bor edi, bir nechtasini berdik.» Nechta qolganini topsa bo'ladimi?
+A) Ha, 8 ta qolgan
+B) Ha, 0 ta qolgan
+C) Yo'q, nechta berilgani aytilmagan
+Javob: C
+
+14. «Bugun havo issiq. 6 ta olma va 2 ta nok bor. Jami nechta meva?» Qaysi gap ortiqcha?
+A) 6 ta olma va 2 ta nok bor
+B) Bugun havo issiq
+C) Jami nechta meva?
+Javob: B
+
+15. 7 + 2 = 9 misoliga qaysi masala mos?
+A) 7 ta shardan 2 tasi yorildi
+B) 7 ta shar bor edi, yana 2 ta oldik
+C) 9 ta shardan 2 tasini berdik
+Javob: B

@@ -22,7 +22,7 @@ kitoblar/
 - Tekshirish: `php kitoblar/tekshir.php` (misollarning javobini ham qayta hisoblaydi).
 
 1-sinf matematika mavzulari amaldagi darslikning (I. V. Repyova, 1-qism 2023, 2-qism 2026) mundarijasi va mashq daftariga qarab tuzilgan,
-2019 va 2021-yilgi darsliklar bilan solishtirilgan. Savollar o'zimizniki. Ko'paytirish va bo'lish 1-sinf darsliklarida yo'q, ular 2-sinf papkasida.
+2019 va 2021-yilgi darsliklar bilan solishtirilgan. 49-58-fayllar 4 qismli nashrning (2023-2024) 3 va 4-qismi mundarijasidan. Savollar o'zimizniki. Ko'paytirish va bo'lish 1-sinf darsliklarida yo'q, ular 2-sinf papkasida.
 
 1-sinf ona tili va ingliz tili testlari umumiy 1-sinf mavzulari bo'yicha tuzilgan, darslik mundarijasi bilan hali solishtirilmagan. Alifbodagi harflar soni
 so'ralmaydi: 2027-yil 22-apreldan yangi alifbo (Ö, Ğ, Ş, Ç) kuchga kiradi.

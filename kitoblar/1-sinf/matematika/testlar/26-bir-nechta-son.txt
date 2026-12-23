@@ -1,4 +1,4 @@
-Mavzu: 39. Bir nechta sonni qo'shish
+Mavzu: 41. Bir nechta sonni qo'shish
 Bo'lim: Aralash misollar
 
 1. 1 + 2 + 3 = ?

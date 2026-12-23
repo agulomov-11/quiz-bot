@@ -1,4 +1,4 @@
-Mavzu: 37. Bo'lishga masalalar
+Mavzu: 39. Bo'lishga masalalar
 Bo'lim: Bo'lish
 
 1. 6 ta olmani 2 bolaga teng bo'ldik. Har biriga nechta tegadi?

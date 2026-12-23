@@ -1,4 +1,4 @@
-Mavzu: 47. Ikki amalli masalalar
+Mavzu: 51. Ikki amalli masalalar
 Bo'lim: Masalalar
 
 1. Alida 5 ta olma bor edi. 2 tasini yedi, keyin 3 ta oldi. Nechta olma bo'ldi?

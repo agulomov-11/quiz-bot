@@ -1,0 +1,92 @@
+Mavzu: 29. Harfli ifoda va tenglama (x)
+Bo'lim: Yashiringan son
+
+1. x + 1 = 3. x nechaga teng?
+A) 4
+B) 2
+C) 1
+Javob: B
+
+2. x + 3 = 8. x nechaga teng?
+A) 5
+B) 11
+C) 6
+Javob: A
+
+3. 4 + x = 10. x nechaga teng?
+A) 14
+B) 6
+C) 5
+Javob: B
+
+4. x − 2 = 5. x nechaga teng?
+A) 7
+B) 3
+C) 6
+Javob: A
+
+5. 9 − x = 4. x nechaga teng?
+A) 5
+B) 13
+C) 6
+Javob: A
+
+6. Tenglamada x nima?
+A) Ko'paytirish belgisi
+B) Noma'lum son
+C) Javobning belgisi
+Javob: B
+
+7. a = 3 bo'lsa, a + 2 nechta?
+A) 6
+B) 1
+C) 5
+Javob: C
+
+8. a = 4 bo'lsa, 10 − a nechta?
+A) 6
+B) 14
+C) 5
+Javob: A
+
+9. b = 7 bo'lsa, b + b nechta?
+A) 7
+B) 14
+C) 77
+Javob: B
+
+10. x + 6 = 14. x nechaga teng?
+A) 20
+B) 9
+C) 8
+Javob: C
+
+11. x − 5 = 10. x nechaga teng?
+A) 5
+B) 14
+C) 15
+Javob: C
+
+12. 20 − x = 8. x nechaga teng?
+A) 28
+B) 12
+C) 11
+Javob: B
+
+13. Qaysi yozuv tenglama?
+A) x + 4 = 9
+B) 5 + 4 = 9
+C) x + 4
+Javob: A
+
+14. «Songa 6 qo'shilsa, 13 chiqadi» qaysi tenglama?
+A) x − 6 = 13
+B) 13 + 6 = x
+C) x + 6 = 13
+Javob: C
+
+15. Alida x ta olma bor edi. Yana 5 ta oldi, 12 ta bo'ldi. x nechta?
+A) 7
+B) 17
+C) 6
+Javob: A

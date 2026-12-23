@@ -1,0 +1,92 @@
+Mavzu: 54. Hajm: litr 🥛
+Bo'lim: O'lchov, soat, pul
+
+1. Sut qaysi birlikda o'lchanadi?
+A) Santimetrda
+B) Soatda
+C) Litrda
+Javob: C
+
+2. Litr qisqacha qanday yoziladi?
+A) kg
+B) sm
+C) l
+Javob: C
+
+3. Qaysi biriga suv ko'proq sig'adi?
+A) Piyola
+B) Chelak
+C) Qoshiq
+Javob: B
+
+4. Qaysi biriga suv kamroq sig'adi?
+A) Choynak
+B) Qoshiq
+C) Chelak
+Javob: B
+
+5. Qaysi biri ko'proq?
+A) 8 litr
+B) 3 litr
+C) 6 litr
+Javob: A
+
+6. 3 l + 4 l = ?
+A) 7 l
+B) 1 l
+C) 8 l
+Javob: A
+
+7. 9 l − 6 l = ?
+A) 15 l
+B) 4 l
+C) 3 l
+Javob: C
+
+8. Chelakda 10 litr suv bor edi. 3 litr gulga quydik. Necha litr qoldi?
+A) 7
+B) 13
+C) 6
+Javob: A
+
+9. Bir bankada 3 litr, ikkinchisida 5 litr sharbat bor. Hammasi necha litr?
+A) 2
+B) 8
+C) 9
+Javob: B
+
+10. Sut 6 litr, qatiq 2 litr. Sut necha litr ko'p?
+A) 8
+B) 4
+C) 3
+Javob: B
+
+11. Bitta banka 3 litr. 2 ta shunday banka necha litr?
+A) 6
+B) 5
+C) 9
+Javob: A
+
+12. Chelakka 10 litr suv sig'adi. Hozir 6 litr bor. To'lishi uchun yana necha litr kerak?
+A) 16
+B) 5
+C) 4
+Javob: C
+
+13. Qaysi narsa litrda o'lchanmaydi?
+A) Suv
+B) Kitob
+C) Sharbat
+Javob: B
+
+14. 12 litr suvni 2 ta chelakka teng quydik. Har birida necha litr bor?
+A) 10
+B) 5
+C) 6
+Javob: C
+
+15. Idishda 15 litr suv bor edi. 5 litr oldik, keyin 2 litr quydik. Necha litr bo'ldi?
+A) 12
+B) 8
+C) 10
+Javob: A
