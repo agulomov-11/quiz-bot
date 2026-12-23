@@ -1,6 +1,6 @@
 <?php
 /**
- * Uzoq ishlar: AI test tuzishi va bolalarga xabar. bot.php o'zi yoqadi, qo'lda yoqish shart emas.
+ * Uzoq ishlar: AI test tuzishi, bolalarga xabar va ota-onalarga haftalik natija. bot.php o'zi yoqadi, qo'lda yoqish shart emas.
  * Alohida jarayon: AI javobini kutayotganda bot ham, sahifa ham to'xtab qolmaydi.
  */
 require __DIR__ . '/src/load.php';
@@ -21,7 +21,20 @@ $alive = function () use ($data, $run): bool {
     return @file_get_contents($file) === $run && time() - (int) @filemtime($file) < 180;
 };
 
+$checked = 0;
 while ($alive()) {
+    if (time() - $checked >= 60) {
+        $checked = time();
+        try {
+            $sunday = Report::due(time());
+            while ($sunday !== null && ($r = $db->takeReport($sunday)) !== null) {
+                $tg->sendMessage((int) $r['parent_id'], Report::text($r['name'], $db->history((int) $r['child_id']), $sunday));
+                usleep(50_000);
+            }
+        } catch (Throwable $e) {
+            echo "XATO (haftalik xabar): {$e->getMessage()}\n";
+        }
+    }
     $job = $db->takeJob();
     if ($job === null) {
         sleep(1);

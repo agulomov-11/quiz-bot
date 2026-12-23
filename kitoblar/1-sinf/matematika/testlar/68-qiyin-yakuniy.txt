@@ -1,0 +1,104 @@
+Mavzu: 73. Qiyin misollar: yakuniy test
+Bo'lim: Qiyin misollar
+
+1. 64 + 18 = ?
+A) 72
+B) 92
+C) 82
+D) 81
+Javob: C
+
+2. 81 − 63 = ?
+A) 22
+B) 18
+C) 17
+D) 28
+Javob: B
+
+3. □ o'rnida qaysi son? □ − 77 = 13
+A) 100
+B) 89
+C) 80
+D) 90
+Javob: D
+
+4. 26 + 27 − 22 = ?
+A) 31
+B) 41
+C) 21
+D) 32
+Javob: A
+
+5. Qaysi belgi to'g'ri? 92 − 64 □ 12 + 26
+A) <
+B) =
+C) >
+Javob: A
+
+6. 78 + 12 = ?
+A) 90
+B) 80
+C) 92
+D) 100
+Javob: A
+
+7. 94 − 79 = ?
+A) 5
+B) 25
+C) 15
+D) 17
+Javob: C
+
+8. □ o'rnida qaysi son? 27 + □ = 50
+A) 23
+B) 33
+C) 21
+D) 77
+Javob: A
+
+9. 17 + 66 − 15 = ?
+A) 58
+B) 78
+C) 70
+D) 68
+Javob: D
+
+10. Qaysi belgi to'g'ri? 90 − 67 □ 13 + 9
+A) <
+B) =
+C) >
+Javob: C
+
+11. 69 + 17 = ?
+A) 76
+B) 88
+C) 96
+D) 86
+Javob: D
+
+12. 81 − 39 = ?
+A) 52
+B) 58
+C) 42
+D) 44
+Javob: C
+
+13. □ o'rnida qaysi son? □ − 39 = 55
+A) 93
+B) 16
+C) 94
+D) 84
+Javob: C
+
+14. 75 − 36 + 15 = ?
+A) 64
+B) 44
+C) 54
+D) 56
+Javob: C
+
+15. Qaysi belgi to'g'ri? 67 + 16 □ 24 + 60
+A) <
+B) =
+C) >
+Javob: A

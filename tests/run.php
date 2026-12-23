@@ -446,6 +446,84 @@ check('chat: guruhda jim', $tg->log === []);
 $db->backup("{$tmp}/copy.sqlite");
 check('nusxa', count((new Database("{$tmp}/copy.sqlite"))->children($A)) === 2);
 
+// ---------- Mashqlar ----------
+$calc = function (string $e): int { $t = strtr($e, ['−' => '-', '×' => '*', ':' => '/', ' ' => '']); return preg_match('~^[\d+*/-]+$~', $t) ? (int) eval("return {$t};") : -1; };
+$badSums = [];
+foreach (array_keys(Misol::TOPICS) as $k) foreach ([1, 2, 3] as $lv) {
+    $set = (new Misol)->set($k, $lv, 10);
+    if (count($set) !== 10 || count(array_unique(array_column($set, 'q'))) !== 10) $badSums[] = "{$k} {$lv}: soni";
+    foreach ($set as $q) {
+        $a = $q['o'][$q['c']];
+        $ok = count(array_unique($q['o'])) === ($lv === 1 || $k === 'taqqoslash' ? 3 : 4) && match (true) {
+            (bool) preg_match('/^(.+) = \?$/u', $q['q'], $x) => $calc($x[1]) === (int) $a,
+            (bool) preg_match('/\? (.+) = (\d+)$/u', $q['q'], $x) => $calc(str_replace('□', $a, $x[1])) === (int) $x[2],
+            (bool) preg_match('/\? (.+) □ (.+)$/u', $q['q'], $x) => ['<', '=', '>'][($calc($x[1]) <=> $calc($x[2])) + 1] === $a,
+            default => false,
+        };
+        if (!$ok) $badSums[] = $q;
+    }
+}
+check('misollar: javobi to\'g\'ri, takrorsiz', $badSums === [], $badSums);
+check('misollar: qiyini o\'nlikdan o\'tadi', array_filter((new Misol)->set('qoshish', 3, 10), fn($q) => !preg_match('/^\d(\d) \+ \d(\d) =/', $q['q'], $x) || $x[1] + $x[2] < 10) === []);
+check('misollar: daraja', Misol::nextLevel(2, 9, 10) === 3 && Misol::nextLevel(3, 10, 10) === 3 && Misol::nextLevel(2, 5, 10) === 1 && Misol::nextLevel(1, 0, 10) === 1 && Misol::nextLevel(2, 7, 10) === 2);
+
+$db3  = new Database("{$tmp}/drill.sqlite");
+$api3 = new PageApi($db3, ['admin_id' => '900'] + $config, "{$tmp}/jobs", 'quiz_bot');
+$do3  = fn(int $id, string $action, array $in = []) => $api3->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);
+$c3   = $do3(900, 'load')['class'];
+$db3->addReady($c3['id'], array_intersect_key($ready, array_flip(['1-sinf/matematika/08-qoshish-10', '1-sinf/ingliz-tili/02-colours', '2-sinf/matematika/' . basename(glob(dirname(__DIR__) . '/kitoblar/2-sinf/matematika/testlar/*.txt')[0], '.txt')])));
+foreach ($db3->tests($c3['id']) as $x) $db3->publish((int) $x['id'], true);
+foreach ([1, 2] as $id) { $do3($id, 'join', ['code' => $c3['code']]); }
+check('mashq: ismsiz bo\'lmaydi', !$do3(1, 'drill', ['kind' => 'kunlik'])['ok']);
+foreach ([1, 2] as $id) $do3($id, 'name', ['name' => "Bola Raqam{$id}x"]);
+$key = fn(int $attempt) => json_decode((new PDO("sqlite:{$tmp}/drill.sqlite"))->query("SELECT questions FROM drills WHERE id = {$attempt}")->fetchColumn(), true);
+$solve = function (int $id, array $g, int $wrong) use ($do3, $key) {
+    foreach ($key($g['attempt']) as $n => $q) $a = $do3($id, 'drill_answer', ['attempt' => $g['attempt'], 'n' => $n, 'option' => $n < $wrong ? ($q['c'] + 1) % count($q['o']) : $q['c']]);
+    return $a;
+};
+$g1 = $do3(1, 'drill', ['kind' => 'kunlik']);
+$g2 = $do3(2, 'drill', ['kind' => 'kunlik']);
+$qs = fn($g) => array_column($g['questions'], 'q');
+check('kunlik: 10 ta, hammaga bir xil, javobsiz', count($g1['questions']) === 10 && $qs($g1) === $qs($g2) && array_filter($g1['questions'], fn($q) => isset($q['c']) || isset($q['f'])) === [], $g1);
+check('kunlik: 2-sinf savollari kirmaydi', array_filter($qs($g1), fn($q) => str_contains($q, '×') || str_contains($q, ' : ')) === []);
+check('kunlik: davom etadi', $do3(1, 'drill', ['kind' => 'kunlik'])['attempt'] === $g1['attempt']);
+check('mashq: begona urinish', !$do3(2, 'drill_answer', ['attempt' => $g1['attempt'], 'n' => 0, 'option' => 0])['ok'] && !$do3(1, 'drill', ['kind' => 'yoq'])['ok'] && !$do3(1, 'drill', ['kind' => 'misol', 'topic' => 'yoq'])['ok'] && !$do3(1, 'drill', ['kind' => 'misol', 'topic' => ['x']])['ok']);
+$end = $solve(1, $g1, 3);
+$l1  = $do3(1, 'load');
+check('kunlik: ball beradi, kuniga bitta', $end['done'] && $end['score'] === 7 && $l1['points'] === 7 && $l1['solved'] === 0 && $l1['daily']['done'] && $l1['streak'] === 1 && !$do3(1, 'drill', ['kind' => 'kunlik'])['ok'], $l1['daily']);
+check('kunlik: reytingda', $do3(2, 'rating', ['class' => $c3['id']])['rows'][0]['points'] === 7 && $do3(2, 'rating', ['class' => $c3['id'], 'subject' => 'boshlangich'])['rows'] === []);
+check('xatolar yig\'iladi', $l1['wrong'] === 3 && $do3(2, 'load')['wrong'] === 0 && !$do3(2, 'drill', ['kind' => 'xato'])['ok']);
+$gx = $do3(1, 'drill', ['kind' => 'xato']);
+$solve(1, $gx, 1);
+$l1 = $do3(1, 'load');
+check('xatolar: tuzatilgani chiqadi, ball bermaydi', count($gx['questions']) === 3 && $l1['wrong'] === 1 && $l1['fixed'] === 2 && $l1['points'] === 7, $l1['wrong']);
+$gm = $do3(1, 'drill', ['kind' => 'misol', 'topic' => 'qoshish']);
+$em = $solve(1, $gm, 0);
+$gm2 = $do3(1, 'drill', ['kind' => 'misol', 'topic' => 'qoshish']);
+check('misollar: daraja oshadi, savollar yangi, ball bermaydi', $gm['level'] === 2 && $em['level'] === 3 && $em['level_name'] === 'Qiyin' && $gm2['level'] === 3 && array_intersect($qs($gm), $qs($gm2)) === [] && $do3(1, 'load')['points'] === 7 && $do3(1, 'load')['sums'] === 10);
+check('o\'qituvchi: kunlik ball bolaning kartasida', $do3(900, 'child', ['class' => $c3['id'], 'child' => 1])['year']['points'] === 7 && $do3(900, 'child', ['class' => $c3['id'], 'child' => 1])['attempts'] === []);
+check('eng uzun ketma-ketlik', PageApi::bestStreak(array_map(fn($d) => ['finished_at' => "{$d} 10:00:00"], ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-03', '2026-12-20'])) === 3 && PageApi::bestStreak([]) === 0);
+
+// ---------- Ota-onaga haftalik xabar ----------
+$at = fn(string $x) => strtotime($x);
+check('hisobot: vaqti', Report::due($at('2026-12-27 17:59')) === null && Report::due($at('2026-12-27 18:00')) === '2026-12-27' && Report::due($at('2026-12-28 07:00')) === null && Report::due($at('2026-12-28 09:00')) === '2026-12-27' && Report::due($at('2026-12-30 12:00')) === null, Report::due($at('2026-12-27 18:00')));
+check('ota-ona: bot tayyor bo\'lmaguncha yashirin', $do3(1, 'load')['parents'] === null && !$do3(900, 'parent', ['class' => $c3['id'], 'child' => 1])['ok']);
+file_put_contents("{$tmp}/parents-on.txt", '1');
+$pc = $do3(1, 'parent')['code'];
+check('ota-ona: o\'qituvchi ham shu havolani beradi, begonasi emas', $do3(900, 'parent', ['class' => $c3['id'], 'child' => 1])['code'] === $pc && !$do3(900, 'parent', ['class' => $c3['id'], 'child' => 77])['ok'] && !$do(901, 'parent', ['class' => $A, 'child' => 1])['ok']);
+$tg3  = new class extends Telegram { public array $log = []; public function __construct() {} public function request(string $m, array $p = []): array { $this->log[] = $p['text'] ?? ''; return ['ok' => true]; } };
+$bot3 = new QuizBot($tg3, $db3, $config, $tmp);
+$say3 = function (int $id, string $text) use ($tg3, $bot3) { $bot3->handleUpdate(['message' => ['text' => $text, 'from' => ['id' => $id], 'chat' => ['id' => $id, 'type' => 'private']]]); return end($tg3->log); };
+check('ota-ona: ulanadi, bola bo\'lib qolmaydi', str_contains($say3(50, "/start p{$pc}"), 'Raqam1x') && $db3->memberships(50) === [] && $do3(1, 'load')['parents'] === 1);
+check('ota-ona: soxta havola', str_contains($say3(51, '/start p' . str_repeat('a', 24)), 'ishlamaydi') && $do3(1, 'load')['parents'] === 1);
+$next = date('Y-m-d', strtotime(Report::lastSunday(time()) . ' +7 day'));
+check('hisobot: bir marta', $db3->takeReport(Report::lastSunday(time())) === null && $db3->takeReport($next)['parent_id'] === 50 && $db3->takeReport($next) === null);
+$txt = Report::text('<Ali>', $db3->history(1), $next);
+check('hisobot: matni', str_contains($txt, '&lt;Ali&gt;') && str_contains($txt, '70%') && str_contains($txt, '1 / 7') && str_contains(Report::text('Ali', [], $next), 'test yechilmadi'), $txt);
+$weak = Report::text('Ali', [['test_id' => 5, 'score' => 5, 'total' => 15, 'finished_at' => "{$next} 10:00:00", 'title' => '3. Taqqoslash', 'subject' => 'matematika']], $next);
+check('hisobot: takrorlash kerak', str_contains($weak, "• Taqqoslash (5/15)") && str_contains($weak, 'Matematika: 33%'), $weak);
+check('ota-ona: /stop', str_contains($say3(50, '/stop'), "to'xtatildi") && $do3(1, 'load')['parents'] === 0);
+unset($db3, $api3, $bot3);
 $page = (string) file_get_contents(dirname(__DIR__) . '/page/index.html');
 check('orqaga tugmasi doim bor va qayerga qaytishini aytadi', str_contains($page, "const own = onBack && el('button', { class: 'link back', onclick: goBack }, '← ' + (onBack.label || 'Orqaga'))"));
 check('domen almashganda jim qoladigan Telegram buyruqlari yo\'q', !str_contains($page, 'tg.showConfirm(') && !str_contains($page, 'tg.openTelegramLink('));

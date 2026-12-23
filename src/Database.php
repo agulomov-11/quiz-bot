@@ -13,6 +13,8 @@
  * players:  bolalarning ismi.
  * attempts: testni bir marta yechish. Savollarning o'sha paytdagi nusxasi saqlanadi,
  *           test keyin o'zgarsa ham eski natija buzilmaydi.
+ * drills:   mashqlar: kunlik topshiriq, o'zi tuzgan misollar, xatolar ustida ishlash (PageApi::drill). Savolda f: fani.
+ * parents:  haftalik natijani oladigan ota-onalar. sent: oxirgi yuborilgan hafta. parent_codes: bolaning havolasi.
  * jobs:     navbatdagi ishlar (AI test, bolalarga xabar), worker.php bajaradi.
  */
 class Database
@@ -56,6 +58,18 @@ class Database
             );
             CREATE INDEX IF NOT EXISTS attempts_user ON attempts (user_id, test_id);
             CREATE INDEX IF NOT EXISTS attempts_test ON attempts (test_id);
+            CREATE TABLE IF NOT EXISTS drills (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, class_id INTEGER NOT NULL,
+                kind TEXT NOT NULL, topic TEXT NOT NULL DEFAULT '', level INTEGER NOT NULL DEFAULT 0, day TEXT NOT NULL,
+                questions TEXT NOT NULL, answers TEXT NOT NULL DEFAULT '[]',
+                score INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL, started_at TEXT NOT NULL, finished_at TEXT
+            );
+            CREATE INDEX IF NOT EXISTS drills_user ON drills (user_id, kind);
+            CREATE INDEX IF NOT EXISTS drills_class ON drills (class_id, kind);
+            CREATE TABLE IF NOT EXISTS parents (
+                child_id INTEGER NOT NULL, parent_id INTEGER NOT NULL, sent TEXT NOT NULL, PRIMARY KEY (child_id, parent_id)
+            );
+            CREATE TABLE IF NOT EXISTS parent_codes (child_id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE);
             CREATE TABLE IF NOT EXISTS jobs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL,
                 params TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', test_id INTEGER, error TEXT,
@@ -377,6 +391,14 @@ class Database
         return $row;
     }
 
+    /** Variantlarni aralashtiradi */
+    private static function shuffled(array $q): array
+    {
+        $order = array_keys($q['o']);
+        shuffle($order);
+        return ['q' => $q['q'], 'o' => array_map(fn($i) => $q['o'][$i], $order), 'c' => array_search($q['c'], $order, true)] + (isset($q['f']) ? ['f' => $q['f']] : []);
+    }
+
     /** Tugallanmagan urinish bo'lsa o'shani, bo'lmasa variantlari aralashtirilgan yangisini qaytaradi */
     public function startAttempt(int $userId, array $test): array
     {
@@ -388,12 +410,7 @@ class Database
             if ($open !== null) {
                 return self::decodeAttempt($open);
             }
-            $questions = [];
-            foreach ($test['questions'] as $q) {
-                $order = array_keys($q['o']);
-                shuffle($order);
-                $questions[] = ['q' => $q['q'], 'o' => array_map(fn($i) => $q['o'][$i], $order), 'c' => array_search($q['c'], $order, true)];
-            }
+            $questions = array_map(self::shuffled(...), $test['questions']);
             $this->run(
                 'INSERT INTO attempts (user_id, test_id, version, questions, total, started_at) VALUES (?, ?, ?, ?, ?, ?)',
                 [$userId, $test['id'], $test['version'], self::json($questions), count($questions), date('Y-m-d H:i:s')]
@@ -406,10 +423,11 @@ class Database
      * Javobni yozadi. Shu savolga javob oldin yozilgan bo'lsa (ikki marta bosish, qayta yuborish), birinchisi qoladi.
      * Noto'g'ri so'rov bo'lsa null.
      */
-    public function answer(int $attemptId, int $userId, int $n, int $option): ?array
+    public function answer(int $attemptId, int $userId, int $n, int $option, bool $drill = false): ?array
     {
-        return $this->locked(function () use ($attemptId, $userId, $n, $option) {
-            $a = self::decodeAttempt($this->one('SELECT * FROM attempts WHERE id = ? AND user_id = ?', [$attemptId, $userId]));
+        $table = $drill ? 'drills' : 'attempts';
+        return $this->locked(function () use ($attemptId, $userId, $n, $option, $table) {
+            $a = self::decodeAttempt($this->one("SELECT * FROM {$table} WHERE id = ? AND user_id = ?", [$attemptId, $userId]));
             if ($a === null || $n < 0 || $n > count($a['answers']) || !isset($a['questions'][$n]['o'][$option])) {
                 return null;
             }
@@ -417,7 +435,7 @@ class Database
                 $a['answers'][] = $option;
                 $a['score'] += (int) ($option === $a['questions'][$n]['c']);
                 $a['finished_at'] = count($a['answers']) === (int) $a['total'] ? date('Y-m-d H:i:s') : null;
-                $this->run('UPDATE attempts SET answers = ?, score = ?, finished_at = ? WHERE id = ?',
+                $this->run("UPDATE {$table} SET answers = ?, score = ?, finished_at = ? WHERE id = ?",
                     [self::json($a['answers']), $a['score'], $a['finished_at'], $attemptId]);
             }
             return $a;
@@ -434,6 +452,135 @@ class Database
               AND (:u IS NULL OR a.user_id = :u) AND (:t IS NULL OR a.test_id = :t) AND (:c IS NULL OR t.class_id = :c)
             ORDER BY a.id
         ', ['u' => $userId, 't' => $testId, 'c' => $classId]);
+    }
+
+    // ---------- Mashqlar ----------
+
+    /**
+     * Shu kuni boshlangan mashq: tugallanmagani, kunlik topshiriq bo'lsa tugagani ham (kuniga bitta).
+     * Bo'lmasa $make tuzgan savollar bilan yangisi ochiladi. Savol bo'lmasa null.
+     */
+    public function startDrill(int $userId, int $classId, string $kind, string $topic, int $level, string $day, callable $make): ?array
+    {
+        return $this->locked(function () use ($userId, $classId, $kind, $topic, $level, $day, $make) {
+            $open = $this->one("SELECT * FROM drills WHERE user_id = ? AND kind = ? AND topic = ? AND day = ? AND (finished_at IS NULL OR kind = 'kunlik') ORDER BY id DESC", [$userId, $kind, $topic, $day]);
+            if ($open !== null) {
+                return self::decodeAttempt($open);
+            }
+            $questions = array_map(self::shuffled(...), $make());
+            if ($questions === []) {
+                return null;
+            }
+            $this->run('INSERT INTO drills (user_id, class_id, kind, topic, level, day, questions, total, started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [$userId, $classId, $kind, $topic, $level, $day, self::json($questions), count($questions), date('Y-m-d H:i:s')]);
+            return self::decodeAttempt($this->one('SELECT * FROM drills WHERE id = ?', [$this->pdo->lastInsertId()]));
+        });
+    }
+
+    /** Bolaning mashqlari, savollarsiz. answered: nechta savolga javob bergan */
+    public function drills(int $userId): array
+    {
+        return $this->all('SELECT id, kind, topic, level, day, score, total, finished_at, json_array_length(answers) AS answered FROM drills WHERE user_id = ? ORDER BY id', [$userId]);
+    }
+
+    /** Shu mavzuda oxirgi chiqqan savollar */
+    public function recentSums(int $userId, string $topic): array
+    {
+        $rows = $this->all("SELECT questions FROM drills WHERE user_id = ? AND kind = 'misol' AND topic = ? ORDER BY id DESC LIMIT 5", [$userId, $topic]);
+        return array_merge(...array_map(fn($r) => array_column(json_decode($r['questions'], true), 'q'), $rows));
+    }
+
+    /**
+     * Ball beradigan hamma natijalar: testlar va kunlik topshiriqlar, eskisidan yangisiga.
+     * Kunlik topshiriqda test_id raqam emas, matn: «k2026-12-24».
+     */
+    public function history(?int $userId = null, ?int $classId = null): array
+    {
+        $daily = $this->all("
+            SELECT id, user_id, 'k' || day AS test_id, score, total, finished_at, 'Kunlik topshiriq' AS title, NULL AS subject FROM drills
+            WHERE kind = 'kunlik' AND finished_at IS NOT NULL AND (:u IS NULL OR user_id = :u) AND (:c IS NULL OR class_id = :c)
+        ", ['u' => $userId, 'c' => $classId]);
+        $all = [...$this->finished($userId, null, $classId), ...$daily];
+        usort($all, fn($a, $b) => $a['finished_at'] <=> $b['finished_at']);
+        return $all;
+    }
+
+    /** Oxirgi javobi xato bo'lgan savollar, yangisi oldinda. Keyin to'g'ri yechilsa, ro'yxatdan chiqadi. */
+    public function wrong(int $userId): array
+    {
+        $rows = $this->all('
+            SELECT a.questions, a.answers, a.finished_at AS at, t.subject, a.id AS n FROM attempts a JOIN tests t ON t.id = a.test_id AND t.deleted = 0
+            WHERE a.user_id = :u AND a.finished_at IS NOT NULL
+            UNION ALL
+            SELECT questions, answers, COALESCE(finished_at, started_at), NULL, id FROM drills WHERE user_id = :u
+            ORDER BY at, n
+        ', ['u' => $userId]);
+        $wrong = [];
+        foreach ($rows as $row) {
+            $questions = json_decode($row['questions'], true);
+            foreach (json_decode($row['answers'], true) as $n => $picked) {
+                $q   = $questions[$n];
+                $key = $q['q'] . '|' . $q['o'][$q['c']];
+                unset($wrong[$key]);
+                if ($picked !== $q['c']) {
+                    $wrong[$key] = $q + ['f' => $row['subject']];
+                }
+            }
+        }
+        return array_reverse(array_values($wrong));
+    }
+
+    // ---------- Ota-onalar ----------
+
+    /** Bolaning ota-onasi uchun havola kodi, har doim bitta */
+    public function parentCode(int $childId): string
+    {
+        $this->run('INSERT OR IGNORE INTO parent_codes (child_id, code) VALUES (?, ?)', [$childId, bin2hex(random_bytes(12))]);
+        return $this->one('SELECT code FROM parent_codes WHERE child_id = ?', [$childId])['code'];
+    }
+
+    /** Ota-onani ulaydi, bolaning ismini qaytaradi. Bitta bolaga ko'pi bilan 4 kishi. @param string $sent shu haftagacha yuborilmaydi */
+    public function addParent(string $code, int $parentId, string $sent): ?string
+    {
+        return $this->locked(function () use ($code, $parentId, $sent) {
+            $child = $this->one('SELECT p.* FROM parent_codes c JOIN players p ON p.user_id = c.child_id WHERE c.code = ?', [$code]);
+            if ($child === null) {
+                return null;
+            }
+            $have = array_column($this->all('SELECT parent_id FROM parents WHERE child_id = ?', [$child['user_id']]), 'parent_id');
+            if (!in_array($parentId, $have, true)) {
+                if (count($have) >= 4) {
+                    return null;
+                }
+                $this->run('INSERT INTO parents (child_id, parent_id, sent) VALUES (?, ?, ?)', [$child['user_id'], $parentId, $sent]);
+            }
+            return $child['name'];
+        });
+    }
+
+    public function parentCount(int $childId): int
+    {
+        return (int) $this->one('SELECT COUNT(*) AS n FROM parents WHERE child_id = ?', [$childId])['n'];
+    }
+
+    public function removeParent(int $parentId): bool
+    {
+        return $this->run('DELETE FROM parents WHERE parent_id = ?', [$parentId])->rowCount() > 0;
+    }
+
+    /** Shu haftaning xabari hali yuborilmagan bittasini oladi va yuborilgan deb belgilaydi: ikki marta bormaydi */
+    public function takeReport(string $sunday): ?array
+    {
+        return $this->locked(function () use ($sunday) {
+            $row = $this->one('
+                SELECT r.child_id, r.parent_id, p.name FROM parents r JOIN players p ON p.user_id = r.child_id
+                WHERE r.sent < ? AND EXISTS (SELECT 1 FROM members m WHERE m.user_id = r.child_id AND m.blocked = 0) LIMIT 1
+            ', [$sunday]);
+            if ($row !== null) {
+                $this->run('UPDATE parents SET sent = ? WHERE child_id = ? AND parent_id = ?', [$sunday, $row['child_id'], $row['parent_id']]);
+            }
+            return $row;
+        });
     }
 
     public function attempt(int $id): ?array

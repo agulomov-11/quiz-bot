@@ -37,6 +37,8 @@ try {
     echo "XATO (tayyor testlar): {$e->getMessage()}\n";
 }
 
+file_put_contents("{$data}/parents-on.txt", '1'); // sahifa ota-ona havolasini shundan keyin ko'rsatadi
+
 $bot    = new QuizBot($tg, $db, $config, $data);
 $run    = bin2hex(random_bytes(8)); // worker shu belgi o'zgarsa yoki eskirsa, o'zi to'xtaydi
 $worker = null;

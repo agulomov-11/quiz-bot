@@ -1,0 +1,107 @@
+Mavzu: 72. Qiyin masalalar
+Bo'lim: Qiyin misollar
+
+1. Alida 34 ta yong'oq bor edi. Bobosi unga yana 28 ta berdi. Alida nechta yong'oq bo'ldi?
+A) 63
+B) 72
+C) 62
+D) 52
+Javob: C
+
+2. Avtobusda 45 ta odam bor edi. Bekatda 18 tasi tushdi. Avtobusda nechta odam qoldi?
+A) 37
+B) 33
+C) 17
+D) 27
+Javob: D
+
+3. Kitob 80 betdan iborat. Lola 37 betini o'qidi. Yana necha bet qoldi?
+A) 33
+B) 43
+C) 44
+D) 53
+Javob: B
+
+4. Bog'da 26 ta olma daraxti va 17 ta nok daraxti bor. Bog'da jami nechta daraxt bor?
+A) 43
+B) 53
+C) 33
+D) 44
+Javob: A
+
+5. Birinchi qutida 48 ta, ikkinchi qutida 29 ta qalam bor. Birinchi qutida nechta ko'p?
+A) 29
+B) 9
+C) 21
+D) 19
+Javob: D
+
+6. Do'konda 72 ta shar bor edi. Ertalab 25 tasi, tushdan keyin 18 tasi sotildi. Nechta shar qoldi?
+A) 19
+B) 47
+C) 29
+D) 39
+Javob: C
+
+7. Sardor 36 ta marka yig'di. Akasi undan 15 ta ko'p yig'di. Akasi nechta marka yig'gan?
+A) 41
+B) 21
+C) 61
+D) 51
+Javob: D
+
+8. Nodirada 52 ta munchoq bor. Singlisida undan 24 ta kam. Singlisida nechta munchoq bor?
+A) 38
+B) 76
+C) 18
+D) 28
+Javob: D
+
+9. Avtobusda 38 ta odam bor edi. Bekatda 12 tasi tushdi, 9 tasi chiqdi. Avtobusda nechta odam bo'ldi?
+A) 17
+B) 45
+C) 25
+D) 35
+Javob: D
+
+10. Dilshod 100 so'mdan 64 so'mini sarfladi. Unda necha so'm qoldi?
+A) 46
+B) 37
+C) 36
+D) 26
+Javob: C
+
+11. Fermada 27 ta qo'y va 35 ta echki bor. Ularning 40 tasi o'tlab yuribdi, qolgani qo'rada. Qo'rada nechta hayvon bor?
+A) 12
+B) 22
+C) 32
+D) 23
+Javob: B
+
+12. Arqonning uzunligi 90 sm edi. Undan avval 35 sm, keyin 28 sm kesib olindi. Necha santimetr qoldi?
+A) 27
+B) 17
+C) 37
+D) 55
+Javob: A
+
+13. Savatda bir nechta olma bor edi. 16 tasi olingach, 38 ta qoldi. Avval nechta olma bo'lgan?
+A) 44
+B) 64
+C) 22
+D) 54
+Javob: D
+
+14. Karim 43 ta, Anvar 38 ta kashtan terdi. Ikkovi jami nechta kashtan terdi?
+A) 91
+B) 82
+C) 81
+D) 71
+Javob: C
+
+15. Zalda 60 ta stul bor. 1-A sinfdan 24 ta, 1-B sinfdan 27 ta bola o'tirdi. Nechta stul bo'sh qoldi?
+A) 36
+B) 9
+C) 19
+D) 10
+Javob: B

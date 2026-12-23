@@ -63,7 +63,7 @@ class PageApi
     /**
      * Bolaning o'quv yilidagi bali. Bitta to'g'ri javob 1 ball, har testdan eng yaxshi urinish olinadi:
      * bitta testni qayta-qayta yechib, ball yig'ib bo'lmaydi. Yaxshilangan qismi o'sha oyga yoziladi.
-     * @param array $attempts bitta bolaniki, eskisidan yangisiga (Database::finished)
+     * @param array $attempts bitta bolaniki, eskisidan yangisiga (Database::finished yoki history)
      */
     public static function points(array $attempts): array
     {
@@ -82,7 +82,7 @@ class PageApi
         }
         $sum   = array_sum(array_column($best, 0));
         $total = array_sum(array_column($best, 1));
-        return ['points' => $sum, 'tests' => count($best), 'percent' => $total > 0 ? (int) round(100 * $sum / $total) : null, 'months' => $months];
+        return ['points' => $sum, 'tests' => count(array_filter(array_keys($best), is_int(...))), 'percent' => $total > 0 ? (int) round(100 * $sum / $total) : null, 'months' => $months];
     }
 
     /** Ketma-ket necha kun test yechgan. Bugun hali yechmagan bo'lsa, kechagi kundan sanaladi. */
@@ -98,6 +98,19 @@ class PageApi
             $day = $day->modify('-1 day');
         }
         return $n;
+    }
+
+    /** Eng uzun ketma-ketlik: nishon keyin yo'qolib qolmasin */
+    public static function bestStreak(array $attempts): int
+    {
+        $days = array_unique(array_map(fn($a) => substr($a['finished_at'], 0, 10), $attempts));
+        sort($days);
+        $best = $run = 0;
+        foreach ($days as $i => $day) {
+            $run  = $i > 0 && date('Y-m-d', strtotime("{$days[$i - 1]} +1 day")) === $day ? $run + 1 : 1;
+            $best = max($best, $run);
+        }
+        return $best;
     }
 
     private static function subjectOf(array $row): string
@@ -128,15 +141,15 @@ class PageApi
             default => throw new InvalidArgumentException("Noto'g'ri so'rov."),
         };
         $byChild = [];
-        foreach ($this->db->finished(null, null, $classId) as $a) {
-            if ($a['finished_at'] >= $from && ($subject === null || self::subjectOf($a) === $subject)) {
+        foreach ($this->db->history(null, $classId) as $a) {
+            if ($a['finished_at'] >= $from && ($subject === null || (is_int($a['test_id']) && self::subjectOf($a) === $subject))) {
                 $byChild[$a['user_id']][] = $a;
             }
         }
         $rows = [];
         foreach ($this->db->children($classId) as $p) {
             $sum = self::points($byChild[$p['user_id']] ?? []);
-            if (!$p['blocked'] && $sum['tests'] > 0) {
+            if (!$p['blocked'] && isset($byChild[$p['user_id']])) {
                 $rows[] = ['name' => $p['name'], 'points' => $sum['points'], 'tests' => $sum['tests'], 'percent' => $sum['percent'], 'me' => (int) $p['user_id'] === $me];
             }
         }
@@ -198,6 +211,15 @@ class PageApi
                 return $test['published'] ? $this->start($id, $test) : throw new InvalidArgumentException('Bu test hozir yopiq.');
             case 'answer':
                 return $this->answer($id, $in);
+            case 'drill':
+                if ($this->db->player($id) === null) {
+                    throw new InvalidArgumentException('Avval ismingni yoz.');
+                }
+                return $this->drill($id, (int) $open[0], $in);
+            case 'drill_answer':
+                return $this->answer($id, $in, true);
+            case 'parent':
+                return $this->db->player($id) === null ? null : ['code' => $this->db->parentCode($id)];
             case 'stats':
                 return $this->ownStats($id);
             case 'rating':
@@ -230,26 +252,132 @@ class PageApi
             return ['role' => 'child', 'name' => null, 'tests' => []];
         }
         $best = [];
-        $done = $this->db->finished($id);
+        $done = $this->db->history($id);
         foreach ($done as $a) {
             $best[$a['test_id']] = max($best[$a['test_id']] ?? 0, self::stars((int) $a['score'], (int) $a['total']));
         }
         $sum     = self::points($done);
         $classes = array_filter($this->db->memberships($id), fn($m) => !$m['blocked']);
         return ['role' => 'child', 'name' => $player['name'], 'points' => $sum['points'], 'username' => $player['username'],
-            'solved' => $sum['tests'], 'percent' => $sum['percent'], 'streak' => self::streak($done), 'subjects' => self::subjectList(),
+            'solved' => $sum['tests'], 'percent' => $sum['percent'], 'streak' => self::streak($active = [...$done, ...array_filter($drills = $this->db->drills($id), fn($d) => $d['finished_at'] !== null)]), 'best_streak' => self::bestStreak($active),
+            'bot' => $this->botName, 'parents' => $this->parentsReady() ? $this->db->parentCount($id) : null, 'subjects' => self::subjectList(),
             'classes' => array_values(array_map(fn($m) => ['id' => (int) $m['class_id'], 'name' => $this->db->classById((int) $m['class_id'])['name']], $classes)), 'tests' => array_map(fn($t) => [
             'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'], 'subject' => self::subjectOf($t), 'part' => $t['part'],
-        ], $this->arrange($this->db->openTests($id)))];
+        ], $this->arrange($this->db->openTests($id)))] + $this->drillHome($id, $drills);
+    }
+
+    // ---------- Mashqlar: kunlik topshiriq, misollar, xatolar ----------
+
+    /** Ota-ona havolasini tushunadigan bot ishga tushganmi (bot.php yoqilganda yozadi) */
+    private function parentsReady(): bool
+    {
+        return $this->botName !== '' && is_file(dirname($this->jobDir) . '/parents-on.txt');
+    }
+
+    /** Mavzuning hozirgi darajasi: birinchi marta o'rta, keyin oxirgi natijaga qarab */
+    private static function levelOf(array $drills, string $topic): int
+    {
+        $level = 2;
+        foreach ($drills as $d) {
+            if ($d['kind'] === 'misol' && $d['topic'] === $topic && $d['finished_at'] !== null) {
+                $level = Misol::nextLevel((int) $d['level'], (int) $d['score'], (int) $d['total']);
+            }
+        }
+        return $level;
+    }
+
+    private function drillHome(int $id, array $drills): array
+    {
+        $today = null;
+        $sums  = $fixed = $daily = 0;
+        foreach ($drills as $d) {
+            match ($d['kind']) {
+                'misol'  => $sums += $d['score'],
+                'xato'   => $fixed += $d['score'],
+                'kunlik' => $daily += (int) ($d['finished_at'] !== null),
+            };
+            if ($d['kind'] === 'kunlik' && $d['day'] === date('Y-m-d')) {
+                $today = $d;
+            }
+        }
+        return [
+            'daily'  => ['total' => (int) ($today['total'] ?? self::DAILY), 'answered' => (int) ($today['answered'] ?? 0), 'score' => (int) ($today['score'] ?? 0), 'done' => ($today['finished_at'] ?? null) !== null, 'count' => $daily],
+            'wrong'  => count($this->db->wrong($id)),
+            'sums'   => $sums,
+            'fixed'  => $fixed,
+            'topics' => array_map(fn($k, $t) => ['id' => $k, 'name' => $t[0], 'sign' => $t[1], 'level' => $l = self::levelOf($drills, $k), 'level_name' => Misol::LEVELS[$l]], array_keys(Misol::TOPICS), Misol::TOPICS),
+        ];
+    }
+
+    private const DAILY = 10;
+
+    private function drill(int $id, int $classId, array $in): array
+    {
+        $kind  = $in['kind'] ?? null;
+        $topic = $kind === 'misol' ? ($in['topic'] ?? null) : '';
+        if (!in_array($kind, ['kunlik', 'misol', 'xato'], true) || !is_string($topic) || ($kind === 'misol' && !isset(Misol::TOPICS[$topic]))) {
+            throw new InvalidArgumentException("Noto'g'ri so'rov.");
+        }
+        $level = $kind === 'misol' ? self::levelOf($this->db->drills($id), $topic) : 0;
+        $day   = date('Y-m-d');
+        $a     = $this->db->startDrill($id, $classId, $kind, $topic, $level, $day, fn() => match ($kind) {
+            'kunlik' => $this->daily($classId, $day),
+            'misol'  => (new Misol)->set($topic, $level, 10, $this->db->recentSums($id, $topic)),
+            'xato'   => array_slice($this->db->wrong($id), 0, 10),
+        }) ?? throw new InvalidArgumentException("Xato qilgan savoling yo'q. Barakalla!");
+        if ($a['finished_at'] !== null) {
+            throw new InvalidArgumentException('Bugungi topshiriq bajarilgan. Yangisi ertaga ochiladi.');
+        }
+        return [
+            'attempt'   => (int) $a['id'],
+            'title'     => ['kunlik' => 'Kunlik topshiriq', 'xato' => 'Xatolarim'][$kind] ?? Misol::TOPICS[$topic][0],
+            'level'     => $level,
+            'questions' => array_map(fn($q) => ['q' => $q['q'], 'o' => $q['o']] + (($q['f'] ?? '') === 'ingliz-tili' ? self::sounds($q) : []), $a['questions']),
+            'answered'  => count($a['answers']),
+            'score'     => (int) $a['score'],
+        ];
+    }
+
+    /**
+     * Kunlik topshiriq: sinfda hammaga bir xil. 3 ta yangi misol va sinfning ochiq testlaridan fanlar bo'yicha navbat bilan.
+     * Ko'paytirish va bo'lish (2-sinf papkasi) kirmaydi: 1-sinfda hali o'tilmagan.
+     */
+    private function daily(int $classId, string $day): array
+    {
+        $rnd   = new Random\Randomizer(new Random\Engine\Mt19937(crc32("{$classId}|{$day}")));
+        $misol = new Misol($rnd);
+        $out   = [];
+        $add   = function (array $q) use (&$out) { $out[$q['q']] ??= $q; };
+        foreach (['qoshish', 'ayirish', 'yashirin'] as $topic) {
+            $add($misol->one($topic, 2));
+        }
+        $pool = [];
+        foreach ($this->db->tests($classId) as $t) {
+            if ($t['published'] && $t['questions'] !== [] && !str_starts_with($t['source'] ?? '', '2-sinf/') && Questions::unanswered($t['questions']) === 0) {
+                $pool[self::subjectOf($t)][] = $t['questions'];
+            }
+        }
+        $subjects = $rnd->shuffleArray(array_keys($pool));
+        for ($i = 0; $subjects !== [] && count($out) < self::DAILY && $i < 60; $i++) {
+            $subject = $subjects[$i % count($subjects)];
+            $list    = $pool[$subject][$rnd->getInt(0, count($pool[$subject]) - 1)];
+            $add($list[$rnd->getInt(0, count($list) - 1)] + ['f' => $subject]);
+        }
+        while (count($out) < self::DAILY) {
+            $add($misol->one('aralash', 2));
+        }
+        return $rnd->shuffleArray(array_values($out));
     }
 
     /** Bolaning o'z statistikasi */
     private function ownStats(int $id): array
     {
-        $done = $this->db->finished($id);
+        $done = $this->db->history($id);
         $by   = $week = [];
         foreach ($done as $a) {
-            $by[self::subjectOf($a)][] = $a;
+            if (is_int($a['test_id'])) { // kunlik topshiriqda fanlar aralash
+                $by[self::subjectOf($a)][] = $a;
+            }
         }
         for ($i = 6; $i >= 0; $i--) {
             $week[date('Y-m-d', strtotime("-{$i} day"))] = 0;
@@ -310,10 +438,10 @@ class PageApi
         return ['s' => $ask[0] ?? null, 'os' => array_map(self::sound(...), $q['o'])];
     }
 
-    private function answer(int $id, array $in): array
+    private function answer(int $id, array $in, bool $drill = false): array
     {
         $n = self::int($in, 'n');
-        $a = $this->db->answer(self::int($in, 'attempt'), $id, $n, self::int($in, 'option'))
+        $a = $this->db->answer(self::int($in, 'attempt'), $id, $n, self::int($in, 'option'), $drill)
             ?? throw new InvalidArgumentException('Testni qaytadan oching.');
         $done = $a['finished_at'] !== null;
         return [
@@ -322,7 +450,7 @@ class PageApi
             'score'   => (int) $a['score'],
             'done'    => $done,
             'stars'   => $done ? self::stars((int) $a['score'], (int) $a['total']) : null,
-        ];
+        ] + ($done && ($a['kind'] ?? '') === 'misol' ? ['level' => $l = Misol::nextLevel((int) $a['level'], (int) $a['score'], (int) $a['total']), 'level_name' => Misol::LEVELS[$l]] : []);
     }
 
     // ---------- O'qituvchi ----------
@@ -399,6 +527,13 @@ class PageApi
                 return $this->rating((int) $this->ownClass($id, $in)['id'], $in, 0);
             case 'child':
                 return $this->childResults($this->ownClass($id, $in), self::int($in, 'child'));
+            case 'parent':
+                $class = $this->ownClass($id, $in);
+                $child = self::int($in, 'child');
+                if (!$this->parentsReady() || !in_array($child, array_column($this->db->children((int) $class['id']), 'user_id'), true)) {
+                    throw new InvalidArgumentException('Bola topilmadi.');
+                }
+                return ['code' => $this->db->parentCode($child)];
             case 'mistakes':
                 return $this->mistakes($id, self::int($in, 'attempt'));
             case 'block':
@@ -449,7 +584,7 @@ class PageApi
         $children = $this->db->children((int) $class['id']);
         $active   = array_column(array_filter($children, fn($p) => !$p['blocked']), 'user_id');
         $byTest   = $byChild = [];
-        foreach ($this->db->finished(null, null, (int) $class['id']) as $a) {
+        foreach ($this->db->history(null, (int) $class['id']) as $a) {
             if (in_array($a['user_id'], $active, true)) {
                 $byTest[$a['test_id']][$a['user_id']] = true;
             }
@@ -547,7 +682,8 @@ class PageApi
         $p = array_column($this->db->children((int) $class['id']), null, 'user_id')[$userId] ?? throw new InvalidArgumentException('Bola topilmadi.');
         $done = $this->db->finished($userId, null, (int) $class['id']);
         return [
-            'year'  => self::points($done),
+            'year'  => self::points($this->db->history($userId, (int) $class['id'])),
+            'parents' => $this->parentsReady() ? $this->db->parentCount($userId) : null,
             'child' => ['id' => $userId, 'name' => $p['name'], 'username' => $p['username'], 'blocked' => (bool) $p['blocked']],
             'attempts' => array_map(fn($a) => [
                 'id' => (int) $a['id'], 'title' => $a['title'], 'score' => (int) $a['score'], 'total' => (int) $a['total'], 'at' => $a['finished_at'],

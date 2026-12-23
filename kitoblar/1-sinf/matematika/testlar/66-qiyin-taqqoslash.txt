@@ -1,0 +1,92 @@
+Mavzu: 71. Misollarni taqqoslash
+Bo'lim: Qiyin misollar
+
+1. Qaysi belgi to'g'ri? 25 + 46 □ 11 + 60
+A) <
+B) =
+C) >
+Javob: B
+
+2. Qaysi belgi to'g'ri? 96 − 67 □ 26 + 5
+A) <
+B) =
+C) >
+Javob: A
+
+3. Qaysi belgi to'g'ri? 45 + 27 □ 41 + 29
+A) <
+B) =
+C) >
+Javob: C
+
+4. Qaysi belgi to'g'ri? 92 − 53 □ 46 + 3
+A) <
+B) =
+C) >
+Javob: A
+
+5. Qaysi belgi to'g'ri? 50 − 14 □ 3 + 34
+A) <
+B) =
+C) >
+Javob: A
+
+6. Qaysi belgi to'g'ri? 90 − 67 □ 9 + 13
+A) <
+B) =
+C) >
+Javob: C
+
+7. Qaysi belgi to'g'ri? 17 + 35 □ 17 + 33
+A) <
+B) =
+C) >
+Javob: C
+
+8. Qaysi belgi to'g'ri? 57 + 38 □ 20 + 75
+A) <
+B) =
+C) >
+Javob: B
+
+9. Qaysi belgi to'g'ri? 15 + 17 □ 41 + 1
+A) <
+B) =
+C) >
+Javob: A
+
+10. Qaysi belgi to'g'ri? 23 + 38 □ 12 + 48
+A) <
+B) =
+C) >
+Javob: C
+
+11. Qaysi belgi to'g'ri? 52 − 38 □ 13
+A) <
+B) =
+C) >
+Javob: C
+
+12. Qaysi belgi to'g'ri? 26 + 37 □ 34 + 27
+A) <
+B) =
+C) >
+Javob: C
+
+13. Qaysi belgi to'g'ri? 92 − 77 □ 13
+A) <
+B) =
+C) >
+Javob: C
+
+14. Qaysi belgi to'g'ri? 74 − 58 □ 17
+A) <
+B) =
+C) >
+Javob: A
+
+15. Qaysi belgi to'g'ri? 55 + 38 □ 15 + 78
+A) <
+B) =
+C) >
+Javob: B
