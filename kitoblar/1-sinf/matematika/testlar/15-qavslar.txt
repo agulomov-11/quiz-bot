@@ -1,5 +1,5 @@
-Mavzu: 15. Qavslar
-Bo'lim: 20 ichida
+Mavzu: 38. Qavslar
+Bo'lim: Aralash misollar
 
 1. Qavsli misolda avval qaysi amal bajariladi?
 A) Qavs ichidagi

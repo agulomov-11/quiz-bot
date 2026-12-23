@@ -15,7 +15,7 @@ kitoblar/
 ```
 
 - Bitta mavzu bitta fayl, raqami kitobdagi tartib bo'yicha.
-- Faylning birinchi qatori `Mavzu: ...` botda test nomi, ikkinchisi `Bo'lim: ...` ro'yxatdagi bo'limi.
+- Faylning birinchi qatori `Mavzu: ...` botda test nomi, ikkinchisi `Bo'lim: ...` ro'yxatdagi bo'limi. Matematikada tartib shu nomdagi raqam bo'yicha (1 va 2-sinf papkasida umumiy, takrorlanmaydi), fayl raqami emas.
 - Savollar osondan qiyinga boradi: bot tartibini o'zgartirmaydi, faqat variantlarni aralashtiradi.
 - Shu yerdagi hamma test botda o'qituvchining «📚 Tayyor testlar» ro'yxatida o'zi chiqadi.
 - Fayl nomini keyin o'zgartirmang: bot uni qaysi sinfga qo'shilganini shu nom bilan eslab qoladi.

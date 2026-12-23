@@ -246,7 +246,7 @@ $do(900, 'delete', ['test' => $en['id']]);
 }
 $keys  = array_keys($ready);
 check('tayyor testlar o\'qiladi, hammasida javob bor', count($ready) >= 38 && array_sum(array_map(fn($t) => Questions::unanswered($t['questions']), $ready)) === 0, count($ready));
-check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/08-qoshish-10']['title'] === "8. Qo'shish (10 ichida)" && str_ends_with($ready['1-sinf/matematika/01-narsalar-farqi']['group'], ': Boshlanish'));
+check('mavzu nomi fayl ichidan', $ready['1-sinf/matematika/08-qoshish-10']['title'] === "11. Qo'shish (10 ichida)" && str_ends_with($ready['1-sinf/matematika/01-narsalar-farqi']['group'], ': Boshlanish'));
 // Alohida baza: asosiy testning sinflari va sanog'iga aralashmasin
 $api2 = new PageApi(new Database("{$tmp}/ready.sqlite"), ['admin_id' => '900,901'] + $config, "{$tmp}/jobs");
 $do2  = fn(int $id, string $action, array $in = []) => $api2->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);
@@ -276,6 +276,18 @@ foreach (['library', 'library_add'] as $x) check("begona sinf: {$x}", !$do2(901,
 // ---------- Fanlar ----------
 check('matematikada faqat matematika', $ready['1-sinf/matematika/01-narsalar-farqi']['subject'] === 'boshlangich' && $ready['1-sinf/matematika/30-shakllar']['subject'] === 'boshlangich'
     && $ready['1-sinf/matematika/08-qoshish-10']['subject'] === 'matematika' && $ready['1-sinf/boshlangich/01-ranglar']['subject'] === 'boshlangich');
+$parts = [];
+foreach ((new Library(dirname(__DIR__) . '/kitoblar'))->index() as $k => $x) if ($x['part'] !== null && str_contains($k, '/matematika/')) $parts[$x['part']][$x['no']] = $k;
+check('matematika: qo\'shish va ayirishda 5 tadan test', array_map(fn($p) => array_map(fn($k) => preg_replace('/^.*\((\d+) ichida\)$/u', '$1', $ready[$k]['title']), (function ($a) { ksort($a); return array_values($a); })($parts[$p])), ["Qo'shish", 'Ayirish']) === array_fill(0, 2, ['10', '30', '50', '70', '100']), $parts);
+$nos = array_merge(...array_map(array_keys(...), array_values($parts)));
+sort($nos);
+$runs = array_map(fn($p) => max(array_keys($p)) - min(array_keys($p)) + 1 === count($p), $parts);
+check('matematika: raqamlar takrorsiz, bo\'limlar ajralib turadi', $nos === range(1, count($nos)) && !in_array(false, $runs, true), $nos);
+$pc = $do2(901, 'class_add', ['name' => 'Bolim'])['class']['id'];
+$do2(901, 'import', ['class' => $pc, 'subject' => 'matematika', 'file' => ['name' => 'a.txt', 'data' => base64_encode("Mavzu: Oz testim\n1. 2 + 2 = ?\nA) 4\nB) 5\nJavob: A")]]);
+$ph = $do2(901, 'library_add', ['class' => $pc, 'keys' => $keys])['tests'];
+$pm = array_values(array_filter($ph, fn($x) => $x['subject'] === 'matematika'));
+check('matematika: ekranda bo\'lim tartibida, o\'zining testi birinchi', array_map(fn($x) => (int) $x['title'], array_filter($pm, fn($x) => $x['part'] !== null)) === array_combine(array_keys(array_filter($pm, fn($x) => $x['part'] !== null)), $nos) && count($pm) - count($nos) <= 1 && count($ph) >= count($keys), array_column($pm, 'title'));
 check('hamma tayyor testning fani ma\'lum', array_diff(array_column($ready, 'subject'), array_keys(PageApi::SUBJECTS)) === []);
 $raw = new PDO("sqlite:{$tmp}/ready.sqlite");
 $raw->exec('UPDATE tests SET subject = NULL');

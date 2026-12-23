@@ -1,0 +1,92 @@
+Mavzu: 40. Qo'shish va ayirish aralash (50 ichida)
+Bo'lim: Aralash misollar
+
+1. 20 + 7 = ?
+A) 37
+B) 27
+C) 28
+Javob: B
+
+2. 28 − 6 = ?
+A) 22
+B) 23
+C) 32
+Javob: A
+
+3. 31 + 8 = ?
+A) 39
+B) 40
+C) 38
+Javob: A
+
+4. 45 − 20 = ?
+A) 15
+B) 26
+C) 25
+Javob: C
+
+5. 14 + 25 = ?
+A) 39
+B) 40
+C) 38
+Javob: A
+
+6. 49 − 17 = ?
+A) 32
+B) 42
+C) 31
+Javob: A
+
+7. 30 − 10 + 5 = ?
+A) 24
+B) 35
+C) 25
+Javob: C
+
+8. 22 + 6 − 8 = ?
+A) 20
+B) 30
+C) 19
+Javob: A
+
+9. 40 + 9 − 5 = ?
+A) 43
+B) 45
+C) 44
+Javob: C
+
+10. 18 + 2 + 10 = ?
+A) 30
+B) 20
+C) 40
+Javob: A
+
+11. 50 − 30 + 7 = ?
+A) 37
+B) 27
+C) 17
+Javob: B
+
+12. 15 + 15 − 20 = ?
+A) 11
+B) 10
+C) 12
+Javob: B
+
+13. □ o'rnida qaysi son? □ + 12 = 38
+A) 27
+B) 25
+C) 26
+Javob: C
+
+14. Qaysi belgi to'g'ri? 36 − 14 □ 11 + 11
+A) <
+B) >
+C) =
+Javob: C
+
+15. 50 − 8 + 3 = ?
+A) 45
+B) 55
+C) 35
+Javob: A

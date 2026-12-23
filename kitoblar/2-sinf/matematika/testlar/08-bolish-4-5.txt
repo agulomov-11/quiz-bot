@@ -1,0 +1,92 @@
+Mavzu: 36. 4 ga va 5 ga bo'lish
+Bo'lim: Bo'lish
+
+1. 4 : 4 = ?
+A) 1
+B) 3
+C) 2
+Javob: A
+
+2. 8 : 4 = ?
+A) 1
+B) 2
+C) 4
+Javob: B
+
+3. 12 : 4 = ?
+A) 1
+B) 5
+C) 3
+Javob: C
+
+4. 16 : 4 = ?
+A) 4
+B) 3
+C) 5
+Javob: A
+
+5. 20 : 4 = ?
+A) 3
+B) 6
+C) 5
+Javob: C
+
+6. 40 : 4 = ?
+A) 11
+B) 10
+C) 9
+Javob: B
+
+7. 5 : 5 = ?
+A) 3
+B) 2
+C) 1
+Javob: C
+
+8. 10 : 5 = ?
+A) 4
+B) 2
+C) 1
+Javob: B
+
+9. 15 : 5 = ?
+A) 3
+B) 2
+C) 4
+Javob: A
+
+10. 25 : 5 = ?
+A) 4
+B) 5
+C) 3
+Javob: B
+
+11. 50 : 5 = ?
+A) 12
+B) 10
+C) 8
+Javob: B
+
+12. 24 : 4 = ?
+A) 8
+B) 7
+C) 6
+Javob: C
+
+13. 30 : 5 = ?
+A) 4
+B) 6
+C) 7
+Javob: B
+
+14. 40 : 5 = ?
+A) 8
+B) 6
+C) 9
+Javob: A
+
+15. Qaysi belgi to'g'ri? 20 : 5 □ 16 : 4
+A) <
+B) =
+C) >
+Javob: B

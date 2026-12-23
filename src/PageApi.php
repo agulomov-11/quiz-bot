@@ -207,6 +207,22 @@ class PageApi
         return null;
     }
 
+    /** Testlarga bo'limini qo'shadi va bo'limlar tartibida joylaydi (matematikada raqami bo'yicha: 1 va 2-sinf papkasi aralash) */
+    private function arrange(array $tests): array
+    {
+        $index = $this->library->index();
+        $keys  = [];
+        foreach ($tests as $i => &$t) {
+            $info      = $index[$t['source'] ?? ''] ?? null;
+            $subject   = self::subjectOf($t);
+            $t['part'] = $info['part'] ?? null;
+            $keys[]    = [(int) $t['class_id'], $info === null ? 0 : 1, $info === null ? '' : $subject, $subject === 'matematika' ? $info['no'] ?? 0 : 0, $i];
+        }
+        unset($t);
+        array_multisort($keys, $tests);
+        return $tests;
+    }
+
     private function childHome(int $id): array
     {
         $player = $this->db->player($id);
@@ -223,8 +239,8 @@ class PageApi
         return ['role' => 'child', 'name' => $player['name'], 'points' => $sum['points'], 'username' => $player['username'],
             'solved' => $sum['tests'], 'percent' => $sum['percent'], 'streak' => self::streak($done), 'subjects' => self::subjectList(),
             'classes' => array_values(array_map(fn($m) => ['id' => (int) $m['class_id'], 'name' => $this->db->classById((int) $m['class_id'])['name']], $classes)), 'tests' => array_map(fn($t) => [
-            'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'], 'subject' => self::subjectOf($t),
-        ], $this->db->openTests($id))];
+            'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'], 'subject' => self::subjectOf($t), 'part' => $t['part'],
+        ], $this->arrange($this->db->openTests($id)))];
     }
 
     /** Bolaning o'z statistikasi */
@@ -448,8 +464,8 @@ class PageApi
             'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name']], $this->db->classes($id)),
             'tests' => array_map(fn($t) => [
                 'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']),
-                'published' => (bool) $t['published'], 'subject' => self::subjectOf($t), 'solved' => count($byTest[$t['id']] ?? []),
-            ], $this->db->tests((int) $class['id'])),
+                'published' => (bool) $t['published'], 'subject' => self::subjectOf($t), 'part' => $t['part'], 'solved' => count($byTest[$t['id']] ?? []),
+            ], $this->arrange($this->db->tests((int) $class['id']))),
             'children' => array_map(fn($p) => [
                 'id' => (int) $p['user_id'], 'name' => $p['name'], 'username' => $p['username'],
                 'blocked' => (bool) $p['blocked'],

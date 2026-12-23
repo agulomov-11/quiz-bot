@@ -1,0 +1,92 @@
+Mavzu: 37. Bo'lishga masalalar
+Bo'lim: Bo'lish
+
+1. 6 ta olmani 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 4
+B) 2
+C) 3
+Javob: C
+
+2. 10 ta konfetni 5 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 5
+B) 3
+C) 2
+Javob: C
+
+3. 12 ta daftarni 3 bolaga teng berdik. Har biriga nechta daftar tegadi?
+A) 3
+B) 4
+C) 9
+Javob: B
+
+4. 8 ta velosiped g'ildiragi bor. Har velosipedga 2 tadan kerak. Nechta velosiped yasaladi?
+A) 6
+B) 4
+C) 3
+Javob: B
+
+5. 15 ta gulni 5 tadan qilib guldasta yasadik. Nechta guldasta bo'ldi?
+A) 5
+B) 10
+C) 3
+Javob: C
+
+6. 20 ta kitobni 2 ta javonga teng qo'ydik. Har javonda nechta kitob bor?
+A) 18
+B) 10
+C) 12
+Javob: B
+
+7. 16 ta bola 4 tadan bo'lib o'tirdi. Nechta guruh bo'ldi?
+A) 4
+B) 12
+C) 5
+Javob: A
+
+8. 18 ta sabzini 3 ta quyonga teng berdik. Har biriga nechta tegadi?
+A) 5
+B) 15
+C) 6
+Javob: C
+
+9. Bitta non 5 ming so'm. 20 ming so'mga nechta non olamiz?
+A) 4
+B) 5
+C) 15
+Javob: A
+
+10. 30 betlik kitobni 3 kunda teng bo'lib o'qidik. Har kuni necha bet o'qidik?
+A) 27
+B) 10
+C) 9
+Javob: B
+
+11. 10 ta stul 2 ta qatorga teng qo'yildi. Har qatorda nechta stul bor?
+A) 8
+B) 4
+C) 5
+Javob: C
+
+12. Qaysi masala bo'lish bilan yechiladi?
+A) 8 ta nokni 4 bolaga teng berdik. Har biriga nechta?
+B) 8 ta nok bor edi, 4 tasini yedik. Nechta qoldi?
+C) 8 ta nokka 4 ta qo'shdik. Nechta bo'ldi?
+Javob: A
+
+13. 12 : 2 = 6 ni qaysi misol bilan tekshiramiz?
+A) 6 + 2 = 8
+B) 12 − 2 = 10
+C) 6 × 2 = 12
+Javob: C
+
+14. 14 ta konfetdan 4 tasini yedik. Qolganini 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 7
+B) 10
+C) 5
+Javob: C
+
+15. 5 ta qizil va 7 ta sariq olmani 3 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 3
+B) 4
+C) 5
+Javob: B

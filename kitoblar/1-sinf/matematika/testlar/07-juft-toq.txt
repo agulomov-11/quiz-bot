@@ -1,5 +1,5 @@
-Mavzu: 7. Juft va toq sonlar
-Bo'lim: 10 ichida
+Mavzu: 3. Juft va toq sonlar
+Bo'lim: Sonlar
 
 1. 🧦 Bir juftda nechta paypoq bor?
 A) 4

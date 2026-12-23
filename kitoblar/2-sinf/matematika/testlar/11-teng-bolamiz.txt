@@ -1,0 +1,92 @@
+Mavzu: 33. Teng bo'lamiz
+Bo'lim: Bo'lish
+
+1. Qayerda olmalar 2 ga teng bo'lingan?
+A) 🍎🍎🍎 | 🍎
+B) 🍎 | 🍎🍎
+C) 🍎🍎 | 🍎🍎
+Javob: C
+
+2. 🍬🍬 2 ta konfetni 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 2
+B) 1
+C) 0
+Javob: B
+
+3. 🍓🍓🍓🍓 4 ta qulupnayni 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 4
+B) 1
+C) 2
+Javob: C
+
+4. 🍪🍪🍪 3 ta pechenyeni 3 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 3
+B) 2
+C) 1
+Javob: C
+
+5. 🎈🎈🎈🎈🎈🎈 6 ta sharni 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 2
+B) 3
+C) 4
+Javob: B
+
+6. 🎈🎈🎈🎈🎈🎈 6 ta sharni 3 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 3
+B) 2
+C) 1
+Javob: B
+
+7. 🍒🍒🍒🍒🍒🍒🍒🍒 8 ta olchani 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 3
+B) 5
+C) 4
+Javob: C
+
+8. 🍒🍒🍒🍒🍒🍒🍒🍒 8 ta olchani 4 bolaga teng bo'ldik. Har biriga nechta tegadi?
+A) 4
+B) 2
+C) 3
+Javob: B
+
+9. 🧦🧦🧦🧦🧦🧦 6 ta paypoqni juft-juft qildik. Nechta juft bo'ldi?
+A) 2
+B) 6
+C) 3
+Javob: C
+
+10. 10 ta qalamni 2 ta qutiga teng soldik. Har bir qutida nechta qalam bor?
+A) 4
+B) 8
+C) 5
+Javob: C
+
+11. 9 ta gulni 3 ta vazaga teng qo'ydik. Har bir vazada nechta gul bor?
+A) 2
+B) 3
+C) 6
+Javob: B
+
+12. 5 ta olmani 2 bolaga butunligicha teng bo'lsak, nechta olma ortib qoladi?
+A) 0
+B) 1
+C) 2
+Javob: B
+
+13. Teng bo'lish degani nima?
+A) Birinchi bolaga ko'p berish
+B) Hammasini o'zimga olish
+C) Hammaga bir xil berish
+Javob: C
+
+14. «8 ta olmani 2 bolaga teng bo'ldik» qanday yoziladi?
+A) 8 − 2
+B) 8 : 2
+C) 8 + 2
+Javob: B
+
+15. Qaysi sonni 2 ga teng bo'lsak, hech narsa ortmaydi?
+A) 5
+B) 6
+C) 7
+Javob: B

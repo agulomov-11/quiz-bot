@@ -105,7 +105,7 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .pic svg { width: 34px; height: 34px; }
 .pic.sm { width: 46px; height: 46px; border-radius: 50%; } .pic.sm svg { width: 24px; height: 24px; }
 .num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--go-bg); color: var(--go-ink); font-weight: 800; }
-.item > .num { flex: none; }
+.item > .num:first-child { flex: none; }
 .item > .num + span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
 /* Statistika, reyting, men */
@@ -457,7 +457,7 @@ function face(name, photo) {
 function subjectCards(foot, emptyOpen) {
   const card = s => {
     const list = home.tests.filter(t => t.subject === s.id);
-    return el('button', { class: 'fan', disabled: !list.length && !emptyOpen, onclick: () => subjectPage(s.id) },
+    return el('button', { class: 'fan', disabled: !list.length && !emptyOpen, onclick: () => { openPart = null; subjectPage(s.id); } },
       el('span', {}, pic(s.id), el('span', {}, el('b', {}, s.name), el('small', {}, LOOK[s.id][1]), el('span', { class: 'tag' }, list.length ? list.length + ' ta test' : emptyOpen ? "Test yo'q" : 'Tez orada'))),
       (list.length > 0 || emptyOpen) && el('span', {}, el('span', {}, foot(list)), el('b', {}, '›')));
   };
@@ -466,6 +466,25 @@ function subjectCards(foot, emptyOpen) {
 }
 /** Asosiy fanlar doim, qolganlari testi bo'lsagina ko'rinadi */
 const shownSubjects = () => home.subjects.filter(s => ['boshlangich', 'matematika', 'ona-tili-va-oqish', 'ingliz-tili'].includes(s.id) || home.tests.some(t => t.subject === s.id));
+/** Testi ko'p fan (matematika) avval bo'limlarini ko'rsatadi: Qo'shish, Ayirish... Bo'limsiz testlar «Boshqa testlar» da */
+let openPart = null; // hozir ochiq bo'lim
+const OTHER = 'Boshqa testlar';
+const inParts = list => list.length > 15 && new Set(list.map(t => t.part)).size > 2;
+function partCards(id, list, foot, done) {
+  return [...new Set(list.map(t => t.part || OTHER))].map(p => {
+    const own = list.filter(t => (t.part || OTHER) === p);
+    return el('button', { class: 'item', onclick: () => { openPart = p; subjectPage(id); } }, el('span', { class: 'num', 'aria-hidden': 'true' }, PART_ICON[p] || '📘'),
+      el('span', {}, el('b', {}, p), el('small', {}, `${own.length} ta test, ${foot(own)}`)), el('span', { class: 'end' }, done(own) ? '✅' : '›'));
+  });
+}
+const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', Yakuniy: '🏆' };
+/** Bo'lim ochiq bo'lsa: [ko'rinadigan testlar, orqaga, sarlavha]. Bo'limda test qolmagan bo'lsa, fan sahifasi */
+function partView(id, all) {
+  const list = openPart && inParts(all) ? all.filter(t => (t.part || OTHER) === openPart) : [];
+  if (list.length) return [list, to(subjectName(id), () => { openPart = null; subjectPage(id); }), openPart];
+  openPart = null;
+  return [all, to('Fanlar', goHome), subjectName(id)];
+}
 const goSubject = id => open(async () => { home = await call('load'); return () => subjectPage(id); }, to('Fanlar', goHome));
 const subjectPage = id => home.role === 'teacher' ? teacherSubject(id) : childSubject(id);
 
@@ -490,9 +509,10 @@ function childHome() {
 }
 
 function childSubject(id) {
-  const list = home.tests.filter(t => t.subject === id), many = new Set(list.map(t => t.class)).size > 1;
+  const [list, back, name] = partView(id, home.tests.filter(t => t.subject === id)), many = new Set(list.map(t => t.class)).size > 1;
   let n = 0;
-  page('home', to('Fanlar', goHome), el('h1', {}, subjectName(id)),
+  if (!openPart && inParts(list)) return page('home', back, el('h1', {}, name), ...partCards(id, list, own => `${own.filter(t => t.stars).length} tasi yechildi`, own => own.every(t => t.stars)));
+  page('home', back, el('h1', {}, name),
     ...list.flatMap((t, i) => {
       const fresh = many && (i === 0 || list[i - 1].class !== t.class);
       if (fresh) n = 0;
@@ -513,7 +533,8 @@ function nameForm() {
 
 function play(testId) {
   const t = home.tests.find(x => x.id === testId);
-  const leave = home.role === 'teacher' ? to('Test', () => openTest(testId)) : t ? to(subjectName(t.subject), () => goSubject(t.subject)) : to('Fanlar', goHome);
+  if (t && home.role !== 'teacher') openPart = inParts(home.tests.filter(x => x.subject === t.subject)) ? t.part || OTHER : null;
+  const leave = home.role === 'teacher' ? to('Test', () => openTest(testId)) : t ? to(openPart || subjectName(t.subject), () => goSubject(t.subject)) : to('Fanlar', goHome);
   open(async () => {
     const g = await call('start', { test: testId });
     return () => question({ ...g, n: g.answered, testId, leave });
@@ -620,9 +641,9 @@ function teacherHome() {
 const shareClass = () => share(home.class.name + ' testlari', 's' + home.class.code);
 
 function teacherSubject(id) {
-  const list = home.tests.filter(t => t.subject === id);
-  page('home', to('Fanlar', goHome), el('h1', {}, subjectName(id)), btn('+ Yangi test', () => newTest(id), 'main'), btn('📚 Tayyor testlar', () => openLibrary(id)), el('div', { style: 'height:16px' }),
-    ...(list.length ? list.map((t, i) => el('button', { class: 'item', onclick: () => openTest(t.id) }, el('span', { class: 'num' }, String(i + 1)),
+  const [list, back, name] = partView(id, home.tests.filter(t => t.subject === id));
+  page('home', back, el('h1', {}, name), !openPart && btn('+ Yangi test', () => newTest(id), 'main'), !openPart && btn('📚 Tayyor testlar', () => openLibrary(id)), !openPart && el('div', { style: 'height:16px' }),
+    ...(!openPart && inParts(list) ? partCards(id, list, own => `${own.filter(t => t.published).length} tasi ochiq`, () => false) : list.length ? list.map((t, i) => el('button', { class: 'item', onclick: () => openTest(t.id) }, el('span', { class: 'num' }, String(i + 1)),
       el('span', {}, el('b', {}, plain(t.title)), el('small', {}, `${t.count} ta savol, ${t.solved} bola yechdi`)),
       el('span', { class: 'tag' + (t.published ? ' on' : '') }, t.published ? 'Ochiq' : 'Yopiq')))
       : [el('div', { class: 'card' }, el('p', {}, "Hali test yo'q. «Tayyor testlar» dan qo'shing, fayldan yuklang yoki AI tuzib bersin."))]));

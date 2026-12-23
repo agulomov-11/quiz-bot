@@ -1,0 +1,91 @@
+Mavzu: 51. Soat necha? 🕒
+Bo'lim: O'lchov, soat, pul
+
+1. 🕐 Soat necha?
+A) 12
+B) 2
+C) 1
+Javob: C
+
+2. 🕒 Soat necha?
+A) 12
+B) 9
+C) 3
+Javob: C
+
+3. 🕕 Soat necha?
+A) 12
+B) 6
+C) 5
+Javob: B
+
+4. 🕘 Soat necha?
+A) 3
+B) 12
+C) 9
+Javob: C
+
+5. 🕛 Soat necha?
+A) 6
+B) 12
+C) 1
+Javob: B
+
+6. Kichik mil 5 da, katta mil 12 da. Soat necha?
+A) 12
+B) 6
+C) 5
+Javob: C
+
+7. Kichik mil 8 da, katta mil 12 da. Soat necha?
+A) 8
+B) 12
+C) 9
+Javob: A
+
+8. Soatning kichik mili nimani ko'rsatadi?
+A) Soatni
+B) Daqiqani
+C) Kunni
+Javob: A
+
+9. Hozir soat 4. 1 soatdan keyin soat necha bo'ladi?
+A) 3
+B) 5
+C) 6
+Javob: B
+
+10. Hozir soat 7. 2 soat oldin soat necha edi?
+A) 9
+B) 6
+C) 5
+Javob: C
+
+11. 1 soat necha daqiqa?
+A) 10
+B) 60
+C) 100
+Javob: B
+
+12. Multfilm soat 3 da boshlandi, 1 soat davom etdi. Soat nechada tugadi?
+A) 2
+B) 4
+C) 5
+Javob: B
+
+13. Ali soat 9 da uxlaydi, Vali soat 10 da uxlaydi. Kim oldin uxlaydi?
+A) Ali
+B) Vali
+Javob: A
+
+14. Dars soat 8 da boshlanib, 12 da tugadi. Necha soat davom etdi?
+A) 5
+B) 20
+C) 4
+Javob: C
+
+15. Hozir ertalab soat 11. 3 soatdan keyin soat necha bo'ladi?
+A) 2
+B) 3
+C) 8
+Javob: A

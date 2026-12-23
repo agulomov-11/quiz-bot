@@ -1,0 +1,92 @@
+Mavzu: 30. 2 ga va 3 ga ko'paytirish
+Bo'lim: Ko'paytirish
+
+1. 2 × 3 = ?
+A) 8
+B) 4
+C) 6
+Javob: C
+
+2. 2 × 6 = ?
+A) 13
+B) 12
+C) 22
+Javob: B
+
+3. 2 × 7 = ?
+A) 4
+B) 13
+C) 14
+Javob: C
+
+4. 2 × 8 = ?
+A) 15
+B) 17
+C) 16
+Javob: C
+
+5. 2 × 9 = ?
+A) 17
+B) 18
+C) 8
+Javob: B
+
+6. 2 × 10 = ?
+A) 30
+B) 20
+C) 19
+Javob: B
+
+7. 3 × 2 = ?
+A) 5
+B) 7
+C) 6
+Javob: C
+
+8. 3 × 4 = ?
+A) 12
+B) 11
+C) 13
+Javob: A
+
+9. 3 × 5 = ?
+A) 5
+B) 15
+C) 14
+Javob: B
+
+10. 3 × 6 = ?
+A) 8
+B) 18
+C) 19
+Javob: B
+
+11. 3 × 7 = ?
+A) 31
+B) 11
+C) 21
+Javob: C
+
+12. 3 × 10 = ?
+A) 30
+B) 29
+C) 31
+Javob: A
+
+13. □ o'rnida qaysi son? 2 × □ = 10
+A) 5
+B) 4
+C) 3
+Javob: A
+
+14. □ o'rnida qaysi son? 3 × □ = 12
+A) 6
+B) 3
+C) 4
+Javob: C
+
+15. Qaysi belgi to'g'ri? 2 × 5 □ 3 × 3
+A) >
+B) <
+C) =
+Javob: A

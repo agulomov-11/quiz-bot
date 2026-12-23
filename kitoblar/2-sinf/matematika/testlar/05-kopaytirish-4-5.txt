@@ -1,0 +1,92 @@
+Mavzu: 31. 4 ga va 5 ga ko'paytirish
+Bo'lim: Ko'paytirish
+
+1. 4 × 1 = ?
+A) 4
+B) 5
+C) 3
+Javob: A
+
+2. 4 × 2 = ?
+A) 7
+B) 6
+C) 8
+Javob: C
+
+3. 4 × 4 = ?
+A) 15
+B) 16
+C) 6
+Javob: B
+
+4. 4 × 5 = ?
+A) 20
+B) 30
+C) 21
+Javob: A
+
+5. 4 × 10 = ?
+A) 40
+B) 41
+C) 30
+Javob: A
+
+6. 5 × 1 = ?
+A) 4
+B) 7
+C) 5
+Javob: C
+
+7. 5 × 5 = ?
+A) 26
+B) 35
+C) 25
+Javob: C
+
+8. 5 × 10 = ?
+A) 49
+B) 50
+C) 60
+Javob: B
+
+9. 4 × 6 = ?
+A) 25
+B) 24
+C) 34
+Javob: B
+
+10. 5 × 6 = ?
+A) 40
+B) 31
+C) 30
+Javob: C
+
+11. 4 × 7 = ?
+A) 28
+B) 27
+C) 29
+Javob: A
+
+12. 5 × 8 = ?
+A) 40
+B) 30
+C) 41
+Javob: A
+
+13. □ o'rnida qaysi son? 5 × □ = 20
+A) 2
+B) 5
+C) 4
+Javob: C
+
+14. □ o'rnida qaysi son? 4 × □ = 12
+A) 4
+B) 2
+C) 3
+Javob: C
+
+15. Qaysi belgi to'g'ri? 5 × 4 □ 4 × 5
+A) =
+B) <
+C) >
+Javob: A

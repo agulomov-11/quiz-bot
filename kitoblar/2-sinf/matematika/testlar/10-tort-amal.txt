@@ -1,0 +1,92 @@
+Mavzu: 42. To'rt amal aralash: + − × :
+Bo'lim: Aralash misollar
+
+1. 6 + 7 = ?
+A) 23
+B) 13
+C) 12
+Javob: B
+
+2. 15 − 9 = ?
+A) 5
+B) 7
+C) 6
+Javob: C
+
+3. 2 × 4 = ?
+A) 9
+B) 6
+C) 8
+Javob: C
+
+4. 10 : 2 = ?
+A) 6
+B) 5
+C) 3
+Javob: B
+
+5. 24 + 15 = ?
+A) 40
+B) 39
+C) 38
+Javob: B
+
+6. 5 × 3 = ?
+A) 25
+B) 16
+C) 15
+Javob: C
+
+7. 12 : 3 = ?
+A) 3
+B) 6
+C) 4
+Javob: C
+
+8. 47 − 26 = ?
+A) 11
+B) 21
+C) 20
+Javob: B
+
+9. 2 × 3 + 4 = ?
+A) 9
+B) 11
+C) 10
+Javob: C
+
+10. 5 × 2 − 3 = ?
+A) 7
+B) 6
+C) 8
+Javob: A
+
+11. (3 + 2) × 2 = ?
+A) 12
+B) 8
+C) 10
+Javob: C
+
+12. (9 − 1) : 2 = ?
+A) 3
+B) 5
+C) 4
+Javob: C
+
+13. 10 : 5 + 8 = ?
+A) 10
+B) 8
+C) 9
+Javob: A
+
+14. Qaysi belgi to'g'ri? 4 × 5 □ 30 − 5
+A) =
+B) >
+C) <
+Javob: C
+
+15. (20 − 5) : 3 = ?
+A) 6
+B) 5
+C) 7
+Javob: B

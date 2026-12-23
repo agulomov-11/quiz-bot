@@ -1,5 +1,5 @@
-Mavzu: 20. Yaxlit sonlar: 10, 20, 30...
-Bo'lim: 100 ichida
+Mavzu: 5. Yaxlit sonlar: 10, 20, 30...
+Bo'lim: Sonlar
 
 1. 🔟 va yana 🔟. Bu qaysi son?
 A) 20

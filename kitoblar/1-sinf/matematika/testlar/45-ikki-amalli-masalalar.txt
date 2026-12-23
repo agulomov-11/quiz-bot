@@ -1,0 +1,92 @@
+Mavzu: 47. Ikki amalli masalalar
+Bo'lim: Masalalar
+
+1. Alida 5 ta olma bor edi. 2 tasini yedi, keyin 3 ta oldi. Nechta olma bo'ldi?
+A) 6
+B) 3
+C) 10
+Javob: A
+
+2. Savatda 4 ta nok bor edi. Yana 5 ta soldik, 3 tasini yedik. Nechta qoldi?
+A) 9
+B) 6
+C) 12
+Javob: B
+
+3. Avtobusda 10 kishi bor edi. 4 kishi tushdi, 2 kishi mindi. Nechta kishi bo'ldi?
+A) 6
+B) 8
+C) 4
+Javob: B
+
+4. Lolada 8 ta konfet bor edi. 3 tasini Aliga, 2 tasini Soraga berdi. Nechta qoldi?
+A) 5
+B) 13
+C) 3
+Javob: C
+
+5. Daraxtda 6 ta qush bor edi. 3 ta keldi, yana 4 ta keldi. Nechta qush bo'ldi?
+A) 9
+B) 10
+C) 13
+Javob: C
+
+6. Alida 7 ta marka bor. Valida undan 2 ta ko'p. Ikkalasida jami nechta marka bor?
+A) 9
+B) 16
+C) 14
+Javob: B
+
+7. Zuhrada 6 ta gul bor. Nodirada undan 2 ta kam. Ikkalasida jami nechta gul bor?
+A) 4
+B) 10
+C) 12
+Javob: B
+
+8. Qutida 15 ta qalam bor edi. 5 tasini oldik, keyin 4 tasini qaytardik. Nechta qalam bor?
+A) 14
+B) 10
+C) 6
+Javob: A
+
+9. Kitob 20 bet. Kecha 8 bet, bugun 6 bet o'qidim. Necha bet qoldi?
+A) 6
+B) 14
+C) 12
+Javob: A
+
+10. Sinfda 12 ta qiz va 10 ta o'g'il bola bor. 2 tasi kelmadi. Nechta bola keldi?
+A) 22
+B) 24
+C) 20
+Javob: C
+
+11. Bog'da 30 ta olma va 20 ta nok daraxti bor edi. 10 ta daraxt quridi. Nechta daraxt qoldi?
+A) 40
+B) 50
+C) 60
+Javob: A
+
+12. Qizil shar 9 ta, ko'k shar undan 4 ta kam. Jami nechta shar bor?
+A) 5
+B) 13
+C) 14
+Javob: C
+
+13. Do'konda 48 ta non bor edi. Ertalab 20 ta, tushda 15 ta sotildi. Nechta non qoldi?
+A) 28
+B) 13
+C) 23
+Javob: B
+
+14. Aziza 25 tangaga daftar, 14 tangaga qalam oldi. Unda 50 tanga bor edi. Nechta tanga qoldi?
+A) 11
+B) 39
+C) 21
+Javob: A
+
+15. Bolalar 16 ta ko'chat ekdi. Kattalar bolalardan 12 ta ko'p ekdi. Hammasi bo'lib nechta ko'chat ekildi?
+A) 28
+B) 40
+C) 44
+Javob: C

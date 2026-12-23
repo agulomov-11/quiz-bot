@@ -1,5 +1,5 @@
-Mavzu: 26. Bir nechta sonni qo'shish
-Bo'lim: 100 ichida
+Mavzu: 39. Bir nechta sonni qo'shish
+Bo'lim: Aralash misollar
 
 1. 1 + 2 + 3 = ?
 A) 5

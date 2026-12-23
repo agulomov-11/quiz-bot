@@ -1,5 +1,5 @@
-Mavzu: 23. Ikki xonali sonlarni qo'shish
-Bo'lim: 100 ichida
+Mavzu: 15. Qo'shish (100 ichida)
+Bo'lim: Qo'shish
 
 1. 20 + 5 = ?
 A) 26

@@ -14,8 +14,10 @@ class Library
     /** @return array<string, array{title: string, group: string, subject: string, questions: array}> kitobdagi tartibda */
     public function all(): array
     {
-        $out = [];
-        foreach (glob($this->dir . '/*/*/testlar/*.txt') ?: [] as $path) {
+        $out   = [];
+        $index = $this->index();
+        foreach (array_keys($index) as $key) {
+            $path = $this->dir . '/' . substr_replace($key, '/testlar', strrpos($key, '/'), 0) . '.txt';
             [$grade, $subject, , $file] = array_slice(explode('/', str_replace('\\', '/', $path)), -4);
             $text = (string) file_get_contents($path);
             try {
@@ -30,5 +32,25 @@ class Library
             ];
         }
         return $out;
+    }
+
+    /**
+     * Faqat fayllarning boshi: har safar hamma savolni o'qimasdan testlarni bo'limlarga ajratish uchun.
+     * no: «Mavzu» dagi raqam, tartib shu bo'yicha. Boshqa fanga o'tkazilgan (Fan: ...) testning bo'limi ko'rsatilmaydi.
+     * @return array<string, array{no: int, part: ?string}> papkasi, keyin raqami bo'yicha
+     */
+    public function index(): array
+    {
+        $list = [];
+        foreach (glob($this->dir . '/*/*/testlar/*.txt') ?: [] as $path) {
+            [$grade, $subject, , $file] = array_slice(explode('/', str_replace('\\', '/', $path)), -4);
+            $head = strstr((string) file_get_contents($path, false, null, 0, 600), "\n1.", true) ?: '';
+            $list["{$grade}/{$subject}/" . basename($file, '.txt')] = [
+                'no'   => preg_match('/^\s*Mavzu:\s*(\d+)\./mu', $head, $m) ? (int) $m[1] : 0,
+                'part' => preg_match('/^\s*Bo\'lim:\s*(\S.*?)\s*$/mu', $head, $m) && !preg_match('/^\s*Fan:/mu', $head) ? $m[1] : null,
+            ];
+        }
+        uksort($list, fn($a, $b) => [dirname($a), $list[$a]['no'], $a] <=> [dirname($b), $list[$b]['no'], $b]);
+        return $list;
     }
 }

@@ -1,5 +1,5 @@
-Mavzu: 6. 0, 10 va sonning tarkibi
-Bo'lim: 10 ichida
+Mavzu: 2. 0, 10 va sonning tarkibi
+Bo'lim: Sonlar
 
 1. 🍎🍎🍎 3 ta olma bor edi. Hammasini yedik. Nechta qoldi?
 A) 1

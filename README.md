@@ -28,7 +28,7 @@ GitHub'da Settings → Pages → `main` / `docs` ni yoqing, `config.php` da `pub
 - AI hisobidan pul egasidan ketadi, shuning uchun taklif qilingan o'qituvchiga kunlik chegara bor (`ai_per_teacher`).
 
 ## Tayyor testlar, ballar
-- **Tayyor testlar:** `kitoblar/` papkasidagi 1-sinf matematika testlari (35 ta mavzu; ko'paytirish va bo'lish 2-sinfda). «📚 Tayyor testlar» → «1 sinf matematika: hammasini qo'shish». Ular yopiq
+- **Tayyor testlar:** `kitoblar/` papkasidagi 1-sinf matematika testlari (ko'paytirish va bo'lish 2-sinf papkasida). Ilovada matematika bo'limlarga ajraladi: Sonlar, Qo'shish, Ayirish va boshqalar. «📚 Tayyor testlar» → «1 sinf matematika: hammasini qo'shish». Ular yopiq
   qo'shiladi, mavzu o'tilgach, testni ochib «Bolalarga ochish» ni bosasiz.
 - **Ball:** bitta to'g'ri javob 1 ball, har testdan eng yaxshi natija olinadi. O'quv yili 1-sentabrdan. «Bolalar» bo'limida har bolaning
   bali, ustiga bossangiz oylar bo'yicha va har bir testi ko'rinadi. Bola faqat o'z balini ko'radi.

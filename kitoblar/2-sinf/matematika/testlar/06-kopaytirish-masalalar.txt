@@ -1,0 +1,92 @@
+Mavzu: 32. Ko'paytirishga masalalar
+Bo'lim: Ko'paytirish
+
+1. 🍎🍎 | 🍎🍎 | 🍎🍎 Hammasi bo'lib nechta olma bor?
+A) 6
+B) 5
+C) 8
+Javob: A
+
+2. 1 ta odamning 2 ta qo'li bor. 4 ta odamning nechta qo'li bor?
+A) 8
+B) 6
+C) 4
+Javob: A
+
+3. 1 ta mashinada 4 ta g'ildirak bor. 2 ta mashinada nechta g'ildirak bor?
+A) 6
+B) 8
+C) 10
+Javob: B
+
+4. 1 ta uchburchakning 3 ta tomoni bor. 3 ta uchburchakning nechta tomoni bor?
+A) 9
+B) 6
+C) 12
+Javob: A
+
+5. Bitta qo'lda 5 ta barmoq bor. 2 ta qo'lda nechta barmoq bor?
+A) 7
+B) 5
+C) 10
+Javob: C
+
+6. Har bir savatda 10 ta olma bor. 3 ta savatda nechta olma bor?
+A) 13
+B) 20
+C) 30
+Javob: C
+
+7. Har bir likopchada 3 ta pechenye bor. 5 ta likopchada nechta pechenye bor?
+A) 15
+B) 8
+C) 18
+Javob: A
+
+8. Bitta daftar 2 ming so'm. 6 ta daftar necha ming so'm?
+A) 8
+B) 12
+C) 14
+Javob: B
+
+9. Har kuni 4 bet o'qisam, 5 kunda necha bet o'qiyman?
+A) 20
+B) 9
+C) 24
+Javob: A
+
+10. Har qatorda 5 ta stul bor. 4 qatorda nechta stul bor?
+A) 9
+B) 25
+C) 20
+Javob: C
+
+11. «2 ta qutida 4 tadan koptok bor» masalasini qaysi misol bilan yechamiz?
+A) 4 × 2
+B) 4 + 2
+C) 4 − 2
+Javob: A
+
+12. Qaysi masala ko'paytirish bilan yechiladi?
+A) 5 ta gul bor edi, 2 tasi so'lidi. Nechta qoldi?
+B) 7 ta gul 4 ta guldan nechta ko'p?
+C) 3 ta vazada 2 tadan gul bor. Jami nechta?
+Javob: C
+
+13. Bitta mushukning 4 ta oyog'i bor. 3 ta mushukning nechta oyog'i bor?
+A) 12
+B) 7
+C) 16
+Javob: A
+
+14. 2 ta qutida 5 tadan qalam bor. Yana 3 ta qalam qo'shdik. Jami nechta qalam bo'ldi?
+A) 10
+B) 13
+C) 15
+Javob: B
+
+15. 4 ta bolada 3 tadan shar bor edi. 2 tasi uchib ketdi. Nechta shar qoldi?
+A) 12
+B) 10
+C) 14
+Javob: B

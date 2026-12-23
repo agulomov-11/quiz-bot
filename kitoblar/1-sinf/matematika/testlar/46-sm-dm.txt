@@ -1,0 +1,92 @@
+Mavzu: 50. Santimetr va detsimetr 📏
+Bo'lim: O'lchov, soat, pul
+
+1. Santimetr qisqacha qanday yoziladi?
+A) kg
+B) l
+C) sm
+Javob: C
+
+2. Detsimetr qisqacha qanday yoziladi?
+A) dm
+B) sm
+C) kg
+Javob: A
+
+3. 1 dm necha santimetr?
+A) 1 sm
+B) 10 sm
+C) 100 sm
+Javob: B
+
+4. 2 dm necha santimetr?
+A) 2 sm
+B) 12 sm
+C) 20 sm
+Javob: C
+
+5. 30 sm necha detsimetr?
+A) 30 dm
+B) 3 dm
+C) 13 dm
+Javob: B
+
+6. Qaysi biri uzunroq?
+A) 1 dm
+B) 9 sm
+C) 5 sm
+Javob: A
+
+7. Qaysi biri qisqaroq?
+A) 8 sm
+B) 1 dm
+C) 2 dm
+Javob: A
+
+8. 5 sm + 4 sm = ?
+A) 1 sm
+B) 9 sm
+C) 8 sm
+Javob: B
+
+9. 3 dm + 2 dm = ?
+A) 1 dm
+B) 5 dm
+C) 6 dm
+Javob: B
+
+10. 12 sm qanday o'qiladi?
+A) 2 dm 1 sm
+B) 12 dm
+C) 1 dm 2 sm
+Javob: C
+
+11. 1 dm 5 sm necha santimetr?
+A) 6 sm
+B) 15 sm
+C) 51 sm
+Javob: B
+
+12. Qalam 14 sm, ruchka 11 sm. Qalam necha sm uzun?
+A) 25 sm
+B) 3 sm
+C) 4 sm
+Javob: B
+
+13. Lenta 1 dm edi. 4 sm qismini qirqdik. Necha sm qoldi?
+A) 5 sm
+B) 14 sm
+C) 6 sm
+Javob: C
+
+14. Qaysi biri 1 dm ga teng?
+A) 6 sm + 3 sm
+B) 6 sm + 4 sm
+C) 5 sm + 6 sm
+Javob: B
+
+15. Uchta tayoq: 2 dm, 15 sm va 9 sm. Eng uzuni qaysi?
+A) 2 dm
+B) 15 sm
+C) 9 sm
+Javob: A

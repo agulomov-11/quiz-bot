@@ -1,0 +1,92 @@
+Mavzu: 44. Rasmli masalalar (10 ichida)
+Bo'lim: Masalalar
+
+1. 🐥🐥 2 ta jo'ja bor edi. 🐥 Yana 1 tasi keldi. Nechta jo'ja bo'ldi?
+A) 3
+B) 2
+C) 4
+Javob: A
+
+2. 🍎🍎🍎🍎 4 ta olma bor edi. 1 tasini yedik. Nechta qoldi?
+A) 3
+B) 5
+C) 2
+Javob: A
+
+3. 🐟🐟🐟 3 ta baliq bor edi. 🐟🐟 Yana 2 ta qo'shdik. Nechta baliq bo'ldi?
+A) 4
+B) 5
+C) 6
+Javob: B
+
+4. 🎈🎈🎈🎈🎈 5 ta shar bor edi. 2 tasi uchib ketdi. Nechta qoldi?
+A) 7
+B) 3
+C) 2
+Javob: B
+
+5. 🌷🌷🌷🌷 qizil lola va 🌼🌼 oq gul bor. Hammasi bo'lib nechta gul bor?
+A) 6
+B) 5
+C) 2
+Javob: A
+
+6. 🚗🚗🚗🚗🚗🚗 6 ta mashina turgan edi. 3 tasi ketdi. Nechta qoldi?
+A) 3
+B) 4
+C) 9
+Javob: A
+
+7. 🐱🐱🐱 mushuk va 🐶🐶🐶🐶 it bor. Hammasi bo'lib nechta hayvon bor?
+A) 6
+B) 7
+C) 8
+Javob: B
+
+8. 🍌🍌🍌🍌🍌 banan va 🍐🍐 nok bor. Banan nokdan nechta ko'p?
+A) 7
+B) 2
+C) 3
+Javob: C
+
+9. 🧁🧁🧁🧁🧁🧁🧁 7 ta keks bor edi. 4 tasini yedik. Nechta qoldi?
+A) 4
+B) 2
+C) 3
+Javob: C
+
+10. Alida ✏️✏️✏️ qalam bor. Lolada undan 2 ta ko'p. Lolada nechta qalam bor?
+A) 1
+B) 5
+C) 6
+Javob: B
+
+11. 🐦🐦🐦🐦🐦🐦 6 ta qush bor edi. Yana 4 ta uchib keldi. Nechta qush bo'ldi?
+A) 9
+B) 2
+C) 10
+Javob: C
+
+12. 👦👦👦👦 4 ta bolaga 🍎🍎🍎 3 ta olma bor. Hammaga yetishi uchun yana nechta olma kerak?
+A) 2
+B) 1
+C) 7
+Javob: B
+
+13. 🥚🥚🥚🥚🥚🥚🥚🥚 8 ta tuxumdan 5 tasidan jo'ja chiqdi. Nechta tuxum qoldi?
+A) 3
+B) 4
+C) 13
+Javob: A
+
+14. 🍓🍓 Alida 2 ta, 🍓🍓🍓 Sorada 3 ta, Valida 4 ta qulupnay bor. Hammasi nechta?
+A) 5
+B) 9
+C) 8
+Javob: B
+
+15. Savatda 🍋🍋🍋🍋🍋 5 ta limon bor edi. 2 tasini oldik, 4 tasini qo'shdik. Nechta bo'ldi?
+A) 3
+B) 7
+C) 11
+Javob: B

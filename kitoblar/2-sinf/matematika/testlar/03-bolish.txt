@@ -1,5 +1,5 @@
-Mavzu: 3. Bo'lish
-Bo'lim: Ko'paytirish va bo'lish
+Mavzu: 34. Bo'lishni boshlaymiz
+Bo'lim: Bo'lish
 
 1. 🍎🍎🍎🍎 4 ta olmani 2 bolaga teng bo'ldik. Har biriga nechta tegadi?
 A) 4
