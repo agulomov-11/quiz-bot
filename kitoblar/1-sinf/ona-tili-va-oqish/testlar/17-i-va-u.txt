@@ -1,0 +1,92 @@
+Mavzu: 8. I va U unlilari
+Bo'lim: Unli tovushlar
+
+1. «Ilon» so'zi qaysi unli bilan boshlanadi?
+A) U
+B) E
+C) I
+Javob: C
+
+2. «Uzum» so'zi qaysi unli bilan boshlanadi?
+A) I
+B) O
+C) U
+Javob: C
+
+3. Qaysi harf tushib qolgan? 🐘 F_L
+A) I
+B) U
+C) E
+Javob: A
+
+4. Qaysi harf tushib qolgan? 🌹 G_L
+A) I
+B) U
+C) A
+Javob: B
+
+5. Qaysi harf tushib qolgan? 🧀 P_SHLOQ
+A) U
+B) A
+C) I
+Javob: C
+
+6. Qaysi harf tushib qolgan? 🐇 Q_YON
+A) I
+B) E
+C) U
+Javob: C
+
+7. Qaysi so'z to'g'ri yozilgan? 🐱
+A) Mushik
+B) Mushuk
+C) Mishuk
+Javob: B
+
+8. Qaysi so'z to'g'ri yozilgan? 🍉
+A) Tarvuz
+B) Tarviz
+C) Turvuz
+Javob: A
+
+9. «Kichik» so'zida nechta I bor?
+A) 1 ta
+B) 3 ta
+C) 2 ta
+Javob: C
+
+10. «Yulduz» so'zida nechta U bor?
+A) 1 ta
+B) 3 ta
+C) 2 ta
+Javob: C
+
+11. «Tish» so'zida I o'rniga U yozsak, qaysi so'z chiqadi?
+A) Tosh
+B) Tush
+C) Tesh
+Javob: B
+
+12. Qaysi so'zda I unlisi bor?
+A) Qum
+B) Tish
+C) Tosh
+Javob: B
+
+13. Qaysi so'zda U unlisi bor?
+A) Til
+B) Bosh
+C) Suv
+Javob: C
+
+14. Qaysi so'zda ham I, ham U bor?
+A) Tulki
+B) Kitob
+C) Bulut
+Javob: A
+
+15. «Bir» so'zida I o'rniga O yozsak, qaysi so'z chiqadi?
+A) Bor
+B) Bur
+C) Ber
+Javob: A

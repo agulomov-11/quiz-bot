@@ -1,0 +1,92 @@
+Mavzu: 35. Bahor va Navro'z
+Bo'lim: O'qish
+
+1. Bahor keldi. Qor erib ketdi. Daraxtlar gulladi. Qaldirg'och uzoqdan uchib kelib, uya qurdi. Qaysi fasl keldi?
+A) Bahor
+B) Qish
+C) Kuz
+Javob: A
+
+2. Bahor keldi. Qor erib ketdi. Daraxtlar gulladi. Qaldirg'och uzoqdan uchib kelib, uya qurdi. Qor nima bo'ldi?
+A) Eridi
+B) Ko'paydi
+C) Muzladi
+Javob: A
+
+3. Bahor keldi. Qor erib ketdi. Daraxtlar gulladi. Qaldirg'och uzoqdan uchib kelib, uya qurdi. Daraxtlar nima qildi?
+A) Quridi
+B) Gulladi
+C) Uxladi
+Javob: B
+
+4. Bahor keldi. Qor erib ketdi. Daraxtlar gulladi. Qaldirg'och uzoqdan uchib kelib, uya qurdi. Qaysi qush uchib keldi?
+A) Burgut
+B) Qaldirg'och
+C) Tovuq
+Javob: B
+
+5. Bahor keldi. Qor erib ketdi. Daraxtlar gulladi. Qaldirg'och uzoqdan uchib kelib, uya qurdi. Qush kelib nima qildi?
+A) Uxladi
+B) Baliq tutdi
+C) Uya qurdi
+Javob: C
+
+6. 21-mart — Navro'z bayrami. Mahallada katta qozonda sumalak pishirildi. Bolalar qo'shiq aytdi, raqsga tushdi. Navro'z qachon nishonlanadi?
+A) 1-yanvarda
+B) 21-martda
+C) 1-sentabrda
+Javob: B
+
+7. 21-mart — Navro'z bayrami. Mahallada katta qozonda sumalak pishirildi. Bolalar qo'shiq aytdi, raqsga tushdi. Mahallada nima pishirildi?
+A) Muzqaymoq
+B) Tort
+C) Sumalak
+Javob: C
+
+8. 21-mart — Navro'z bayrami. Mahallada katta qozonda sumalak pishirildi. Bolalar qo'shiq aytdi, raqsga tushdi. Sumalak qayerda pishirildi?
+A) Choynakda
+B) Likopchada
+C) Katta qozonda
+Javob: C
+
+9. 21-mart — Navro'z bayrami. Mahallada katta qozonda sumalak pishirildi. Bolalar qo'shiq aytdi, raqsga tushdi. Bolalar nima qildi?
+A) Uxladi
+B) Qo'shiq aytib, raqsga tushdi
+C) Imtihon topshirdi
+Javob: B
+
+10. 21-mart — Navro'z bayrami. Mahallada katta qozonda sumalak pishirildi. Bolalar qo'shiq aytdi, raqsga tushdi. Matnga qaysi sarlavha mos?
+A) Navro'z bayrami
+B) Yangi yil
+C) Yozgi ta'til
+Javob: A
+
+11. 8-mart kuni Dilnoza onasiga gul berdi. Keyin idishlarni yuvdi. Onasi uni quchoqlab, rahmat aytdi. Dilnoza kimga gul berdi?
+A) Do'stiga
+B) Onasiga
+C) Ustoziga
+Javob: B
+
+12. 8-mart kuni Dilnoza onasiga gul berdi. Keyin idishlarni yuvdi. Onasi uni quchoqlab, rahmat aytdi. Bu voqea qaysi kuni bo'ldi?
+A) 8-martda
+B) 21-martda
+C) 1-mayda
+Javob: A
+
+13. 8-mart kuni Dilnoza onasiga gul berdi. Keyin idishlarni yuvdi. Onasi uni quchoqlab, rahmat aytdi. Dilnoza nimani yuvdi?
+A) Mashinani
+B) Idishlarni
+C) Itni
+Javob: B
+
+14. 8-mart kuni Dilnoza onasiga gul berdi. Keyin idishlarni yuvdi. Onasi uni quchoqlab, rahmat aytdi. Onasi nima dedi?
+A) Xayr
+B) Rahmat
+C) Kechirasan
+Javob: B
+
+15. 8-mart kuni Dilnoza onasiga gul berdi. Keyin idishlarni yuvdi. Onasi uni quchoqlab, rahmat aytdi. Dilnoza qanday qiz?
+A) Erka va dangasa
+B) Qo'rqoq
+C) Mehribon
+Javob: C

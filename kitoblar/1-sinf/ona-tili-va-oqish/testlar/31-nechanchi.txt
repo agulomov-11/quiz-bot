@@ -1,0 +1,92 @@
+Mavzu: 30. Nechanchi? Tartib
+Bo'lim: Sanoq va tartib
+
+1. Tartibni bildirgan so'zga qaysi so'roq beriladi?
+A) Nechta?
+B) Qanday?
+C) Nechanchi?
+Javob: C
+
+2. Qaysi so'z tartibni bildiradi?
+A) Bitta
+B) Birinchi
+C) Bir
+Javob: B
+
+3. «Uch» soni tartib bo'lsa, qanday aytamiz?
+A) Uchta
+B) Uchlik
+C) Uchinchi
+Javob: C
+
+4. «Ikki» soni tartib bo'lsa, qanday aytamiz?
+A) Ikkita
+B) Ikkov
+C) Ikkinchi
+Javob: C
+
+5. «Besh» soni tartib bo'lsa, qanday aytamiz?
+A) Beshinchi
+B) Beshta
+C) Beshlik
+Javob: A
+
+6. Birinchidan keyin nechanchi keladi?
+A) Ikkinchi
+B) Uchinchi
+C) Beshinchi
+Javob: A
+
+7. To'rtinchidan oldin nechanchi turadi?
+A) Beshinchi
+B) Ikkinchi
+C) Uchinchi
+Javob: C
+
+8. 🐶🐱🐰 Chapdan nechanchi o'rinda mushuk turibdi?
+A) Birinchi
+B) Ikkinchi
+C) Uchinchi
+Javob: B
+
+9. 🐶🐱🐰 Chapdan nechanchi o'rinda quyon turibdi?
+A) Ikkinchi
+B) Uchinchi
+C) Birinchi
+Javob: B
+
+10. Haftaning birinchi kuni qaysi?
+A) Dushanba
+B) Seshanba
+C) Juma
+Javob: A
+
+11. Seshanba haftaning nechanchi kuni?
+A) Birinchi
+B) Uchinchi
+C) Ikkinchi
+Javob: C
+
+12. Gapda tartibni bildirgan so'z qaysi? Men birinchi sinfda o'qiyman.
+A) birinchi
+B) sinfda
+C) Men
+Javob: A
+
+13. Gapga mos so'zni toping: Poygada Ali ... o'rinni oldi.
+A) bitta
+B) bir
+C) birinchi
+Javob: C
+
+14. Musobaqada hammadan oldin kelgan bola nechanchi bo'ldi?
+A) Oxirgi
+B) Birinchi
+C) O'ninchi
+Javob: B
+
+15. Qaysi qatorda hammasi tartibni bildiradi?
+A) Birinchi, ikkita, uchta
+B) Bir, ikki, uch
+C) Birinchi, ikkinchi, uchinchi
+Javob: C

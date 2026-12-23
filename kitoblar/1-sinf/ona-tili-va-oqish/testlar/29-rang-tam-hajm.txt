@@ -1,0 +1,92 @@
+Mavzu: 27. Rang, ta'm va hajm
+Bo'lim: Belgi
+
+1. Belgini bildirgan so'zga qaysi so'roq beriladi?
+A) Qanday?
+B) Kim?
+C) Nima qildi?
+Javob: A
+
+2. Qaysi so'z rangni bildiradi?
+A) Nordon
+B) Sariq
+C) Katta
+Javob: B
+
+3. Qaysi so'z ta'mni bildiradi?
+A) Ko'k
+B) Shirin
+C) Kichik
+Javob: B
+
+4. Qaysi so'z hajmni bildiradi?
+A) Ulkan
+B) Qora
+C) Achchiq
+Javob: A
+
+5. Qaysi so'z odamning xislatini bildiradi?
+A) Mehnatkash
+B) Dumaloq
+C) Yashil
+Javob: A
+
+6. 🍌 Banan qanday rangda?
+A) Qora
+B) Sariq
+C) Ko'k
+Javob: B
+
+7. 🌶️ Achchiq qalampirning ta'mi qanday?
+A) Shirin
+B) Achchiq
+C) Sho'r
+Javob: B
+
+8. Qaysi qatorda hammasi rang?
+A) Oq, qora, qizil
+B) Oq, katta, qizil
+C) Shirin, oq, uzun
+Javob: A
+
+9. Qaysi qatorda hammasi ta'm?
+A) Shirin, yashil, sho'r
+B) Katta, kichik, nordon
+C) Shirin, nordon, sho'r
+Javob: C
+
+10. «Rostgo'y bola» deganda bola qanday?
+A) Yolg'on gapiradi
+B) Ko'p uxlaydi
+C) Rost gapiradi
+Javob: C
+
+11. Gapda belgini bildirgan so'z qaysi? Lola qizil olma oldi.
+A) olma
+B) qizil
+C) oldi
+Javob: B
+
+12. Gapda belgini bildirgan so'z qaysi? Bizda katta it bor.
+A) it
+B) Bizda
+C) katta
+Javob: C
+
+13. Gapga mos so'zni toping: Tulki ... hayvon.
+A) ichdi
+B) kitob
+C) ayyor
+Javob: C
+
+14. Gapga mos so'zni toping: Paxta ... bo'ladi.
+A) oppoq
+B) qop-qora
+C) achchiq
+Javob: A
+
+15. Qaysi so'z ortiqcha: qizil, sariq, uzun, yashil?
+A) Uzun
+B) Sariq
+C) Yashil
+Javob: A

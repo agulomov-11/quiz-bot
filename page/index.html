@@ -479,7 +479,7 @@ function partCards(id, list, foot, done) {
   });
 }
 const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', 'Shakl va chiziqlar': '📐', Yakuniy: '🏆',
-  'Tovushlar va harflar': '🔤', "So'z": '💬', 'Gap va matn': '📖' };
+  'Nutq va gap': '💬', 'Tovush va harf': '🔤', 'Unli tovushlar': '🅰️', 'Undosh tovushlar': '🅱️', "Bo'g'in va so'z": '🧩', 'Shaxs va narsa': '👧', 'Bosh harf': '🔠', Harakat: '🏃', Belgi: '🎨', 'Sanoq va tartib': '🥇', "O'qish": '📚' };
 /** Bo'lim ochiq bo'lsa: [ko'rinadigan testlar, orqaga, sarlavha]. Bo'limda test qolmagan bo'lsa, fan sahifasi */
 function partView(id, all) {
   const list = openPart && inParts(all) ? all.filter(t => (t.part || OTHER) === openPart) : [];

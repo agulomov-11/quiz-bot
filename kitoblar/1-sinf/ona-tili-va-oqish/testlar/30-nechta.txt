@@ -1,0 +1,92 @@
+Mavzu: 29. Nechta? Sanoq va miqdor
+Bo'lim: Sanoq va tartib
+
+1. Sanoqni bildirgan so'zga qaysi so'roq beriladi?
+A) Kim?
+B) Qanday?
+C) Nechta?
+Javob: C
+
+2. Qaysi so'z sanoqni bildiradi?
+A) Qizil
+B) Beshta
+C) Keldi
+Javob: B
+
+3. Qaysi so'z miqdorni bildiradi?
+A) Shirin
+B) Ko'p
+C) Yozdi
+Javob: B
+
+4. 🍎🍎🍎 Nechta olma bor? So'z bilan ayting
+A) Uchta
+B) Ikkita
+C) To'rtta
+Javob: A
+
+5. 5 soni so'z bilan qanday yoziladi?
+A) Bash
+B) Besh
+C) Bish
+Javob: B
+
+6. 4 soni so'z bilan qanday yoziladi?
+A) Tort
+B) To'rt
+C) Turt
+Javob: B
+
+7. «Sakkiz» qaysi son?
+A) 6
+B) 9
+C) 8
+Javob: C
+
+8. Gapda sanoqni bildirgan so'z qaysi? Bizda ikkita quyon bor.
+A) quyon
+B) bor
+C) ikkita
+Javob: C
+
+9. Gapda sanoqni bildirgan so'z qaysi? Stolda o'nta qalam turibdi.
+A) o'nta
+B) Stolda
+C) turibdi
+Javob: A
+
+10. Gapga mos so'zni toping: Bir haftada ... kun bor.
+A) to'rt
+B) yetti
+C) o'n
+Javob: B
+
+11. Gapga mos so'zni toping: Mushukning ... oyog'i bor.
+A) to'rtta
+B) ikkita
+C) oltita
+Javob: A
+
+12. Qaysi so'z oz miqdorni bildiradi?
+A) Ozgina
+B) Ko'p
+C) Juda ko'p
+Javob: A
+
+13. Qaysi savolga «oltita» deb javob beramiz?
+A) Kim?
+B) Qayerda?
+C) Nechta?
+Javob: C
+
+14. Qaysi qatorda hammasi sanoqni bildiradi?
+A) Bitta, katta, o'nta
+B) Oq, uchta, keldi
+C) Bitta, uchta, o'nta
+Javob: C
+
+15. Qaysi so'z sanoqni bildirmaydi?
+A) To'qqizta
+B) Baland
+C) Oltita
+Javob: B

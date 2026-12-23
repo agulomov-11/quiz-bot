@@ -1,5 +1,5 @@
-Mavzu: 2. Unli tovushlar
-Bo'lim: Tovushlar va harflar
+Mavzu: 6. Unli tovushlar
+Bo'lim: Unli tovushlar
 
 1. Qaysi biri unli?
 A) B

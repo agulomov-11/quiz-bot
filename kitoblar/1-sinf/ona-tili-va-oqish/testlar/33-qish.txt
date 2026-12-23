@@ -1,0 +1,92 @@
+Mavzu: 33. Qish
+Bo'lim: O'qish
+
+1. Qish keldi. Oppoq qor yog'di. Bolalar qorbobo yasadi. Uning burni sabzidan bo'ldi. Hamma xursand. Qaysi fasl keldi?
+A) Qish
+B) Bahor
+C) Yoz
+Javob: A
+
+2. Qish keldi. Oppoq qor yog'di. Bolalar qorbobo yasadi. Uning burni sabzidan bo'ldi. Hamma xursand. Osmondan nima yog'di?
+A) Qor
+B) Yomg'ir
+C) Barg
+Javob: A
+
+3. Qish keldi. Oppoq qor yog'di. Bolalar qorbobo yasadi. Uning burni sabzidan bo'ldi. Hamma xursand. Bolalar nima yasadi?
+A) Uycha
+B) Kema
+C) Qorbobo
+Javob: C
+
+4. Qish keldi. Oppoq qor yog'di. Bolalar qorbobo yasadi. Uning burni sabzidan bo'ldi. Hamma xursand. Qorboboning burni nimadan bo'ldi?
+A) Sabzidan
+B) Olmadan
+C) Toshdan
+Javob: A
+
+5. Qish keldi. Oppoq qor yog'di. Bolalar qorbobo yasadi. Uning burni sabzidan bo'ldi. Hamma xursand. Qor qanday edi?
+A) Qora
+B) Yashil
+C) Oppoq
+Javob: C
+
+6. Qishda ayiq inida uxlaydi. Quyonning mo'ynasi oqaradi. Olmaxon esa yozda yig'gan yong'og'ini yeydi. Qishda qaysi hayvon uxlaydi?
+A) Ayiq
+B) Quyon
+C) Olmaxon
+Javob: A
+
+7. Qishda ayiq inida uxlaydi. Quyonning mo'ynasi oqaradi. Olmaxon esa yozda yig'gan yong'og'ini yeydi. Ayiq qayerda uxlaydi?
+A) Daraxtda
+B) Suvda
+C) Inida
+Javob: C
+
+8. Qishda ayiq inida uxlaydi. Quyonning mo'ynasi oqaradi. Olmaxon esa yozda yig'gan yong'og'ini yeydi. Quyonning mo'ynasi qanday bo'ladi?
+A) Qorayadi
+B) Oqaradi
+C) Yashil bo'ladi
+Javob: B
+
+9. Qishda ayiq inida uxlaydi. Quyonning mo'ynasi oqaradi. Olmaxon esa yozda yig'gan yong'og'ini yeydi. Olmaxon qishda nima yeydi?
+A) Baliq
+B) Yong'oq
+C) Muz
+Javob: B
+
+10. Qishda ayiq inida uxlaydi. Quyonning mo'ynasi oqaradi. Olmaxon esa yozda yig'gan yong'og'ini yeydi. Olmaxon yong'oqni qachon yig'gan?
+A) Qishda
+B) Kecha
+C) Yozda
+Javob: C
+
+11. Aziz derazadan qushlarni ko'rdi. Ular och edi. Aziz hovliga don sepdi. Qushlar donni yeb, sayrab uchib ketdi. Aziz derazadan nimalarni ko'rdi?
+A) Mashinalarni
+B) Baliqlarni
+C) Qushlarni
+Javob: C
+
+12. Aziz derazadan qushlarni ko'rdi. Ular och edi. Aziz hovliga don sepdi. Qushlar donni yeb, sayrab uchib ketdi. Qushlar qanday edi?
+A) To'q
+B) Och
+C) Rangli
+Javob: B
+
+13. Aziz derazadan qushlarni ko'rdi. Ular och edi. Aziz hovliga don sepdi. Qushlar donni yeb, sayrab uchib ketdi. Aziz hovliga nima sepdi?
+A) Suv
+B) Qum
+C) Don
+Javob: C
+
+14. Aziz derazadan qushlarni ko'rdi. Ular och edi. Aziz hovliga don sepdi. Qushlar donni yeb, sayrab uchib ketdi. Qushlar qanday uchib ketdi?
+A) Sayrab
+B) Yig'lab
+C) Uxlab
+Javob: A
+
+15. Aziz derazadan qushlarni ko'rdi. Ular och edi. Aziz hovliga don sepdi. Qushlar donni yeb, sayrab uchib ketdi. Aziz qanday bola ekan?
+A) Dangasa
+B) Mehribon
+C) Yolg'onchi
+Javob: B

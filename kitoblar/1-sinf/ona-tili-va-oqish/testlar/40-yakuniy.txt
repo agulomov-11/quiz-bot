@@ -1,0 +1,92 @@
+Mavzu: 40. Yakuniy test 🏆
+Bo'lim: Yakuniy
+
+1. Matn nimalardan tuziladi?
+A) Raqamlardan
+B) Gaplardan
+C) Ranglardan
+Javob: B
+
+2. Eshitamiz va aytamiz. Bu nima?
+A) Harf
+B) Rasm
+C) Tovush
+Javob: C
+
+3. Qaysi harf unli tovushni bildiradi?
+A) E
+B) S
+C) T
+Javob: A
+
+4. «Baliq» so'zida nechta unli bor?
+A) 2 ta
+B) 1 ta
+C) 3 ta
+Javob: A
+
+5. Qaysi so'z to'g'ri yozilgan?
+A) Hona
+B) Xona
+C) Qona
+Javob: B
+
+6. «Kapalak» so'zi bo'g'inlarga qanday bo'linadi?
+A) Kap-al-ak
+B) Ka-pa-lak
+C) Kapa-lak
+Javob: B
+
+7. «Ustoz» so'ziga qaysi so'roq beriladi?
+A) Kim?
+B) Nima?
+C) Nimalar?
+Javob: A
+
+8. «Daftarlar» so'ziga qaysi so'roq beriladi?
+A) Nimalar?
+B) Kimlar?
+C) Nima?
+Javob: A
+
+9. Qaysi qator to'g'ri yozilgan?
+A) aziz Toshkentda yashaydi.
+B) Aziz toshkentda yashaydi.
+C) Aziz Toshkentda yashaydi.
+Javob: C
+
+10. Itning laqabi qanday yoziladi?
+A) Kichik harf bilan
+B) Raqam bilan
+C) Bosh harf bilan
+Javob: C
+
+11. Gapni tugating: Kecha biz bog'ga ...
+A) bordik
+B) boramiz
+C) boryapmiz
+Javob: A
+
+12. Gapda belgini bildirgan so'z qaysi? Oq mushuk uxladi.
+A) Oq
+B) mushuk
+C) uxladi
+Javob: A
+
+13. Qaysi so'z tartibni bildiradi?
+A) To'rtta
+B) To'rt
+C) To'rtinchi
+Javob: C
+
+14. «Yengil» so'zining qarama-qarshisi qaysi?
+A) Kichik
+B) Og'ir
+C) Baland
+Javob: B
+
+15. Qaysi belgi kerak? Bugun qaysi kun _
+A) ?
+B) .
+C) ,
+Javob: A

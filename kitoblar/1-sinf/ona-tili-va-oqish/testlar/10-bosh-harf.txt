@@ -1,5 +1,5 @@
-Mavzu: 10. Bosh harf
-Bo'lim: Gap va matn
+Mavzu: 20. Bosh harf
+Bo'lim: Bosh harf
 
 1. Kishilarning ismi qanday harf bilan boshlanadi?
 A) Kichik harf bilan

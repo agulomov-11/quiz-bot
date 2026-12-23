@@ -1,5 +1,5 @@
-Mavzu: 12. O'qiymiz va tushunamiz
-Bo'lim: Gap va matn
+Mavzu: 31. O'qiymiz va tushunamiz
+Bo'lim: O'qish
 
 1. Lolaning mushugi bor. Uning ismi Momiq. Momiq sutni yaxshi ko'radi. Lolaning nimasi bor?
 A) Mushugi

@@ -1,0 +1,92 @@
+Mavzu: 32. Vatan
+Bo'lim: O'qish
+
+1. Vatanimiz O'zbekiston. Uning poytaxti Toshkent. Bu yerda tog'lar, daryolar va bog'lar ko'p. Biz Vatanimizni sevamiz. Vatanimizning nomi nima?
+A) Toshkent
+B) O'zbekiston
+C) Samarqand
+Javob: B
+
+2. Vatanimiz O'zbekiston. Uning poytaxti Toshkent. Bu yerda tog'lar, daryolar va bog'lar ko'p. Biz Vatanimizni sevamiz. Poytaxtimiz qaysi shahar?
+A) Buxoro
+B) Toshkent
+C) Xiva
+Javob: B
+
+3. Vatanimiz O'zbekiston. Uning poytaxti Toshkent. Bu yerda tog'lar, daryolar va bog'lar ko'p. Biz Vatanimizni sevamiz. Bu yerda nimalar ko'p?
+A) Tog'lar, daryolar, bog'lar
+B) Muzliklar va pingvinlar
+C) Faqat qum
+Javob: A
+
+4. Vatanimiz O'zbekiston. Uning poytaxti Toshkent. Bu yerda tog'lar, daryolar va bog'lar ko'p. Biz Vatanimizni sevamiz. Matnga qaysi sarlavha mos?
+A) Mening mushugim
+B) Vatanimiz
+C) Qish
+Javob: B
+
+5. Vatanimiz O'zbekiston. Uning poytaxti Toshkent. Bu yerda tog'lar, daryolar va bog'lar ko'p. Biz Vatanimizni sevamiz. Biz Vatanimizni nima qilamiz?
+A) Unutamiz
+B) Sotamiz
+C) Sevamiz
+Javob: C
+
+6. Akmalning akasi askar. U chegarada xizmat qiladi va yurtimizni qo'riqlaydi. Akmal ham katta bo'lsa, askar bo'lmoqchi. Akmalning akasi nima ish qiladi?
+A) Oshpaz
+B) Haydovchi
+C) Askar
+Javob: C
+
+7. Akmalning akasi askar. U chegarada xizmat qiladi va yurtimizni qo'riqlaydi. Akmal ham katta bo'lsa, askar bo'lmoqchi. Akasi qayerda xizmat qiladi?
+A) Do'konda
+B) Chegarada
+C) Maktabda
+Javob: B
+
+8. Akmalning akasi askar. U chegarada xizmat qiladi va yurtimizni qo'riqlaydi. Akmal ham katta bo'lsa, askar bo'lmoqchi. Akasi nimani qo'riqlaydi?
+A) Tovuqlarni
+B) Yurtimizni
+C) O'yinchoqni
+Javob: B
+
+9. Akmalning akasi askar. U chegarada xizmat qiladi va yurtimizni qo'riqlaydi. Akmal ham katta bo'lsa, askar bo'lmoqchi. Akmal katta bo'lsa, qaysi kasbni tanlamoqchi?
+A) Shifokorlik
+B) Tikuvchilik
+C) Askarlik
+Javob: C
+
+10. Akmalning akasi askar. U chegarada xizmat qiladi va yurtimizni qo'riqlaydi. Akmal ham katta bo'lsa, askar bo'lmoqchi. «Askar» so'zi nimani bildiradi?
+A) Vatan himoyachisini
+B) Shahar nomini
+C) Hayvonni
+Javob: A
+
+11. Bizning bayrog'imizda ko'k, oq va yashil ranglar bor. Unda yarim oy va o'n ikki yulduz tasvirlangan. Bayroqni hurmat qilamiz. Matn nima haqida?
+A) Bayroq haqida
+B) Gul haqida
+C) Dengiz haqida
+Javob: A
+
+12. Bizning bayrog'imizda ko'k, oq va yashil ranglar bor. Unda yarim oy va o'n ikki yulduz tasvirlangan. Bayroqni hurmat qilamiz. Bayroqda nechta yulduz bor?
+A) 7 ta
+B) 10 ta
+C) 12 ta
+Javob: C
+
+13. Bizning bayrog'imizda ko'k, oq va yashil ranglar bor. Unda yarim oy va o'n ikki yulduz tasvirlangan. Bayroqni hurmat qilamiz. Bayroqda yulduzlardan tashqari nima tasvirlangan?
+A) Quyosh
+B) Gul
+C) Yarim oy
+Javob: C
+
+14. Bizning bayrog'imizda ko'k, oq va yashil ranglar bor. Unda yarim oy va o'n ikki yulduz tasvirlangan. Bayroqni hurmat qilamiz. Matnda qaysi rang aytilmagan?
+A) Ko'k
+B) Sariq
+C) Yashil
+Javob: B
+
+15. Bizning bayrog'imizda ko'k, oq va yashil ranglar bor. Unda yarim oy va o'n ikki yulduz tasvirlangan. Bayroqni hurmat qilamiz. Bayroqqa qanday munosabatda bo'lamiz?
+A) O'ynaymiz
+B) Yirtamiz
+C) Hurmat qilamiz
+Javob: C

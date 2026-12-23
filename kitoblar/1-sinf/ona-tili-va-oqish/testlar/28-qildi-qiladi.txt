@@ -1,0 +1,92 @@
+Mavzu: 25. Nima qildi? Nima qiladi? Nima qilyapti?
+Bo'lim: Harakat
+
+1. «Yozdi» so'ziga qaysi so'roq beriladi?
+A) Nima qildi?
+B) Nima qilyapti?
+C) Nima qiladi?
+Javob: A
+
+2. «Yozyapti» so'ziga qaysi so'roq beriladi?
+A) Nima qilyapti?
+B) Nima qildi?
+C) Nima qiladi?
+Javob: A
+
+3. «Yozadi» so'ziga qaysi so'roq beriladi?
+A) Nima qildi?
+B) Nima qilyapti?
+C) Nima qiladi?
+Javob: C
+
+4. Kecha bo'lgan ish qaysi?
+A) O'qiyapti
+B) O'qidi
+C) O'qiydi
+Javob: B
+
+5. Ayni hozir bo'layotgan ish qaysi?
+A) O'ynayapti
+B) O'ynadi
+C) O'ynaydi
+Javob: A
+
+6. Ertaga bo'ladigan ish qaysi?
+A) Boradi
+B) Bordi
+C) Boryapti
+Javob: A
+
+7. Gapni tugating: Kecha qor ...
+A) yog'adi
+B) yog'di
+C) yog'yapti
+Javob: B
+
+8. Gapni tugating: Ertaga biz bog'ga ...
+A) bordik
+B) boryapmiz
+C) boramiz
+Javob: C
+
+9. Gapni tugating: Jim! Ukam hozir ...
+A) uxladi
+B) uxlaydi
+C) uxlayapti
+Javob: C
+
+10. «Keldi» so'zi hozir bo'lsa, qanday aytamiz?
+A) Kelyapti
+B) Keldi
+C) Kelgan edi
+Javob: A
+
+11. «Chizyapti» so'zi kecha bo'lsa, qanday aytamiz?
+A) Chizdi
+B) Chizadi
+C) Chizyapti
+Javob: A
+
+12. Qaysi qatorda hammasi harakat?
+A) Keldi, stol, yozdi
+B) Keldi, yozdi, kuldi
+C) Qizil, katta, keldi
+Javob: B
+
+13. Gapda harakatni bildirgan so'z qaysi? Sardor suv ichdi.
+A) suv
+B) ichdi
+C) Sardor
+Javob: B
+
+14. Gapda harakatni bildirgan so'z qaysi? Qushlar baland uchadi.
+A) uchadi
+B) Qushlar
+C) baland
+Javob: A
+
+15. Gapda nechta harakat bor? Bola yugurdi va sakradi.
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: B

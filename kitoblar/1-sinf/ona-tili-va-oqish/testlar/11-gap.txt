@@ -1,5 +1,5 @@
-Mavzu: 11. Gap
-Bo'lim: Gap va matn
+Mavzu: 3. Gap
+Bo'lim: Nutq va gap
 
 1. Gap nimadan tuziladi?
 A) Raqamlardan

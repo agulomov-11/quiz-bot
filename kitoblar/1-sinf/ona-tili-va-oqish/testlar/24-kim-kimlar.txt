@@ -1,0 +1,92 @@
+Mavzu: 19. Kim? Kimlar?
+Bo'lim: Shaxs va narsa
+
+1. Bitta odamga qaysi so'roq beriladi?
+A) Kimlar?
+B) Nima?
+C) Kim?
+Javob: C
+
+2. Ko'p odamga qaysi so'roq beriladi?
+A) Kimlar?
+B) Kim?
+C) Nimalar?
+Javob: A
+
+3. «Bolalar» so'ziga qaysi so'roq beriladi?
+A) Kim?
+B) Nimalar?
+C) Kimlar?
+Javob: C
+
+4. «Oshpaz» so'ziga qaysi so'roq beriladi?
+A) Nima?
+B) Kim?
+C) Kimlar?
+Javob: B
+
+5. «O'quvchilar» so'ziga qaysi so'roq beriladi?
+A) Kimlar?
+B) Nima?
+C) Kim?
+Javob: A
+
+6. Bittasi «shifokor», ko'pi qanday bo'ladi?
+A) Shifokorlar
+B) Shifokorim
+C) Shifoxona
+Javob: A
+
+7. Qaysi so'z ko'p odamni bildiradi?
+A) Qiz
+B) Qizlar
+C) Gullar
+Javob: B
+
+8. Qaysi so'z shaxsni bildiradi?
+A) Dala
+B) Traktor
+C) Dehqon
+Javob: C
+
+9. Yer haydaydi, don ekadi. Bu kim?
+A) Dehqon
+B) Uchuvchi
+C) Tikuvchi
+Javob: A
+
+10. Ko'ylak tikadi. Bu kim?
+A) Tikuvchi
+B) Haydovchi
+C) Shifokor
+Javob: A
+
+11. Samolyotni boshqaradi. Bu kim?
+A) Dehqon
+B) Uchuvchi
+C) Oshpaz
+Javob: B
+
+12. Uylar quradi. Bu kim?
+A) O'qituvchi
+B) Sotuvchi
+C) Quruvchi
+Javob: C
+
+13. Qaysi qatorda faqat shaxslar bor?
+A) Bobo, buvi, amaki
+B) Bobo, kitob, buvi
+C) Uy, eshik, deraza
+Javob: A
+
+14. Qaysi so'z ortiqcha: haydovchi, oshpaz, qozon, quruvchi?
+A) Oshpaz
+B) Haydovchi
+C) Qozon
+Javob: C
+
+15. Gapga mos so'zni toping: Darsda ... bizga harflarni o'rgatadi.
+A) o'qituvchi
+B) daftar
+C) stullar
+Javob: A

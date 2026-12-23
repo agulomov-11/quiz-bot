@@ -1,5 +1,5 @@
-Mavzu: 3. Undosh tovushlar
-Bo'lim: Tovushlar va harflar
+Mavzu: 10. Undosh tovushlar
+Bo'lim: Undosh tovushlar
 
 1. Qaysi biri undosh?
 A) B

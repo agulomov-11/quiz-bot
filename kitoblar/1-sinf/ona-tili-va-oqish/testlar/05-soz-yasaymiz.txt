@@ -1,5 +1,5 @@
-Mavzu: 5. So'z yasaymiz
-Bo'lim: So'z
+Mavzu: 16. So'z yasaymiz
+Bo'lim: Bo'g'in va so'z
 
 1. 🍎 Qaysi harf tushib qolgan? OL_A
 A) N

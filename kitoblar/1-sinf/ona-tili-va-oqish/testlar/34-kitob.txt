@@ -1,0 +1,92 @@
+Mavzu: 34. Kitob — do'stimiz
+Bo'lim: O'qish
+
+1. Madina kitobni juda yaxshi ko'radi. U har kuni kechqurun ertak o'qiydi. Kitoblarini javonda toza saqlaydi. Madina nimani yaxshi ko'radi?
+A) Televizorni
+B) Muzqaymoqni
+C) Kitobni
+Javob: C
+
+2. Madina kitobni juda yaxshi ko'radi. U har kuni kechqurun ertak o'qiydi. Kitoblarini javonda toza saqlaydi. Madina qachon ertak o'qiydi?
+A) Tushda
+B) Ertalab
+C) Kechqurun
+Javob: C
+
+3. Madina kitobni juda yaxshi ko'radi. U har kuni kechqurun ertak o'qiydi. Kitoblarini javonda toza saqlaydi. Kitoblari qayerda turadi?
+A) Yerda
+B) Javonda
+C) Ko'chada
+Javob: B
+
+4. Madina kitobni juda yaxshi ko'radi. U har kuni kechqurun ertak o'qiydi. Kitoblarini javonda toza saqlaydi. Madina kitoblarini qanday saqlaydi?
+A) Yirtib
+B) Bo'yab
+C) Toza
+Javob: C
+
+5. Madina kitobni juda yaxshi ko'radi. U har kuni kechqurun ertak o'qiydi. Kitoblarini javonda toza saqlaydi. Madina har kuni nima o'qiydi?
+A) Ertak
+B) Gazeta
+C) Xat
+Javob: A
+
+6. Tug'ilgan kunida Sanjarga koptok, mashina va kitob sovg'a qilishdi. Kitobda dengiz haqida hikoyalar bor edi. Unga eng ko'p kitob yoqdi. Sanjarga nechta sovg'a berishdi?
+A) 3 ta
+B) 2 ta
+C) 4 ta
+Javob: A
+
+7. Tug'ilgan kunida Sanjarga koptok, mashina va kitob sovg'a qilishdi. Kitobda dengiz haqida hikoyalar bor edi. Unga eng ko'p kitob yoqdi. Sovg'alarni nega berishdi?
+A) Yangi yil edi
+B) Dars tugadi
+C) Tug'ilgan kuni edi
+Javob: C
+
+8. Tug'ilgan kunida Sanjarga koptok, mashina va kitob sovg'a qilishdi. Kitobda dengiz haqida hikoyalar bor edi. Unga eng ko'p kitob yoqdi. Kitob nima haqida edi?
+A) Mashina haqida
+B) Dengiz haqida
+C) Bozor haqida
+Javob: B
+
+9. Tug'ilgan kunida Sanjarga koptok, mashina va kitob sovg'a qilishdi. Kitobda dengiz haqida hikoyalar bor edi. Unga eng ko'p kitob yoqdi. Eng ko'p qaysi sovg'a yoqdi?
+A) Kitob
+B) Koptok
+C) Mashina
+Javob: A
+
+10. Tug'ilgan kunida Sanjarga koptok, mashina va kitob sovg'a qilishdi. Kitobda dengiz haqida hikoyalar bor edi. Unga eng ko'p kitob yoqdi. Qaysi sovg'a matnda aytilmagan?
+A) Koptok
+B) Velosiped
+C) Kitob
+Javob: B
+
+11. Kutubxonada kitoblar ko'p. U yerda jim o'tiramiz. Kitobni bukmaymiz, unga chizmaymiz. O'qib bo'lgach, qaytarib beramiz. Matn qaysi joy haqida?
+A) Kutubxona haqida
+B) Bozor haqida
+C) Stadion haqida
+Javob: A
+
+12. Kutubxonada kitoblar ko'p. U yerda jim o'tiramiz. Kitobni bukmaymiz, unga chizmaymiz. O'qib bo'lgach, qaytarib beramiz. Kutubxonada qanday o'tiramiz?
+A) Baqirib
+B) Jim
+C) Yugurib
+Javob: B
+
+13. Kutubxonada kitoblar ko'p. U yerda jim o'tiramiz. Kitobni bukmaymiz, unga chizmaymiz. O'qib bo'lgach, qaytarib beramiz. Kitobga nima qilish mumkin emas?
+A) O'qish
+B) Chizish
+C) Ochish
+Javob: B
+
+14. Kutubxonada kitoblar ko'p. U yerda jim o'tiramiz. Kitobni bukmaymiz, unga chizmaymiz. O'qib bo'lgach, qaytarib beramiz. Kitobni o'qib bo'lgach, nima qilamiz?
+A) Tashlaymiz
+B) Yashiramiz
+C) Qaytaramiz
+Javob: C
+
+15. Kutubxonada kitoblar ko'p. U yerda jim o'tiramiz. Kitobni bukmaymiz, unga chizmaymiz. O'qib bo'lgach, qaytarib beramiz. Kutubxonada nima ko'p?
+A) Kitob
+B) O'yinchoq
+C) Meva
+Javob: A

@@ -1,0 +1,91 @@
+Mavzu: 23. Hayvonlarning laqabi
+Bo'lim: Bosh harf
+
+1. Hayvonga atab qo'yilgan nom nima deyiladi?
+A) Familiya
+B) Laqab
+C) Sarlavha
+Javob: B
+
+2. Laqab qanday harf bilan boshlanadi?
+A) Bosh harf bilan
+B) Kichik harf bilan
+C) Farqi yo'q
+Javob: A
+
+3. Qaysi biri itning laqabi bo'la oladi?
+A) Kitob
+B) Toshkent
+C) Olapar
+Javob: C
+
+4. Qaysi biri mushukning laqabi bo'la oladi?
+A) Daftar
+B) Buxoro
+C) Momiq
+Javob: C
+
+5. Qaysi biri otning laqabi bo'la oladi?
+A) Qalam
+B) G'irot
+C) Stol
+Javob: B
+
+6. «it» so'zi gap ichida qanday yoziladi?
+A) Bosh harf bilan
+B) Kichik harf bilan
+C) Doim qizil rangda
+Javob: B
+
+7. Qaysi gap to'g'ri yozilgan?
+A) Itim bo'ynoq juda aqlli.
+B) itim Bo'ynoq juda aqlli.
+C) Itim Bo'ynoq juda aqlli.
+Javob: C
+
+8. Mosh mushukning laqabi. Qaysi gap to'g'ri yozilgan?
+A) Mosh sut ichdi.
+B) mosh sut ichdi.
+Javob: A
+
+9. «Mening itim Qoplon.» Laqab qaysi?
+A) itim
+B) Mening
+C) Qoplon
+Javob: C
+
+10. «Lolaning mushugi Oqoy.» Laqab qaysi?
+A) Lolaning
+B) Oqoy
+C) mushugi
+Javob: B
+
+11. «Lolaning mushugi Oqoy.» Qizning ismi nima?
+A) Lola
+B) Oqoy
+C) Mushuk
+Javob: A
+
+12. Qaysi so'z laqab emas?
+A) sigir
+B) Targ'il
+C) Olapar
+Javob: A
+
+13. Qora itga qaysi laqab mos?
+A) Oqoy
+B) Sariqvoy
+C) Qoravoy
+Javob: C
+
+14. Qaysi qatorda hammasi bosh harf bilan yoziladi?
+A) Ism, laqab, shahar nomi
+B) Daraxt, gul, meva
+C) Rang, son, harakat
+Javob: A
+
+15. Gapga mos so'zni toping: Echkimizning laqabi ... edi.
+A) oqila
+B) Oqila
+C) oqIla
+Javob: B

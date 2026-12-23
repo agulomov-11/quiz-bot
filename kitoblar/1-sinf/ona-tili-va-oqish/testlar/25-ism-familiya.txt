@@ -1,0 +1,89 @@
+Mavzu: 21. Ism va familiya
+Bo'lim: Bosh harf
+
+1. Ism va familiya qanday harf bilan boshlanadi?
+A) Kichik harf bilan
+B) Bosh harf bilan
+C) Raqam bilan
+Javob: B
+
+2. Qaysi so'z ism?
+A) Maktab
+B) Mashina
+C) Malika
+Javob: C
+
+3. Bulardan qaysi biri ism emas?
+A) Sardor
+B) Zuhra
+C) Daryo
+Javob: C
+
+4. Qaysi ism to'g'ri yozilgan?
+A) Bobur
+B) bobur
+C) boBur
+Javob: A
+
+5. Qaysi qator to'g'ri yozilgan?
+A) zuhra Karimova
+B) Zuhra Karimova
+C) Zuhra karimova
+Javob: B
+
+6. Familiya qaysi? Jasur Rahimov
+A) Jasur
+B) Rahimov
+Javob: B
+
+7. Ism qaysi? Nodira Aliyeva
+A) Nodira
+B) Aliyeva
+Javob: A
+
+8. Qaysi gap to'g'ri yozilgan?
+A) Bizga anvar keldi.
+B) bizga Anvar keldi.
+C) Bizga Anvar keldi.
+Javob: C
+
+9. Gapda qaysi so'z xato yozilgan? Kecha lola kitob oldi. (Lola qizning ismi)
+A) kitob
+B) Kecha
+C) lola
+Javob: C
+
+10. Gapda nechta ism bor? Ali va Vali o'ynadi.
+A) 2 ta
+B) 1 ta
+C) 3 ta
+Javob: A
+
+11. Qaysi qatorda hammasi ism?
+A) Dilnoza, qalam, Aziz
+B) Kitob, Aziz, gul
+C) Dilnoza, Aziz, Umid
+Javob: C
+
+12. «Gul» va «Gulnora»: qaysi biri qizning ismi?
+A) gul
+B) Gulnora
+Javob: B
+
+13. Yangi do'stdan nimani so'raymiz?
+A) Ismingiz nima?
+B) Bu nechta?
+C) Soat necha?
+Javob: A
+
+14. Daftar muqovasiga nima yozamiz?
+A) Ism va familiyamizni
+B) Uy vazifasini
+C) Ertak
+Javob: A
+
+15. Gapga mos so'zni toping: Mening do'stim ... yaxshi o'qiydi.
+A) rustam
+B) Rustam
+C) rusTam
+Javob: B

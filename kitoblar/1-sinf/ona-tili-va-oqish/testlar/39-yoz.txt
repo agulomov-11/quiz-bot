@@ -1,0 +1,92 @@
+Mavzu: 39. Yoz
+Bo'lim: O'qish
+
+1. Yoz keldi. Kunlar issiq. Maktabda ta'til boshlandi. Jasur qishloqqa, bobosinikiga bordi. Qaysi fasl keldi?
+A) Yoz
+B) Qish
+C) Kuz
+Javob: A
+
+2. Yoz keldi. Kunlar issiq. Maktabda ta'til boshlandi. Jasur qishloqqa, bobosinikiga bordi. Kunlar qanday?
+A) Sovuq
+B) Qorli
+C) Issiq
+Javob: C
+
+3. Yoz keldi. Kunlar issiq. Maktabda ta'til boshlandi. Jasur qishloqqa, bobosinikiga bordi. Maktabda nima boshlandi?
+A) Imtihon
+B) Ta'til
+C) Dars
+Javob: B
+
+4. Yoz keldi. Kunlar issiq. Maktabda ta'til boshlandi. Jasur qishloqqa, bobosinikiga bordi. Jasur qayerga bordi?
+A) Qishloqqa
+B) Dengizga
+C) Tog'ga
+Javob: A
+
+5. Yoz keldi. Kunlar issiq. Maktabda ta'til boshlandi. Jasur qishloqqa, bobosinikiga bordi. Jasur kimnikiga bordi?
+A) Bobosinikiga
+B) Do'stinikiga
+C) Ustozinikiga
+Javob: A
+
+6. Bobosining bog'ida o'rik, shaftoli va uzum pishdi. Jasur bir savat o'rik terdi. Uni qo'shnilarga ham ulashdi. Bog'da nima pishdi?
+A) Nonlar
+B) Mevalar
+C) Sabzilar
+Javob: B
+
+7. Bobosining bog'ida o'rik, shaftoli va uzum pishdi. Jasur bir savat o'rik terdi. Uni qo'shnilarga ham ulashdi. Jasur nima terdi?
+A) Uzum
+B) O'rik
+C) Olma
+Javob: B
+
+8. Bobosining bog'ida o'rik, shaftoli va uzum pishdi. Jasur bir savat o'rik terdi. Uni qo'shnilarga ham ulashdi. Jasur nechta savat meva terdi?
+A) Ikkita
+B) Uchta
+C) Bitta
+Javob: C
+
+9. Bobosining bog'ida o'rik, shaftoli va uzum pishdi. Jasur bir savat o'rik terdi. Uni qo'shnilarga ham ulashdi. O'rikni kimlarga ulashdi?
+A) Askarlarga
+B) Qo'shnilarga
+C) Shifokorlarga
+Javob: B
+
+10. Bobosining bog'ida o'rik, shaftoli va uzum pishdi. Jasur bir savat o'rik terdi. Uni qo'shnilarga ham ulashdi. Qaysi meva matnda aytilmagan?
+A) Banan
+B) Shaftoli
+C) Uzum
+Javob: A
+
+11. Yozda ko'p suv ichamiz. Quyoshda bosh kiyim kiyamiz. Suvga faqat kattalar bilan tushamiz. Shunda yoz quvnoq o'tadi. Yozda nima ko'p ichamiz?
+A) Suv
+B) Qahva
+C) Hech narsa
+Javob: A
+
+12. Yozda ko'p suv ichamiz. Quyoshda bosh kiyim kiyamiz. Suvga faqat kattalar bilan tushamiz. Shunda yoz quvnoq o'tadi. Quyoshda nima kiyamiz?
+A) Etik
+B) Qo'lqop
+C) Bosh kiyim
+Javob: C
+
+13. Yozda ko'p suv ichamiz. Quyoshda bosh kiyim kiyamiz. Suvga faqat kattalar bilan tushamiz. Shunda yoz quvnoq o'tadi. Suvga kim bilan tushamiz?
+A) Kattalar bilan
+B) Yolg'iz
+C) Begona odam bilan
+Javob: A
+
+14. Yozda ko'p suv ichamiz. Quyoshda bosh kiyim kiyamiz. Suvga faqat kattalar bilan tushamiz. Shunda yoz quvnoq o'tadi. Qoidalarga amal qilsak, yoz qanday o'tadi?
+A) Zerikarli
+B) Quvnoq
+C) Xavfli
+Javob: B
+
+15. Yozda ko'p suv ichamiz. Quyoshda bosh kiyim kiyamiz. Suvga faqat kattalar bilan tushamiz. Shunda yoz quvnoq o'tadi. Matnga qaysi sarlavha mos?
+A) Qorbobo
+B) Yozda ehtiyot bo'lamiz
+C) Kutubxonada
+Javob: B

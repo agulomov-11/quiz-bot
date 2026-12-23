@@ -1,5 +1,5 @@
-Mavzu: 1. Tovush va harf
-Bo'lim: Tovushlar va harflar
+Mavzu: 4. Tovush va harf
+Bo'lim: Tovush va harf
 
 1. Nimani eshitamiz va aytamiz?
 A) Harfni

@@ -1,0 +1,92 @@
+Mavzu: 11. X va H harflari
+Bo'lim: Undosh tovushlar
+
+1. Qaysi so'z to'g'ri yozilgan? 🐓
+A) Xo'roz
+B) Ho'roz
+C) Qo'roz
+Javob: A
+
+2. Qaysi so'z to'g'ri yozilgan? 🌳
+A) Daraht
+B) Daraxt
+C) Daraqt
+Javob: B
+
+3. Qaysi harf kerak? BA_OR (gullar ochiladigan fasl)
+A) X
+B) Q
+C) H
+Javob: C
+
+4. Qaysi harf kerak? _AFTA (7 kun)
+A) X
+B) H
+C) K
+Javob: B
+
+5. Qaysi harf kerak? _AT (pochtada yuboriladi)
+A) X
+B) H
+C) Q
+Javob: A
+
+6. Qaysi harf kerak? _OLA (onaning singlisi)
+A) H
+B) K
+C) X
+Javob: C
+
+7. Qaysi harf kerak? SHA_AR (Toshkent, Buxoro)
+A) X
+B) Q
+C) H
+Javob: C
+
+8. Qaysi harf kerak? PA_TA (oppoq, dalada o'sadi)
+A) H
+B) X
+C) K
+Javob: B
+
+9. Qaysi so'z X bilan yoziladi?
+A) Xona
+B) Havo
+C) Hisob
+Javob: A
+
+10. Qaysi so'z H bilan yoziladi?
+A) Hovli
+B) Xabar
+C) Xalq
+Javob: A
+
+11. Qaysi qatorda hammasi to'g'ri yozilgan?
+A) Xamma, hona
+B) Hamma, hona
+C) Hamma, xona
+Javob: C
+
+12. Qaysi so'zda xato bor?
+A) Hayvon
+B) Hurmo
+C) Xalq
+Javob: B
+
+13. Quvonch, omad degani. Qaysi biri to'g'ri yozilgan?
+A) Baxt
+B) Baht
+C) Bagt
+Javob: A
+
+14. X va H qanday tovushlarni bildiradi?
+A) Unli
+B) Undosh
+C) Hech qanday
+Javob: B
+
+15. Gapga mos so'zni toping: Bugun ... ochiq.
+A) xavo
+B) havo
+C) hovo
+Javob: B

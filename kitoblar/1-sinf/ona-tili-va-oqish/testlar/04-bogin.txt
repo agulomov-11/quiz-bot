@@ -1,5 +1,5 @@
-Mavzu: 4. Bo'g'in
-Bo'lim: So'z
+Mavzu: 15. Bo'g'in
+Bo'lim: Bo'g'in va so'z
 
 1. So'zda nechta unli bo'lsa, nechta bo'g'in bo'ladi?
 A) Bitta kam

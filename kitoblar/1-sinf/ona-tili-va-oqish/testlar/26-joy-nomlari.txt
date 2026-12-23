@@ -1,0 +1,91 @@
+Mavzu: 22. Joy nomlari
+Bo'lim: Bosh harf
+
+1. Shahar va qishloq nomlari qanday yoziladi?
+A) Kichik harf bilan
+B) Bosh harf bilan
+C) Faqat qizil rangda
+Javob: B
+
+2. Poytaxtimiz qaysi shahar?
+A) Toshkent
+B) Xiva
+C) Buxoro
+Javob: A
+
+3. Vatanimiz nomi nima?
+A) Toshkent
+B) Samarqand
+C) O'zbekiston
+Javob: C
+
+4. Qaysi so'z joy nomi?
+A) Anvar
+B) Anor
+C) Andijon
+Javob: C
+
+5. Qaysi so'z shahar nomi emas?
+A) Namangan
+B) Dilshod
+C) Farg'ona
+Javob: B
+
+6. Qaysi so'z to'g'ri yozilgan?
+A) buxoro
+B) Buxoro
+C) Buhoro
+Javob: B
+
+7. Shahar nomini to'g'ri yozing
+A) farg'ona
+B) Fargona
+C) Farg'ona
+Javob: C
+
+8. Qaysi gap to'g'ri yozilgan?
+A) Buvim Xivada yashaydi.
+B) Buvim xivada yashaydi.
+C) buvim Xivada yashaydi.
+Javob: A
+
+9. Daryo nomlari qanday yoziladi?
+A) Kichik harf bilan
+B) Raqam bilan
+C) Bosh harf bilan
+Javob: C
+
+10. Qaysi biri daryo nomi?
+A) Amudaryo
+B) Navoiy
+C) Olma
+Javob: A
+
+11. Qaysi qatorda hammasi joy nomi?
+A) Xiva, Navoiy, Termiz
+B) Xiva, qalam, Navoiy
+C) Aziz, Xiva, non
+Javob: A
+
+12. Gapda qaysi so'z joy nomi? Biz Samarqandga bordik.
+A) Biz
+B) Samarqandga
+C) bordik
+Javob: B
+
+13. Ko'cha nomlari qanday yoziladi?
+A) Kichik harf bilan
+B) Bosh harf bilan
+C) Yozilmaydi
+Javob: B
+
+14. «shahar» va «Qarshi»: qaysi biri shaharning o'z nomi?
+A) Qarshi
+B) shahar
+Javob: A
+
+15. Gapga mos so'zni toping: Registon ... shahrida joylashgan.
+A) Samarqand
+B) samarqand
+C) Termiz
+Javob: A

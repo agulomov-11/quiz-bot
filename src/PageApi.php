@@ -207,7 +207,7 @@ class PageApi
         return null;
     }
 
-    /** Testlarga bo'limini qo'shadi va bo'limlar tartibida joylaydi (matematikada raqami bo'yicha: 1 va 2-sinf papkasi aralash) */
+    /** Testlarga bo'limini qo'shadi va bo'limlar tartibida joylaydi (matematika va ona tilida raqami bo'yicha) */
     private function arrange(array $tests): array
     {
         $index = $this->library->index();
@@ -216,7 +216,7 @@ class PageApi
             $info      = $index[$t['source'] ?? ''] ?? null;
             $subject   = self::subjectOf($t);
             $t['part'] = $info['part'] ?? null;
-            $keys[]    = [(int) $t['class_id'], $info === null ? 0 : 1, $info === null ? '' : $subject, $subject === 'matematika' ? $info['no'] ?? 0 : 0, $i];
+            $keys[]    = [(int) $t['class_id'], $info === null ? 0 : 1, $info === null ? '' : $subject, in_array($subject, ['matematika', 'ona-tili-va-oqish'], true) ? $info['no'] ?? 0 : 0, $i];
         }
         unset($t);
         array_multisort($keys, $tests);

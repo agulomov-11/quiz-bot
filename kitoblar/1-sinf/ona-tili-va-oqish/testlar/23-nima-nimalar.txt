@@ -1,0 +1,92 @@
+Mavzu: 18. Nima? Nimalar?
+Bo'lim: Shaxs va narsa
+
+1. Bitta narsaga qaysi so'roq beriladi?
+A) Nima?
+B) Nimalar?
+C) Kimlar?
+Javob: A
+
+2. Ko'p narsaga qaysi so'roq beriladi?
+A) Nima?
+B) Nimalar?
+C) Kim?
+Javob: B
+
+3. «Gullar» so'ziga qaysi so'roq beriladi?
+A) Nima?
+B) Kimlar?
+C) Nimalar?
+Javob: C
+
+4. «Qalam» so'ziga qaysi so'roq beriladi?
+A) Nima?
+B) Nimalar?
+C) Kim?
+Javob: A
+
+5. Bittasi «kitob», ko'pi qanday bo'ladi?
+A) Kitobcha
+B) Kitobim
+C) Kitoblar
+Javob: C
+
+6. Bittasi «daraxt», ko'pi qanday bo'ladi?
+A) Daraxtlar
+B) Daraxtzor
+C) Daraxtim
+Javob: A
+
+7. Ko'pi «olmalar», bittasi qanday bo'ladi?
+A) Olmazor
+B) Olmali
+C) Olma
+Javob: C
+
+8. Ko'plikni bildirish uchun so'zga nima qo'shamiz?
+A) -cha
+B) -lar
+C) -im
+Javob: B
+
+9. Qaysi so'z ko'p narsani bildiradi?
+A) Mashinalar
+B) Mashina
+C) Mashinam
+Javob: A
+
+10. Qaysi so'z bitta narsani bildiradi?
+A) Stollar
+B) Daftarlar
+C) Stol
+Javob: C
+
+11. 🍎🍎🍎 Rasmga qaysi so'z mos?
+A) Olmalar
+B) Olma
+C) Olmacha
+Javob: A
+
+12. 🚗 Rasmga qaysi so'z mos?
+A) Mashina
+B) Mashinalar
+C) Mashinalarim
+Javob: A
+
+13. Hayvonlarga qaysi so'roq beriladi?
+A) Kim?
+B) Nima?
+C) Kimlar?
+Javob: B
+
+14. Qaysi qatorda hammasi narsa?
+A) Stol, soat, gul
+B) Ona, soat, gul
+C) Aka, opa, stol
+Javob: A
+
+15. Gapga mos so'zni toping: Osmonda juda ko'p ... porlaydi.
+A) yulduzlar
+B) yulduz
+C) yulduzcha
+Javob: A

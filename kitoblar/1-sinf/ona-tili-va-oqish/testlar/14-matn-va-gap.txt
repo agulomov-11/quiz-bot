@@ -1,0 +1,92 @@
+Mavzu: 2. Matn va gap
+Bo'lim: Nutq va gap
+
+1. Matn nimalardan tuziladi?
+A) Raqamlardan
+B) Gaplardan
+C) Bitta harfdan
+Javob: B
+
+2. Gap nimani bildiradi?
+A) Tugagan fikrni
+B) Bitta tovushni
+C) Rangni
+Javob: A
+
+3. Matnga nima qo'yiladi?
+A) Tartib raqami
+B) Sarlavha
+C) Soat
+Javob: B
+
+4. Sarlavha nimani bildiradi?
+A) Matn nima haqidaligini
+B) Bet raqamini
+C) Yozuvchining yoshini
+Javob: A
+
+5. Qaysi biri gap?
+A) Qor yog'di.
+B) Oppoq qor
+C) Qor va muz
+Javob: A
+
+6. Bulardan qaysi biri gap emas?
+A) Ali keldi.
+B) Katta uy
+C) Quyosh chiqdi.
+Javob: B
+
+7. Matnda gaplar nechta bo'ladi?
+A) Bitta ham yo'q
+B) Doim ikkita
+C) Bir nechta
+Javob: C
+
+8. Matndagi gaplar qanday bo'ladi?
+A) Bir-biriga bog'langan
+B) Har biri boshqa mavzuda
+C) Faqat so'roq
+Javob: A
+
+9. «Ali kitob oldi. U kitobni o'qidi.» Nechta gap bor?
+A) 1 ta
+B) 2 ta
+C) 3 ta
+Javob: B
+
+10. «Kuz keldi. Barglar sarg'aydi. Kunlar sovidi.» Nechta gap bor?
+A) 2 ta
+B) 4 ta
+C) 3 ta
+Javob: C
+
+11. «Kuz keldi. Barglar sarg'aydi. Kunlar sovidi.» Qaysi sarlavha mos?
+A) Yoz
+B) Mening itim
+C) Kuz
+Javob: C
+
+12. «Mening mushugim bor. U oppoq. U sut ichadi.» Qaysi sarlavha mos?
+A) Maktabim
+B) Mushugim
+C) Bahor
+Javob: B
+
+13. «Lola gulga suv quydi.» Keyin qaysi gap keladi?
+A) Gul ochildi.
+B) Mashina qizil.
+C) Bugun shanba.
+Javob: A
+
+14. Avval nima bo'ldi?
+A) Nihol o'sdi.
+B) Gul ochildi.
+C) Urug' ekdik.
+Javob: C
+
+15. Matndagi har bir gap qanday harf bilan boshlanadi?
+A) Bosh harf bilan
+B) Kichik harf bilan
+C) Raqam bilan
+Javob: A

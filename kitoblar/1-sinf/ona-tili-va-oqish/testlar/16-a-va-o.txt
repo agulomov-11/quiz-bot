@@ -1,0 +1,92 @@
+Mavzu: 7. A va O unlilari
+Bo'lim: Unli tovushlar
+
+1. «Anor» so'zi qaysi unli bilan boshlanadi?
+A) O
+B) U
+C) A
+Javob: C
+
+2. «Olma» so'zi qaysi unli bilan boshlanadi?
+A) A
+B) I
+C) O
+Javob: C
+
+3. Qaysi harf tushib qolgan? 📖 KIT_B
+A) A
+B) O
+C) U
+Javob: B
+
+4. Qaysi harf tushib qolgan? 🌳 D_RAXT
+A) A
+B) O
+C) E
+Javob: A
+
+5. Qaysi harf tushib qolgan? 🌷 L_LA
+A) A
+B) I
+C) O
+Javob: C
+
+6. Qaysi harf tushib qolgan? ✏️ QAL_M
+A) O
+B) U
+C) A
+Javob: C
+
+7. Qaysi so'z to'g'ri yozilgan? 🥕
+A) Sabzi
+B) Sobzi
+C) Sabza
+Javob: A
+
+8. Qaysi so'z to'g'ri yozilgan? 🍞
+A) Non
+B) Nan
+C) Nun
+Javob: A
+
+9. «Bola» so'zida qaysi unlilar bor?
+A) A va I
+B) U va O
+C) O va A
+Javob: C
+
+10. «Bahor» so'zida qaysi unlilar bor?
+A) O va U
+B) A va O
+C) I va A
+Javob: B
+
+11. Qaysi so'zda faqat A unlisi bor?
+A) Kitob
+B) Daftar
+C) Ona
+Javob: B
+
+12. Qaysi so'zda faqat O unlisi bor?
+A) Bobo
+B) Bola
+C) Opa
+Javob: A
+
+13. «Olma» so'zi qaysi unli bilan tugaydi?
+A) O
+B) A
+C) U
+Javob: B
+
+14. «Tosh» so'zida nechta O bor?
+A) 1 ta
+B) 2 ta
+C) Yo'q
+Javob: A
+
+15. «Ona» va «ota» so'zlari qaysi harf bilan farq qiladi?
+A) O va A
+B) A va T
+C) N va T
+Javob: C

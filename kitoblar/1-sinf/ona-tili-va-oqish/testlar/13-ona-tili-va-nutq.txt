@@ -1,0 +1,92 @@
+Mavzu: 1. Ona tili va nutq
+Bo'lim: Nutq va gap
+
+1. Bizning ona tilimiz qaysi?
+A) O'zbek tili
+B) Ingliz tili
+C) Fransuz tili
+Javob: A
+
+2. Nutq nima?
+A) Yugurishimiz
+B) Gapirishimiz va yozishimiz
+C) Uxlashimiz
+Javob: B
+
+3. Gapirganda nutqimiz qanday bo'ladi?
+A) Yozma
+B) Og'zaki
+C) Rasmli
+Javob: B
+
+4. Xat yozganda nutqimiz qanday bo'ladi?
+A) Og'zaki
+B) Ovozli
+C) Yozma
+Javob: C
+
+5. Qaysi biri og'zaki nutq?
+A) Xat yozish
+B) Telefonda gaplashish
+C) Daftarga ko'chirish
+Javob: B
+
+6. Qaysi biri yozma nutq?
+A) Do'stga xat yozish
+B) Ertak aytib berish
+C) Qo'shiq kuylash
+Javob: A
+
+7. Nutqimiz nimalardan tuziladi?
+A) Rasmlardan
+B) Raqamlardan
+C) Gaplardan
+Javob: C
+
+8. Kattalarga qanday murojaat qilamiz?
+A) Sen deb
+B) Baqirib
+C) Siz deb
+Javob: C
+
+9. Yordam so'raganda qaysi so'zni aytamiz?
+A) Xayr
+B) Iltimos
+C) Marhamat
+Javob: B
+
+10. Yordam uchun nima deymiz?
+A) Salom
+B) Kechirasiz
+C) Rahmat
+Javob: C
+
+11. Aybimiz bo'lsa, nima deymiz?
+A) Rahmat
+B) Kechirasiz
+C) Xayr
+Javob: B
+
+12. Xayrlashganda nima deymiz?
+A) Assalomu alaykum
+B) Xayr, sog' bo'ling
+C) Marhamat
+Javob: B
+
+13. Birov gapirayotganda nima qilamiz?
+A) Gapini bo'lamiz
+B) Shovqin qilamiz
+C) Diqqat bilan eshitamiz
+Javob: C
+
+14. Sinfda javob berishdan oldin nima qilamiz?
+A) Qo'l ko'taramiz
+B) Baqiramiz
+C) Chiqib ketamiz
+Javob: A
+
+15. Qaysi so'z odobli so'z?
+A) Yo'qol
+B) Jim bo'l
+C) Marhamat
+Javob: C

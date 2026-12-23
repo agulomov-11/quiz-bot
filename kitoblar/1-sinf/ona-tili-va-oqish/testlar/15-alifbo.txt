@@ -1,0 +1,92 @@
+Mavzu: 5. O'zbek alifbosi
+Bo'lim: Tovush va harf
+
+1. Alifbo nima?
+A) Tartib bilan joylashgan sonlar
+B) Tartib bilan joylashgan harflar
+C) Rasmlar to'plami
+Javob: B
+
+2. Alifbodagi birinchi harf qaysi?
+A) A
+B) B
+C) Z
+Javob: A
+
+3. A harfidan keyin qaysi harf keladi?
+A) D
+B) B
+C) E
+Javob: B
+
+4. B harfidan keyin qaysi harf keladi?
+A) A
+B) D
+C) F
+Javob: B
+
+5. K harfidan keyin qaysi harf keladi?
+A) L
+B) J
+C) P
+Javob: A
+
+6. L harfidan keyin qaysi harf keladi?
+A) M
+B) K
+C) N
+Javob: A
+
+7. N harfidan oldin qaysi harf turadi?
+A) O
+B) P
+C) M
+Javob: C
+
+8. S harfidan oldin qaysi harf turadi?
+A) T
+B) Q
+C) R
+Javob: C
+
+9. Qaysi harf tushib qolgan? A, B, _, E
+A) F
+B) D
+C) G
+Javob: B
+
+10. Qaysi harf tushib qolgan? P, Q, _, S
+A) T
+B) O
+C) R
+Javob: C
+
+11. Qaysi qatorda harflar alifbo tartibida turibdi?
+A) A, B, D
+B) B, A, D
+C) D, B, A
+Javob: A
+
+12. Qaysi qatorda harflar tartib bilan yozilgan?
+A) L, K, M
+B) M, L, K
+C) K, L, M
+Javob: C
+
+13. Alifbo bo'yicha qaysi so'z birinchi turadi?
+A) Behi
+B) Dala
+C) Anor
+Javob: C
+
+14. Alifbo bo'yicha qaysi so'z oxirida turadi?
+A) Kitob
+B) Zebra
+C) Mushuk
+Javob: B
+
+15. Ismlarni alifbo tartibida yozdik. Birinchi kim?
+A) Lola
+B) Bobur
+C) Sardor
+Javob: B
