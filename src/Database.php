@@ -14,7 +14,6 @@
  * attempts: testni bir marta yechish. Savollarning o'sha paytdagi nusxasi saqlanadi,
  *           test keyin o'zgarsa ham eski natija buzilmaydi.
  * drills:   mashqlar: kunlik topshiriq, o'zi tuzgan misollar, xatolar ustida ishlash (PageApi::drill). Savolda f: fani.
- * parents:  haftalik natijani oladigan ota-onalar. sent: oxirgi yuborilgan hafta. parent_codes: bolaning havolasi.
  * jobs:     navbatdagi ishlar (AI test, bolalarga xabar), worker.php bajaradi.
  */
 class Database
@@ -66,10 +65,6 @@ class Database
             );
             CREATE INDEX IF NOT EXISTS drills_user ON drills (user_id, kind);
             CREATE INDEX IF NOT EXISTS drills_class ON drills (class_id, kind);
-            CREATE TABLE IF NOT EXISTS parents (
-                child_id INTEGER NOT NULL, parent_id INTEGER NOT NULL, sent TEXT NOT NULL, PRIMARY KEY (child_id, parent_id)
-            );
-            CREATE TABLE IF NOT EXISTS parent_codes (child_id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE);
             CREATE TABLE IF NOT EXISTS jobs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL,
                 params TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', test_id INTEGER, error TEXT,
@@ -528,59 +523,6 @@ class Database
             }
         }
         return array_reverse(array_values($wrong));
-    }
-
-    // ---------- Ota-onalar ----------
-
-    /** Bolaning ota-onasi uchun havola kodi, har doim bitta */
-    public function parentCode(int $childId): string
-    {
-        $this->run('INSERT OR IGNORE INTO parent_codes (child_id, code) VALUES (?, ?)', [$childId, bin2hex(random_bytes(12))]);
-        return $this->one('SELECT code FROM parent_codes WHERE child_id = ?', [$childId])['code'];
-    }
-
-    /** Ota-onani ulaydi, bolaning ismini qaytaradi. Bitta bolaga ko'pi bilan 4 kishi. @param string $sent shu haftagacha yuborilmaydi */
-    public function addParent(string $code, int $parentId, string $sent): ?string
-    {
-        return $this->locked(function () use ($code, $parentId, $sent) {
-            $child = $this->one('SELECT p.* FROM parent_codes c JOIN players p ON p.user_id = c.child_id WHERE c.code = ?', [$code]);
-            if ($child === null) {
-                return null;
-            }
-            $have = array_column($this->all('SELECT parent_id FROM parents WHERE child_id = ?', [$child['user_id']]), 'parent_id');
-            if (!in_array($parentId, $have, true)) {
-                if (count($have) >= 4) {
-                    return null;
-                }
-                $this->run('INSERT INTO parents (child_id, parent_id, sent) VALUES (?, ?, ?)', [$child['user_id'], $parentId, $sent]);
-            }
-            return $child['name'];
-        });
-    }
-
-    public function parentCount(int $childId): int
-    {
-        return (int) $this->one('SELECT COUNT(*) AS n FROM parents WHERE child_id = ?', [$childId])['n'];
-    }
-
-    public function removeParent(int $parentId): bool
-    {
-        return $this->run('DELETE FROM parents WHERE parent_id = ?', [$parentId])->rowCount() > 0;
-    }
-
-    /** Shu haftaning xabari hali yuborilmagan bittasini oladi va yuborilgan deb belgilaydi: ikki marta bormaydi */
-    public function takeReport(string $sunday): ?array
-    {
-        return $this->locked(function () use ($sunday) {
-            $row = $this->one('
-                SELECT r.child_id, r.parent_id, p.name FROM parents r JOIN players p ON p.user_id = r.child_id
-                WHERE r.sent < ? AND EXISTS (SELECT 1 FROM members m WHERE m.user_id = r.child_id AND m.blocked = 0) LIMIT 1
-            ', [$sunday]);
-            if ($row !== null) {
-                $this->run('UPDATE parents SET sent = ? WHERE child_id = ? AND parent_id = ?', [$sunday, $row['child_id'], $row['parent_id']]);
-            }
-            return $row;
-        });
     }
 
     public function attempt(int $id): ?array

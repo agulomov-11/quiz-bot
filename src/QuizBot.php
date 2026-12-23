@@ -43,19 +43,6 @@ class QuizBot
             return;
         }
 
-        // t.me/bot?start=p...: ota-ona haftalik natijani oladi. Bola yoki o'qituvchi bo'lib qo'shilmaydi
-        if (preg_match('#^/start p([0-9a-f]{24})$#', $text, $x)) {
-            $name = $this->db->addParent($x[1], $id, Report::lastSunday(time()));
-            $this->tg->sendMessage($id, $name === null
-                ? "⚠️ Bu havola ishlamaydi. Yangisini so'rang."
-                : 'Tayyor. <b>' . htmlspecialchars($name) . "</b> ning natijasini har yakshanba kechqurun shu yerga yuboraman.\n\nTo'xtatish: /stop");
-            return;
-        }
-        if ($text === '/stop') {
-            $this->tg->sendMessage($id, $this->db->removeParent($id) ? "Haftalik xabarlar to'xtatildi. Qayta yoqish uchun havolani yana oching." : 'Sizga haftalik xabar yuborilmayapti.');
-            return;
-        }
-
         // t.me/bot?start=o...: bot egasi yuborgan taklif, yangi o'qituvchi qo'shiladi
         if (!$teacher && preg_match('#^/start o([0-9a-f]{24})$#', $text, $x)) {
             if (!$this->db->useInvite($x[1], $id, Questions::text($m['from']['first_name'] ?? '', 40) ?: "O'qituvchi")) {

@@ -37,7 +37,8 @@ GitHub'da Settings → Pages → `main` / `docs` ni yoqing, `config.php` da `pub
 - **Kunlik topshiriq:** har kuni yangi 10 ta savol, sinfda hammaga bir xil: 3 ta yangi misol, qolgani ochiq testlardan. To'g'ri javob ballga qo'shiladi.
 - **Misollar:** ilova o'zi tuzadi (`src/Misol.php`), tugamaydi. 7 ta mavzu, 3 ta daraja. 10 tadan 9 ta to'g'ri bo'lsa daraja oshadi, 5 ta va kam bo'lsa tushadi. Ball bermaydi.
 - **Xatolarim:** bolaning oxirgi javobi xato bo'lgan savollar. To'g'ri yechilgani ro'yxatdan chiqadi. Ball bermaydi.
-- **Ota-onaga haftalik natija:** «Men» yoki o'qituvchida bolaning sahifasidagi havolani ota-ona ochadi, bot har yakshanba 18:00 dan keyin natijani yuboradi. To'xtatish: `/stop`.
+- **Haftalik natija:** bolaning «Men» bo'limida. Ota-ona shu yerdan ko'radi: nechta test, necha kun mashq qilgan, fanlar bo'yicha foiz va takrorlash kerak bo'lgan mavzular.
+
 ## Savollar fayli
 Word (.docx) va TXT:
 ```
@@ -63,7 +64,8 @@ Javobi topilmagan savollar sahifada sariq ramka bilan ko'rinadi, uni bosib belgi
 | `docs/index.html`, `publish.php` | Doimiy manzil: hozirgi sahifani topib ochadi |
 | `src/FileImport.php`, `src/Questions.php` | Fayldan savol ajratish va tekshirish |
 | `src/Misol.php` | Misol tuzadi: mashq va kunlik topshiriq uchun |
-| `worker.php`, `src/AiMaker.php`, `src/Report.php` | AI test, hamma bolaga xabar va ota-onaga haftalik natija, alohida jarayonda |
+| `worker.php`, `src/AiMaker.php` | AI test va hamma bolaga xabar, alohida jarayonda |
+| `src/Report.php` | «Men» bo'limidagi haftalik natija |
 | `src/Database.php` | SQLite (`data/quiz.sqlite`), har kuni nusxasi `data/backup/` da |
 
 Testlar: `php tests/run.php` (haqiqiy bot, baza va AI hisobiga tegmaydi).

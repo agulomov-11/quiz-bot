@@ -138,6 +138,7 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .pickfan { display: flex; align-items: center; gap: 12px; }
 .pickfan label { flex: 1; margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); }
+.seg.two { grid-template-columns: 1fr 1fr; margin: 12px 0 4px; }
 .seg button { min-height: 44px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--muted); font-weight: 600; font-size: 15px; }
 .seg [aria-pressed="true"] { background: var(--go-bg); color: var(--go-ink); }
 .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; margin-bottom: 14px; }
@@ -785,8 +786,8 @@ function aiPage() {
 // ---------- Men ----------
 
 const LEVELS = [[0, 'Boshlovchi'], [50, 'Izlanuvchi'], [150, 'Zukko'], [300, "Bilag'on"], [500, 'Daho'], [1000, 'Olim'], [2000, 'Akademik']];
-function mePage() { return home.role === 'teacher' ? teacherMe() : open(async () => { home = await call('load'); return childMe; }, to('Asosiy', goHome)); }
-function childMe() {
+function mePage() { return home.role === 'teacher' ? teacherMe() : open(async () => { home = await call('load'); const { weeks } = await call('week'); return () => childMe(weeks); }, to('Asosiy', goHome)); }
+function childMe(weeks) {
   const p = home.points, at = LEVELS.filter(l => l[0] <= p).length - 1, next = LEVELS[at + 1], from = LEVELS[at][0];
   const gold = home.tests.filter(t => t.stars === 3).length;
   // Har qatorda bitta nishon: olgani va keyingisigacha qancha qolgani
@@ -800,17 +801,28 @@ function childMe() {
     three([[p, 'ball'], [home.solved, 'yechilgan test'], [(home.percent || 0) + '%', "to'g'ri javob"]]),
     el('div', { class: 'card' }, el('b', {}, 'Darajang: ' + LEVELS[at][1]), el('div', { class: 'muted' }, next ? `${next[1]} darajasiga yana ${next[0] - p} ball` : 'Eng yuqori daraja! 👑'),
       el('div', { class: 'meter' }, el('i', { style: `width:${next ? 100 * (p - from) / (next[0] - from) : 100}%` }))),
+    weekCard(weeks),
     el('div', { class: 'card' }, el('p', {}, el('b', {}, 'Nishonlar '), el('span', { class: 'muted' }, `${badges.filter(b => b.on).length} / ${badges.length}`)),
       el('div', { class: 'badges' }, badges.map(b => el('div', { class: b.on ? '' : 'off' }, el('b', { 'aria-hidden': 'true' }, b.e), b.text, b.goal ? [el('div', { class: 'meter' }, el('i', { style: `width:${100 * b.n / b.goal}%` })), el('small', {}, `${b.n} / ${b.goal}`)] : null)))),
-    home.parents !== null && parentButton(home.name, home.parents, {}), btn("✏️ Ismni o'zgartirish", nameForm));
+    btn("✏️ Ismni o'zgartirish", nameForm));
 }
-/** Ota-ona havolasi: ochgan odamga bot har yakshanba shu bolaning natijasini yuboradi */
-function parentButton(name, count, who) {
-  const b = btn(count ? `Ota-onaga haftalik natija (${count} kishi oladi)` : 'Ota-onaga haftalik natija', () => act(b, async () => {
-    const { code } = await call('parent', who);
-    share(`${name}: haftalik natijani olish uchun havolani oching. Uni faqat ota-onaga yuboring.`, 'p' + code);
-  }));
-  return b;
+/** Haftalik natija: ota-ona bolasi qanday ishlayotganini shu yerdan ko'radi */
+function weekCard(weeks) {
+  const box = el('div', { class: 'card' }), short = d => d.slice(8, 10) + '.' + d.slice(5, 7);
+  const draw = n => {
+    const w = weeks[n], top = Math.max(1, ...w.days);
+    box.replaceChildren(el('div', { class: 'row' }, el('b', {}, 'Haftalik natija'), el('span', { class: 'muted' }, `${short(w.from)} – ${short(w.to)}`)),
+      el('div', { class: 'seg two' }, ['Bu hafta', "O'tgan hafta"].map((text, i) => el('button', { 'aria-pressed': String(i === n), onclick: () => draw(i) }, text))),
+      ...(w.active ? [
+        el('div', { class: 'three' }, [[w.tests, 'test'], [`${w.active} / 7`, 'kun mashq'], [w.percent + '%', "to'g'ri javob"]].map(([a, b]) => el('div', {}, el('b', {}, String(a)), el('span', {}, b)))),
+        el('div', { class: 'week' }, w.days.map((d, i) => el('div', { class: d ? '' : 'none' }, d ? String(d) : '', el('i', { style: `height:${Math.round(70 * d / top)}px` }), ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'][i]))),
+        w.drills > 0 && el('p', { class: 'muted', style: 'margin:12px 0 0' }, `Bundan tashqari ${w.drills} marta misol va xatolar ustida ishladi.`),
+        ...w.subjects.map(s => el('div', { style: 'margin-top:14px;--c:' + LOOK[s.id][0] }, el('div', { class: 'row' }, el('span', {}, subjectName(s.id)), el('b', {}, s.percent + '%')), el('div', { class: 'meter' }, el('i', { style: `width:${s.percent}%` })))),
+        w.weak.length > 0 && el('div', { style: 'margin-top:18px' }, el('b', {}, 'Takrorlash kerak'), w.weak.map(x => el('div', { class: 'row', style: 'gap:12px;margin-top:6px' }, el('span', {}, plain(x.title)), el('span', { class: 'muted', style: 'flex:none' }, `${x.total} tadan ${x.score}`)))),
+      ].filter(Boolean) : [el('p', { class: 'muted', style: 'margin:0' }, n ? "O'tgan hafta mashq qilinmagan." : 'Bu hafta hali mashq qilinmadi. Kunlik topshiriqdan boshlasa bo\'ladi.')]));
+  };
+  draw(0);
+  return box;
 }
 function teacherMe() {
   const name = tgUser.first_name || 'Ustoz';
@@ -1028,7 +1040,7 @@ const openResults = t => open(async () => {
 }, to('Test', () => testMenu(t)));
 
 const openChild = (id, onBack) => open(async () => {
-  const { child, attempts, year, parents } = await call('child', { class: home.class.id, child: id });
+  const { child, attempts, year } = await call('child', { class: home.class.id, child: id });
   return () => {
     const block = btn(child.blocked ? "Ro'yxatga qaytarish" : "Ro'yxatdan chiqarish", () => ask(child.blocked ? `${child.name} qaytarilsinmi?` : `${child.name} endi testlarga kira olmaydi. Chiqarilsinmi?`,
       () => act(block, async () => { home = await call('block', { class: home.class.id, child: id, on: !child.blocked }); teacherStats(); })), child.blocked ? '' : 'danger');
@@ -1046,7 +1058,7 @@ const openChild = (id, onBack) => open(async () => {
           row.setAttribute('aria-expanded', String(!box.hidden));
         }) }, el('span', {}, el('b', {}, plain(a.title)), el('small', {}, when(a.at))), el('span', { class: 'end' }, `${a.score}/${a.total}`));
         return el('div', {}, row, box);
-      }) : [el('div', { class: 'card' }, el('p', {}, 'Hali test yechmagan.'))]), parents !== null && parentButton(child.name, parents, { class: home.class.id, child: id }), block);
+      }) : [el('div', { class: 'card' }, el('p', {}, 'Hali test yechmagan.'))]), block);
   };
 }, onBack);
 

@@ -1,65 +1,50 @@
 <?php
 
-/** Ota-onaga haftalik xabar: yakshanba 18:00 dan keyin. Faqat havolani o'zi ochgan ota-onaga boradi (parents jadvali). */
+/** Bolaning bir haftalik natijasi («Men» bo'limi): ota-ona telefonda shu yerdan ko'radi */
 class Report
 {
     /**
-     * Hozir yuborilishi kerak bo'lgan hafta (yakshanba sanasi), vaqti bo'lmasa null.
-     * Kompyuter yakshanba o'chiq bo'lsa, ikki kun ichida kunduzi yuboriladi.
+     * @param array $done testlar va kunlik topshiriqlar, eskisidan yangisiga (Database::history)
+     * @param array $drills hamma mashqlar (Database::drills)
+     * @param string $monday haftaning birinchi kuni
      */
-    public static function due(int $now): ?string
+    public static function week(array $done, array $drills, string $monday): array
     {
-        $sunday = self::lastSunday($now);
-        $hour   = (int) date('G', $now);
-        return $now - strtotime("{$sunday} 18:00") <= 2 * 86400 && $hour >= 8 && $hour < 21 ? $sunday : null;
-    }
+        $end     = date('Y-m-d', strtotime("{$monday} +7 day"));
+        $in      = fn(array $a) => $a['finished_at'] !== null && $a['finished_at'] >= $monday && $a['finished_at'] < $end;
+        $done    = array_values(array_filter($done, $in));
+        $extra   = array_filter($drills, fn($d) => $d['kind'] !== 'kunlik' && $in($d)); // kunlik topshiriq $done da bor
+        $percent = fn(array $list) => $list === [] ? null : (int) round(100 * array_sum(array_column($list, 'score')) / max(1, array_sum(array_column($list, 'total'))));
 
-    /** Soat 18:00 dan o'tgan oxirgi yakshanba */
-    public static function lastSunday(int $now): string
-    {
-        $day = strtotime('-' . (date('N', $now) % 7) . ' day', $now);
-        return date('Y-m-d', date('N', $now) === '7' && (int) date('G', $now) < 18 ? strtotime('-7 day', $now) : $day);
-    }
-
-    /**
-     * @param array $done bolaning hamma natijalari, eskisidan yangisiga (Database::history)
-     * @param string $sunday haftaning oxirgi kuni
-     */
-    public static function text(string $name, array $done, string $sunday): string
-    {
-        $from = date('Y-m-d', strtotime("{$sunday} -6 day"));
-        $to   = date('Y-m-d', strtotime("{$sunday} +1 day"));
-        $week = array_values(array_filter($done, fn($a) => $a['finished_at'] >= $from && $a['finished_at'] < $to));
-        $head = '<b>' . htmlspecialchars($name) . '</b>: haftalik natija (' . date('d.m', strtotime($from)) . '–' . date('d.m', strtotime($sunday)) . ')';
-        if ($week === []) {
-            return "{$head}\n\nBu hafta test yechilmadi. Kuniga 10 daqiqa ham yetadi: kunlik topshiriqdan boshlasangiz bo'ladi.";
+        $days = [];
+        for ($i = 0; $i < 7; $i++) {
+            $days[date('Y-m-d', strtotime("{$monday} +{$i} day"))] = 0;
         }
-        $percent = fn(array $list) => (int) round(100 * array_sum(array_column($list, 'score')) / max(1, array_sum(array_column($list, 'total'))));
-        $days    = count(array_unique(array_map(fn($a) => substr($a['finished_at'], 0, 10), $week)));
-        $lines   = [$head, '', 'Yechilgan testlar: <b>' . count($week) . '</b>', "Mashq qilgan kunlari: <b>{$days} / 7</b>", "To'g'ri javoblar: <b>{$percent($week)}%</b>"];
+        foreach ([...$done, ...$extra] as $a) {
+            $days[substr($a['finished_at'], 0, 10)]++;
+        }
 
         $by = $last = [];
-        foreach ($week as $a) {
+        foreach ($done as $a) {
             if (is_int($a['test_id'])) { // kunlik topshiriqda fanlar aralash
-                $by[PageApi::SUBJECTS[$a['subject'] ?? ''] ?? PageApi::SUBJECTS['boshlangich']][] = $a;
+                $by[isset(PageApi::SUBJECTS[$a['subject'] ?? '']) ? $a['subject'] : 'boshlangich'][] = $a;
                 $last[$a['test_id']] = $a;
             }
         }
-        if ($by !== []) {
-            $lines[] = "\nFanlar bo'yicha:";
-            foreach ($by as $subject => $list) {
-                $lines[] = "• {$subject}: {$percent($list)}%";
-            }
-        }
-        // Oxirgi urinishi ham 60% dan past testlar
+        // Oxirgi urinishi ham 60% dan past testlar, eng qiyini oldinda
         $weak = array_filter($last, fn($a) => $a['score'] < $a['total'] * 0.6);
         usort($weak, fn($a, $b) => $a['score'] / $a['total'] <=> $b['score'] / $b['total']);
-        if ($weak !== []) {
-            $lines[] = "\nTakrorlash kerak:";
-            foreach (array_slice($weak, 0, 3) as $a) {
-                $lines[] = '• ' . htmlspecialchars(preg_replace('/^\d+\.\s*/', '', $a['title'])) . " ({$a['score']}/{$a['total']})";
-            }
-        }
-        return implode("\n", $lines) . "\n\nXabarni to'xtatish: /stop";
+
+        return [
+            'from'     => $monday,
+            'to'       => date('Y-m-d', strtotime("{$monday} +6 day")),
+            'tests'    => count($done),
+            'drills'   => count($extra),
+            'percent'  => $percent([...$done, ...$extra]),
+            'active'   => count(array_filter($days)),
+            'days'     => array_values($days),
+            'subjects' => array_map(fn($s, $list) => ['id' => $s, 'tests' => count($list), 'percent' => $percent($list)], array_keys($by), $by),
+            'weak'     => array_map(fn($a) => ['title' => $a['title'], 'score' => (int) $a['score'], 'total' => (int) $a['total']], array_slice($weak, 0, 3)),
+        ];
     }
 }

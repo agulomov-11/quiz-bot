@@ -504,26 +504,15 @@ check('misollar: daraja oshadi, savollar yangi, ball bermaydi', $gm['level'] ===
 check('o\'qituvchi: kunlik ball bolaning kartasida', $do3(900, 'child', ['class' => $c3['id'], 'child' => 1])['year']['points'] === 7 && $do3(900, 'child', ['class' => $c3['id'], 'child' => 1])['attempts'] === []);
 check('eng uzun ketma-ketlik', PageApi::bestStreak(array_map(fn($d) => ['finished_at' => "{$d} 10:00:00"], ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-03', '2026-12-20'])) === 3 && PageApi::bestStreak([]) === 0);
 
-// ---------- Ota-onaga haftalik xabar ----------
-$at = fn(string $x) => strtotime($x);
-check('hisobot: vaqti', Report::due($at('2026-12-27 17:59')) === null && Report::due($at('2026-12-27 18:00')) === '2026-12-27' && Report::due($at('2026-12-28 07:00')) === null && Report::due($at('2026-12-28 09:00')) === '2026-12-27' && Report::due($at('2026-12-30 12:00')) === null, Report::due($at('2026-12-27 18:00')));
-check('ota-ona: bot tayyor bo\'lmaguncha yashirin', $do3(1, 'load')['parents'] === null && !$do3(900, 'parent', ['class' => $c3['id'], 'child' => 1])['ok']);
-file_put_contents("{$tmp}/parents-on.txt", '1');
-$pc = $do3(1, 'parent')['code'];
-check('ota-ona: o\'qituvchi ham shu havolani beradi, begonasi emas', $do3(900, 'parent', ['class' => $c3['id'], 'child' => 1])['code'] === $pc && !$do3(900, 'parent', ['class' => $c3['id'], 'child' => 77])['ok'] && !$do(901, 'parent', ['class' => $A, 'child' => 1])['ok']);
-$tg3  = new class extends Telegram { public array $log = []; public function __construct() {} public function request(string $m, array $p = []): array { $this->log[] = $p['text'] ?? ''; return ['ok' => true]; } };
-$bot3 = new QuizBot($tg3, $db3, $config, $tmp);
-$say3 = function (int $id, string $text) use ($tg3, $bot3) { $bot3->handleUpdate(['message' => ['text' => $text, 'from' => ['id' => $id], 'chat' => ['id' => $id, 'type' => 'private']]]); return end($tg3->log); };
-check('ota-ona: ulanadi, bola bo\'lib qolmaydi', str_contains($say3(50, "/start p{$pc}"), 'Raqam1x') && $db3->memberships(50) === [] && $do3(1, 'load')['parents'] === 1);
-check('ota-ona: soxta havola', str_contains($say3(51, '/start p' . str_repeat('a', 24)), 'ishlamaydi') && $do3(1, 'load')['parents'] === 1);
-$next = date('Y-m-d', strtotime(Report::lastSunday(time()) . ' +7 day'));
-check('hisobot: bir marta', $db3->takeReport(Report::lastSunday(time())) === null && $db3->takeReport($next)['parent_id'] === 50 && $db3->takeReport($next) === null);
-$txt = Report::text('<Ali>', $db3->history(1), $next);
-check('hisobot: matni', str_contains($txt, '&lt;Ali&gt;') && str_contains($txt, '70%') && str_contains($txt, '1 / 7') && str_contains(Report::text('Ali', [], $next), 'test yechilmadi'), $txt);
-$weak = Report::text('Ali', [['test_id' => 5, 'score' => 5, 'total' => 15, 'finished_at' => "{$next} 10:00:00", 'title' => '3. Taqqoslash', 'subject' => 'matematika']], $next);
-check('hisobot: takrorlash kerak', str_contains($weak, "• Taqqoslash (5/15)") && str_contains($weak, 'Matematika: 33%'), $weak);
-check('ota-ona: /stop', str_contains($say3(50, '/stop'), "to'xtatildi") && $do3(1, 'load')['parents'] === 0);
-unset($db3, $api3, $bot3);
+// ---------- Haftalik natija ----------
+$wk = $do3(1, 'week')['weeks'];
+check('hafta: kunlik va mashqlar', count($wk) === 2 && $wk[0]['tests'] === 1 && $wk[0]['drills'] === 2 && $wk[0]['active'] === 1 && $wk[0]['percent'] === 83 && array_sum($wk[0]['days']) === 3 && $wk[1]['active'] === 0 && $wk[1]['percent'] === null, $wk);
+$row = fn($id, $s, $at, $sub) => ['test_id' => $id, 'score' => $s, 'total' => 15, 'finished_at' => $at, 'title' => "{$id}. Test {$id}", 'subject' => $sub];
+$wk  = Report::week([$row(1, 3, '2026-12-20 23:59:59', 'matematika'), $row(5, 5, '2026-12-21 00:00:00', 'matematika'), $row(6, 2, '2026-12-22 10:00:00', 'ingliz-tili'), $row(6, 14, '2026-12-27 23:00:00', 'ingliz-tili'), $row(7, 1, '2026-12-28 00:00:00', null)], [], '2026-12-21');
+check('hafta: chegarasi, fanlar, takrorlash kerak', $wk['tests'] === 3 && $wk['active'] === 3 && $wk['to'] === '2026-12-27' && array_column($wk['subjects'], 'percent', 'id') === ['matematika' => 33, 'ingliz-tili' => 53] && array_column($wk['weak'], 'title') === ['5. Test 5'], $wk);
+check('hafta: ismsiz va begona ko\'rmaydi', $do3(77, 'week')['ok'] === false);
+unset($db3, $api3);
+
 $page = (string) file_get_contents(dirname(__DIR__) . '/page/index.html');
 check('orqaga tugmasi doim bor va qayerga qaytishini aytadi', str_contains($page, "const own = onBack && el('button', { class: 'link back', onclick: goBack }, '← ' + (onBack.label || 'Orqaga'))"));
 check('domen almashganda jim qoladigan Telegram buyruqlari yo\'q', !str_contains($page, 'tg.showConfirm(') && !str_contains($page, 'tg.openTelegramLink('));

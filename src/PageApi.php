@@ -218,8 +218,8 @@ class PageApi
                 return $this->drill($id, (int) $open[0], $in);
             case 'drill_answer':
                 return $this->answer($id, $in, true);
-            case 'parent':
-                return $this->db->player($id) === null ? null : ['code' => $this->db->parentCode($id)];
+            case 'week':
+                return $this->weeks($id);
             case 'stats':
                 return $this->ownStats($id);
             case 'rating':
@@ -260,19 +260,13 @@ class PageApi
         $classes = array_filter($this->db->memberships($id), fn($m) => !$m['blocked']);
         return ['role' => 'child', 'name' => $player['name'], 'points' => $sum['points'], 'username' => $player['username'],
             'solved' => $sum['tests'], 'percent' => $sum['percent'], 'streak' => self::streak($active = [...$done, ...array_filter($drills = $this->db->drills($id), fn($d) => $d['finished_at'] !== null)]), 'best_streak' => self::bestStreak($active),
-            'bot' => $this->botName, 'parents' => $this->parentsReady() ? $this->db->parentCount($id) : null, 'subjects' => self::subjectList(),
+            'subjects' => self::subjectList(),
             'classes' => array_values(array_map(fn($m) => ['id' => (int) $m['class_id'], 'name' => $this->db->classById((int) $m['class_id'])['name']], $classes)), 'tests' => array_map(fn($t) => [
             'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'], 'subject' => self::subjectOf($t), 'part' => $t['part'],
         ], $this->arrange($this->db->openTests($id)))] + $this->drillHome($id, $drills);
     }
 
     // ---------- Mashqlar: kunlik topshiriq, misollar, xatolar ----------
-
-    /** Ota-ona havolasini tushunadigan bot ishga tushganmi (bot.php yoqilganda yozadi) */
-    private function parentsReady(): bool
-    {
-        return $this->botName !== '' && is_file(dirname($this->jobDir) . '/parents-on.txt');
-    }
 
     /** Mavzuning hozirgi darajasi: birinchi marta o'rta, keyin oxirgi natijaga qarab */
     private static function levelOf(array $drills, string $topic): int
@@ -367,6 +361,14 @@ class PageApi
             $add($misol->one('aralash', 2));
         }
         return $rnd->shuffleArray(array_values($out));
+    }
+
+    /** Shu hafta va o'tgan hafta, dushanbadan */
+    private function weeks(int $id): array
+    {
+        $done   = $this->db->history($id);
+        $drills = $this->db->drills($id);
+        return ['weeks' => array_map(fn($ago) => Report::week($done, $drills, date('Y-m-d', strtotime("monday this week -{$ago} week"))), [0, 1])];
     }
 
     /** Bolaning o'z statistikasi */
@@ -527,13 +529,6 @@ class PageApi
                 return $this->rating((int) $this->ownClass($id, $in)['id'], $in, 0);
             case 'child':
                 return $this->childResults($this->ownClass($id, $in), self::int($in, 'child'));
-            case 'parent':
-                $class = $this->ownClass($id, $in);
-                $child = self::int($in, 'child');
-                if (!$this->parentsReady() || !in_array($child, array_column($this->db->children((int) $class['id']), 'user_id'), true)) {
-                    throw new InvalidArgumentException('Bola topilmadi.');
-                }
-                return ['code' => $this->db->parentCode($child)];
             case 'mistakes':
                 return $this->mistakes($id, self::int($in, 'attempt'));
             case 'block':
@@ -683,7 +678,6 @@ class PageApi
         $done = $this->db->finished($userId, null, (int) $class['id']);
         return [
             'year'  => self::points($this->db->history($userId, (int) $class['id'])),
-            'parents' => $this->parentsReady() ? $this->db->parentCount($userId) : null,
             'child' => ['id' => $userId, 'name' => $p['name'], 'username' => $p['username'], 'blocked' => (bool) $p['blocked']],
             'attempts' => array_map(fn($a) => [
                 'id' => (int) $a['id'], 'title' => $a['title'], 'score' => (int) $a['score'], 'total' => (int) $a['total'], 'at' => $a['finished_at'],
