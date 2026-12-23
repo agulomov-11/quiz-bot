@@ -466,10 +466,11 @@ function subjectCards(foot, emptyOpen) {
 }
 /** Asosiy fanlar doim, qolganlari testi bo'lsagina ko'rinadi */
 const shownSubjects = () => home.subjects.filter(s => ['boshlangich', 'matematika', 'ona-tili-va-oqish', 'ingliz-tili'].includes(s.id) || home.tests.some(t => t.subject === s.id));
-/** Testi ko'p fan (matematika) avval bo'limlarini ko'rsatadi: Qo'shish, Ayirish... Bo'limsiz testlar «Boshqa testlar» da */
+/** Bu fanlar avval bo'limlarini ko'rsatadi: Qo'shish, Ayirish... Bo'limsiz testlar «Boshqa testlar» da */
 let openPart = null; // hozir ochiq bo'lim
 const OTHER = 'Boshqa testlar';
-const inParts = list => list.length > 15 && new Set(list.map(t => t.part)).size > 2;
+const PARTED = ['matematika', 'ona-tili-va-oqish'];
+const inParts = list => list.length > 5 && PARTED.includes(list[0].subject) && new Set(list.map(t => t.part)).size > 1;
 function partCards(id, list, foot, done) {
   return [...new Set(list.map(t => t.part || OTHER))].map(p => {
     const own = list.filter(t => (t.part || OTHER) === p);
@@ -477,7 +478,8 @@ function partCards(id, list, foot, done) {
       el('span', {}, el('b', {}, p), el('small', {}, `${own.length} ta test, ${foot(own)}`)), el('span', { class: 'end' }, done(own) ? '✅' : '›'));
   });
 }
-const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', Yakuniy: '🏆' };
+const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', Yakuniy: '🏆',
+  'Tovushlar va harflar': '🔤', "So'z": '💬', 'Gap va matn': '📖' };
 /** Bo'lim ochiq bo'lsa: [ko'rinadigan testlar, orqaga, sarlavha]. Bo'limda test qolmagan bo'lsa, fan sahifasi */
 function partView(id, all) {
   const list = openPart && inParts(all) ? all.filter(t => (t.part || OTHER) === openPart) : [];
