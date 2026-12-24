@@ -6,6 +6,7 @@
  * teachers: o'qituvchilar. Bot egasi (config'dagi admin_id) ham shu yerda. current_class: oxirgi ochgan sinfi.
  * invites:  yangi o'qituvchi uchun bir martalik takliflar.
  * classes:  sinflar. Har biri bitta o'qituvchiniki, bola havola yoki kod orqali kiradi.
+ * viewers:  boshqa o'qituvchining sinfini faqat ko'rish huquqi.
  * members:  qaysi bola qaysi sinfda. blocked = 1: o'qituvchi ro'yxatdan chiqargan.
  * tests:    sinf testlari. Savollar JSON: [{"q": savol, "o": [variantlar], "c": to'g'ri variant raqami yoki null}]
  *           subject: fani (PageApi::SUBJECTS kaliti).
@@ -44,6 +45,7 @@ class Database
                 id INTEGER PRIMARY KEY AUTOINCREMENT, teacher_id INTEGER NOT NULL, name TEXT NOT NULL,
                 code TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS viewers (class_id INTEGER NOT NULL, teacher_id INTEGER NOT NULL, PRIMARY KEY (class_id, teacher_id));
             CREATE TABLE IF NOT EXISTS members (
                 class_id INTEGER NOT NULL, user_id INTEGER NOT NULL, blocked INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (class_id, user_id)
@@ -296,12 +298,28 @@ class Database
         return $this->all('SELECT * FROM classes WHERE teacher_id = ? ORDER BY id', [$teacherId]);
     }
 
+    public function addViewer(int $classId, int $teacherId): void
+    {
+        $this->run('INSERT OR IGNORE INTO viewers (class_id, teacher_id) VALUES (?, ?)', [$classId, $teacherId]);
+    }
+
+    public function removeViewer(int $classId, int $teacherId): void
+    {
+        $this->run('DELETE FROM viewers WHERE class_id = ? AND teacher_id = ?', [$classId, $teacherId]);
+    }
+
+    /** Faqat ko'radigan (boshqa o'qituvchining) sinflari */
+    public function viewedClasses(int $teacherId): array
+    {
+        return $this->all('SELECT c.* FROM classes c JOIN viewers v ON v.class_id = c.id WHERE v.teacher_id = ? AND c.teacher_id <> ? ORDER BY c.id', [$teacherId, $teacherId]);
+    }
+
     public function classById(int $id): ?array
     {
         return $this->one('SELECT * FROM classes WHERE id = ?', [$id]);
     }
 
-    /** Oxirgi ochilgan sinf, bo'lmasa birinchisi */
+    /** O'zining oxirgi ochgan sinfi, bo'lmasa birinchisi. Ko'radigan sinfi kirmaydi: chatdan yuborilgan fayl begona sinfga tushmasin */
     public function currentClass(int $teacherId): array
     {
         return $this->one('

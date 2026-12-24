@@ -7,7 +7,7 @@ Tuzilma va ishga tushirish: `README.md`.
 - Har o'zgarishdan keyin `php tests/run.php` ni ishga tushiring, yangi imkoniyatga tekshiruv qo'shing.
 - `config.php` (token, AI kaliti) va `data/` (bolalar ismi va natijalari) hech qachon GitHub'ga va chatga chiqmaydi.
 - Bola faqat o'z natijasini va o'z sinflarining testlarini ko'radi. Reytingda faqat o'z sinfidagilarning ismi va bali chiqadi (ID va xatolar emas). O'qituvchi faqat o'z sinflarini: yangi amal `PageApi::ownClass()` yoki
-  `ownTest()` dan o'tsin va testdagi "begona o'qituvchi" ro'yxatiga qo'shilsin. AI ga bolalar ma'lumoti yuborilmaydi.
+  `ownTest()` dan (faqat ko'rish bo'lsa, `seeClass()`/`seeTest()` dan) o'tsin va testdagi "begona o'qituvchi" ro'yxatiga qo'shilsin. AI ga bolalar ma'lumoti yuborilmaydi.
 - To'g'ri javob sahifaga bola javob bergandan keyingina yuboriladi (`PageApi::start` da yo'q).
 - Cheklovlar (kunlik AI soni, javobni bir marta yozish) yozuv bilan bitta qulf ichida: `Database::locked()`.
 - Fanlar: `PageApi::SUBJECTS`. Tayyor testning fani papkasidan yoki fayldagi «Fan:» qatoridan olinadi, fayl ko'chirilmaydi.

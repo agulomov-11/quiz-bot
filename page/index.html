@@ -692,19 +692,22 @@ function teacherHome() {
   const kids = home.children.filter(c => !c.blocked).length;
   page('home', null,
     el('div', { class: 'top hello' }, face(tgUser.first_name || 'Ustoz', tgUser.photo_url), el('div', {}, el('h1', {}, 'Salom, ustoz! 👋'), el('p', {}, 'Bugun nimani o\'rgatamiz?')), sun()),
-    el('div', { class: 'hero blue' }, icon('user'), el('h2', {}, home.class.name), el('p', {}, `${kids} bola, sinf kodi: ${home.class.code}`),
-      el('button', { onclick: () => classList() }, 'Sinflar ›'), home.bot && el('button', { onclick: shareClass }, 'Havola')),
-    ...subjectCards(list => list.length ? `${list.filter(t => t.published).length} tasi bolalarga ochiq` : "Test qo'shish", true));
+    el('div', { class: 'hero blue' }, icon('user'), el('h2', {}, home.class.name), el('p', {}, home.class.view ? `${kids} bola, faqat ko'rish` : `${kids} bola, sinf kodi: ${home.class.code}`),
+      el('button', { onclick: () => classList() }, 'Sinflar ›'), canShare() && el('button', { onclick: shareClass }, 'Havola')),
+    ...subjectCards(list => list.length ? `${list.filter(t => t.published).length} tasi bolalarga ochiq` : home.class.view ? "Test yo'q" : "Test qo'shish", true));
 }
+/** Boshqa o'qituvchining sinfi faqat ko'riladi: server ham o'zgartirishga ruxsat bermaydi */
+const canShare = () => home.bot && !home.class.view;
 const shareClass = () => share(home.class.name + ' testlari', 's' + home.class.code);
 
 function teacherSubject(id) {
   const [list, back, name] = partView(id, home.tests.filter(t => t.subject === id));
-  page('home', back, el('h1', {}, name), !openPart && btn('+ Yangi test', () => newTest(id), 'main'), !openPart && btn('📚 Tayyor testlar', () => openLibrary(id)), !openPart && el('div', { style: 'height:16px' }),
+  const edit = !openPart && !home.class.view;
+  page('home', back, el('h1', {}, name), edit && btn('+ Yangi test', () => newTest(id), 'main'), edit && btn('📚 Tayyor testlar', () => openLibrary(id)), edit && el('div', { style: 'height:16px' }),
     ...(!openPart && inParts(list) ? partCards(id, list, own => `${own.filter(t => t.published).length} tasi ochiq`, () => false) : list.length ? list.map((t, i) => el('button', { class: 'item', onclick: () => openTest(t.id) }, el('span', { class: 'num' }, String(i + 1)),
       el('span', {}, el('b', {}, plain(t.title)), el('small', {}, `${t.count} ta savol, ${t.solved} bola yechdi`)),
       el('span', { class: 'tag' + (t.published ? ' on' : '') }, t.published ? 'Ochiq' : 'Yopiq')))
-      : [el('div', { class: 'card' }, el('p', {}, "Hali test yo'q. «Tayyor testlar» dan qo'shing, fayldan yuklang yoki AI tuzib bersin."))]));
+      : [el('div', { class: 'card' }, el('p', {}, home.class.view ? "Hali test yo'q." : "Hali test yo'q. «Tayyor testlar» dan qo'shing, fayldan yuklang yoki AI tuzib bersin."))]));
 }
 
 // ---------- Statistika ----------
@@ -735,7 +738,7 @@ function teacherStats() {
     three([[all.length, 'bola'], [did.length, 'test yechgan'], [(did.length ? Math.round(did.reduce((n, c) => n + c.percent, 0) / did.length) : 0) + '%', "o'rtacha natija"]]),
     home.classes.length > 1 && btn('Boshqa sinf', () => classList(to('Statistika', statsPage))), el('h2', {}, "O'quvchilar"),
     ...(all.length ? all.sort((a, b) => b.points - a.points).map(row) : [el('div', { class: 'card' }, el('p', {}, 'Hali hech kim kirmagan. Sinf havolasini ota-onalar guruhiga yuboring.'))]),
-    home.bot && btn('🔗 Sinf havolasini ulashish', shareClass), out.length > 0 && el('h2', {}, "Ro'yxatdan chiqarilganlar"), ...out.map(row));
+    canShare() && btn('🔗 Sinf havolasini ulashish', shareClass), out.length > 0 && el('h2', {}, "Ro'yxatdan chiqarilganlar"), ...out.map(row));
 }
 
 // ---------- Reyting ----------
@@ -829,7 +832,7 @@ function teacherMe() {
   page('user', null, title('Men'),
     el('div', { class: 'me-page' }, face(name, tgUser.photo_url), el('h1', { style: 'margin:0' }, name), tgUser.username && el('p', { class: 'muted' }, '@' + tgUser.username), el('p', {}, el('span', { class: 'tag' }, "👩‍🏫 O'qituvchi"))),
     three([[home.classes.length, 'sinf'], [home.children.filter(c => !c.blocked).length, 'bola'], [home.tests.length, 'test']]),
-    btn('🏫 Sinflar', () => classList(to('Men', mePage))), home.bot && btn('🔗 Sinf havolasini ulashish', shareClass), home.teachers && btn("👩‍🏫 O'qituvchilar", () => teacherList(to('Men', mePage))));
+    btn('🏫 Sinflar', () => classList(to('Men', mePage))), canShare() && btn('🔗 Sinf havolasini ulashish', shareClass), home.teachers && btn("👩‍🏫 O'qituvchilar", () => teacherList(to('Men', mePage))));
 }
 
 // ---------- Test va sinf boshqaruvi ----------
@@ -862,8 +865,8 @@ function classList(from = to('Asosiy', goHome)) {
   };
   show(from, el('h1', {}, 'Sinflar'),
     ...home.classes.map(c => el('button', { class: 'item', 'aria-current': c.id === home.class.id ? 'true' : null, onclick: () => open(async () => { home = await call('class', { class: c.id }); return () => from.label === 'Statistika' ? teacherStats() : teacherHome(); }, to('Sinflar', () => classList(from))) },
-      el('span', {}, el('b', {}, c.name)), c.id === home.class.id && el('span', { class: 'tag on' }, 'Ochilgan'))),
-    btn(`✏️ «${home.class.name}» nomini o'zgartirish`, () => nameBox("Nomini o'zgartirish", home.class.name, name => call('class_rename', { class: home.class.id, name }))),
+      el('span', {}, el('b', {}, c.name), c.view && el('small', {}, "Faqat ko'rish")), c.id === home.class.id && el('span', { class: 'tag on' }, 'Ochilgan'))),
+    !home.class.view && btn(`✏️ «${home.class.name}» nomini o'zgartirish`, () => nameBox("Nomini o'zgartirish", home.class.name, name => call('class_rename', { class: home.class.id, name }))),
     btn('+ Yangi sinf', () => nameBox('Yangi sinf', '', name => call('class_add', { name }))),
     home.teachers && btn("👩‍🏫 O'qituvchilar", () => teacherList(to('Sinflar', () => classList(from)))));
 }
@@ -871,7 +874,7 @@ function classList(from = to('Asosiy', goHome)) {
 /** Faqat bot egasida */
 function teacherList(from) {
   const invite = btn("+ O'qituvchi taklif qilish", () => act(invite, async () => { const r = await call('invite'); share("Quiz bot: o'qituvchi uchun taklif. Havola 7 kun ishlaydi, faqat bir kishi uchun.", 'o' + r.invite); }), 'main');
-  show(from, el('h1', {}, "O'qituvchilar"), el('p', { class: 'muted' }, "Har o'qituvchi faqat o'z sinflarini ko'radi. Taklif havolasini faqat o'sha odamning o'ziga yuboring."), invite, el('div', { style: 'height:16px' }),
+  show(from, el('h1', {}, "O'qituvchilar"), el('p', { class: 'muted' }, "Har o'qituvchi faqat o'z sinflarini va ruxsat berilgan sinfni ko'radi. Taklif havolasini faqat o'sha odamning o'ziga yuboring."), invite, el('div', { style: 'height:16px' }),
     ...home.teachers.map(t => {
       const b = !t.owner && el('button', { class: 'link' + (t.active ? ' danger' : ''), onclick: () => ask(t.active ? `${t.name} endi test tuza olmaydi va natijalarni ko'rmaydi. To'xtatilsinmi?` : `${t.name} qaytarilsinmi?`,
         () => act(b, async () => { home = await call('teacher_active', { teacher: t.id, on: !t.active }); teacherList(from); })) }, t.active ? "To'xtatish" : 'Qaytarish');
@@ -989,9 +992,9 @@ function testMenu(t, message) {
   show(to(subjectName(t.subject), () => goSubject(t.subject)), el('h1', {}, plain(t.title)), message && note(message, 'good'),
     left > 0 && note(`${left} ta savolning to'g'ri javobi belgilanmagan.`),
     el('p', {}, el('span', { class: 'tag' + (t.published ? ' on' : '') }, t.published ? 'Bolalarga ochiq' : 'Yopiq'), ` ${t.questions.length} ta savol`),
-    toggle, btn('📊 Natijalar', () => openResults(t)), btn('✏️ Savollar', () => editTest(t)),
+    !home.class.view && toggle, btn('📊 Natijalar', () => openResults(t)), !home.class.view && btn('✏️ Savollar', () => editTest(t)),
     left === 0 && t.questions.length > 0 && btn("👀 O'zim yechib ko'raman", () => play(t.id)),
-    t.published && tell, t.published && home.bot && btn('🔗 Havolani ulashish', () => share(t.title, `s${home.class.code}_${t.id}`)), remove);
+    !home.class.view && t.published && tell, t.published && canShare() && btn('🔗 Havolani ulashish', () => share(t.title, `s${home.class.code}_${t.id}`)), !home.class.view && remove);
 }
 
 function editTest(test, message) {
@@ -1058,7 +1061,7 @@ const openChild = (id, onBack) => open(async () => {
           row.setAttribute('aria-expanded', String(!box.hidden));
         }) }, el('span', {}, el('b', {}, plain(a.title)), el('small', {}, when(a.at))), el('span', { class: 'end' }, `${a.score}/${a.total}`));
         return el('div', {}, row, box);
-      }) : [el('div', { class: 'card' }, el('p', {}, 'Hali test yechmagan.'))]), block);
+      }) : [el('div', { class: 'card' }, el('p', {}, 'Hali test yechmagan.'))]), !home.class.view && block);
   };
 }, onBack);
 

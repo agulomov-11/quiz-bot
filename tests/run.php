@@ -513,6 +513,36 @@ check('hafta: chegarasi, fanlar, takrorlash kerak', $wk['tests'] === 3 && $wk['a
 check('hafta: ismsiz va begona ko\'rmaydi', $do3(77, 'week')['ok'] === false);
 unset($db3, $api3);
 
+// ---------- Boshqa sinfni faqat ko'rish ----------
+$dbv = new Database("{$tmp}/viewer.sqlite");
+$apv = new PageApi($dbv, ['admin_id' => '900'] + $config, "{$tmp}/jobs", 'quiz_bot');
+$dov = fn(int $id, string $action, array $in = []) => $apv->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);
+$cv  = $dov(900, 'load')['class'];
+$tv  = $dov(900, 'import', ['class' => $cv['id']] + $doc('V.txt', "1. Meva?\nA) olma\nB) tosh\nJavob: A"))['test']['id'];
+$dov(900, 'publish', ['test' => $tv, 'on' => true]);
+$dov(1, 'join', ['code' => $cv['code']]);
+$dov(1, 'name', ['name' => 'Ali Valiyev']);
+$dov(1, 'answer', ['attempt' => $av = $dov(1, 'start', ['test' => $tv])['attempt'], 'n' => 0, 'option' => 0]);
+foreach ([901, 902] as $x) { $dbv->ensureTeacher($x, 'Ustoz'); }
+$reads = [['class', ['class' => $cv['id']]], ['test', ['test' => $tv]], ['results', ['test' => $tv]], ['rating', ['class' => $cv['id']]], ['child', ['class' => $cv['id'], 'child' => 1]], ['mistakes', ['attempt' => $av]], ['start', ['test' => $tv]]];
+check('ko\'rish: ruxsatsiz yopiq', array_filter($reads, fn($x) => $dov(901, ...$x)['ok']) === []);
+$dbv->addViewer($cv['id'], 901);
+check('ko\'rish: ruxsat bilan ochiq', array_filter($reads, fn($x) => !$dov(901, ...$x)['ok']) === []);
+check('ko\'rish: boshqa o\'qituvchiga baribir yopiq', array_filter($reads, fn($x) => $dov(902, ...$x)['ok']) === []);
+$hv = $dov(901, 'load');
+check('ko\'rish: oxirgi sinf, kodsiz', $hv['class']['id'] === $cv['id'] && $hv['class']['view'] && $hv['class']['code'] === null && count($hv['children']) === 1 && array_column($hv['classes'], 'view') === [false, true] && !$dov(900, 'load')['class']['view'], $hv['class']);
+foreach ([
+    ['save', ['test' => $tv, 'title' => 'x', 'questions' => []]], ['publish', ['test' => $tv, 'on' => false]], ['delete', ['test' => $tv]], ['announce', ['test' => $tv]],
+    ['class_rename', ['class' => $cv['id'], 'name' => 'x']], ['block', ['class' => $cv['id'], 'child' => 1, 'on' => true]], ['library', ['class' => $cv['id']]], ['library_add', ['class' => $cv['id'], 'keys' => $keys]],
+    ['import', ['class' => $cv['id']] + $doc('a.txt', "1. X?\nA) p\nB) q")], ['ai', ['class' => $cv['id'], 'topic' => 'x', 'grade' => 1, 'count' => 5, 'language' => 'uz']],
+] as [$action, $in]) {
+    check("faqat ko'radi: {$action}", !$dov(901, $action, $in)['ok']);
+}
+check('ko\'rish: chatdagi fayl o\'z sinfiga tushadi', $dbv->currentClass(901)['teacher_id'] === 901);
+$dbv->removeViewer($cv['id'], 901);
+check('ko\'rish: ruxsat olinsa yopiladi', array_filter($reads, fn($x) => $dov(901, ...$x)['ok']) === [] && $dov(901, 'load')['class']['id'] !== $cv['id']);
+unset($dbv, $apv);
+
 $page = (string) file_get_contents(dirname(__DIR__) . '/page/index.html');
 check('orqaga tugmasi doim bor va qayerga qaytishini aytadi', str_contains($page, "const own = onBack && el('button', { class: 'link back', onclick: goBack }, '← ' + (onBack.label || 'Orqaga'))"));
 check('domen almashganda jim qoladigan Telegram buyruqlari yo\'q', !str_contains($page, 'tg.showConfirm(') && !str_contains($page, 'tg.openTelegramLink('));

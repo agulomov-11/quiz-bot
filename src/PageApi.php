@@ -5,6 +5,7 @@
  *
  * Bola:       faqat o'zi kirgan sinflarning testlari va o'z natijasi. Reytingda sinfdoshlarining faqat ismi va bali.
  * O'qituvchi: faqat o'z sinflari. Har bir amal ownClass() yoki ownTest() dan o'tadi.
+ *             Ruxsat berilgan boshqa sinfni faqat ko'radi (viewers): seeClass(), seeTest(). O'zgartiradigan amalga bular ishlatilmaydi.
  * Bot egasi:  (config'dagi admin_id) o'qituvchi, yana o'qituvchilarni qo'shadi va to'xtatadi.
  *             Boshqalarning sinfidagi bolalar va natijalarni u ham ko'rmaydi.
  */
@@ -470,17 +471,42 @@ class PageApi
         return $class !== null && (int) $class['teacher_id'] === $id ? $test : throw new InvalidArgumentException('Bu test topilmadi.');
     }
 
+    private function sees(int $id, array $class): bool
+    {
+        return (int) $class['teacher_id'] === $id || in_array($class['id'], array_column($this->db->viewedClasses($id), 'id'), true);
+    }
+
+    private function seeClass(int $id, array $in): array
+    {
+        $class = $this->db->classById(self::int($in, 'class'));
+        return $class !== null && $this->sees($id, $class) ? $class : throw new InvalidArgumentException('Bu sinf topilmadi.');
+    }
+
+    private function seeTest(int $id, array $in): array
+    {
+        $test  = $this->db->test(self::int($in, 'test'));
+        $class = $test === null ? null : $this->db->classById((int) $test['class_id']);
+        return $class !== null && $this->sees($id, $class) ? $test : throw new InvalidArgumentException('Bu test topilmadi.');
+    }
+
+    /** Sahifada oxirgi ochgan sinfi: o'ziniki yoki ko'radigani */
+    private function lastClass(int $id, array $own): array
+    {
+        $last = $this->db->teacher($id)['current_class'];
+        return array_column($this->db->viewedClasses($id), null, 'id')[$last] ?? $own;
+    }
+
     private function teacher(array $user, string $action, array $in): ?array
     {
         $id      = (int) $user['id'];
         $current = self::classFor($this->config, $this->db, $user);
         switch ($action) {
             case 'load':
-                return $this->teacherHome($id, $current);
+                return $this->teacherHome($id, $this->lastClass($id, $current));
             case 'join': // o'qituvchi o'z havolasini bosib ko'rsa, bola bo'lib qo'shilmaydi
-                return $this->teacherHome($id, $current);
+                return $this->teacherHome($id, $this->lastClass($id, $current));
             case 'class':
-                $class = $this->ownClass($id, $in);
+                $class = $this->seeClass($id, $in);
                 $this->db->chooseClass($id, (int) $class['id']);
                 return $this->teacherHome($id, $class);
             case 'class_add':
@@ -504,11 +530,11 @@ class PageApi
                 $this->db->activateTeacher($who, ($in['on'] ?? null) === true);
                 return $this->teacherHome($id, $current);
             case 'start':
-                return $this->start($id, $this->ownTest($id, $in));
+                return $this->start($id, $this->seeTest($id, $in));
             case 'answer':
                 return $this->answer($id, $in);
             case 'test':
-                return ['test' => $this->testView($this->ownTest($id, $in))];
+                return ['test' => $this->testView($this->seeTest($id, $in))];
             case 'save':
                 return $this->saveTest($this->ownTest($id, $in), $in);
             case 'publish':
@@ -524,11 +550,11 @@ class PageApi
                 $this->db->addJob($id, 'announce', ['test' => (int) $test['id']]);
                 return [];
             case 'results':
-                return $this->results($this->ownTest($id, $in));
+                return $this->results($this->seeTest($id, $in));
             case 'rating':
-                return $this->rating((int) $this->ownClass($id, $in)['id'], $in, 0);
+                return $this->rating((int) $this->seeClass($id, $in)['id'], $in, 0);
             case 'child':
-                return $this->childResults($this->ownClass($id, $in), self::int($in, 'child'));
+                return $this->childResults($this->seeClass($id, $in), self::int($in, 'child'));
             case 'mistakes':
                 return $this->mistakes($id, self::int($in, 'attempt'));
             case 'block':
@@ -576,6 +602,7 @@ class PageApi
 
     private function teacherHome(int $id, array $class): array
     {
+        $view     = (int) $class['teacher_id'] !== $id;
         $children = $this->db->children((int) $class['id']);
         $active   = array_column(array_filter($children, fn($p) => !$p['blocked']), 'user_id');
         $byTest   = $byChild = [];
@@ -590,8 +617,8 @@ class PageApi
             'ai'    => ($this->config['ai_key'] ?? '') !== '',
             'bot'   => $this->botName,
             'subjects' => self::subjectList(),
-            'class' => ['id' => (int) $class['id'], 'name' => $class['name'], 'code' => $class['code']],
-            'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name']], $this->db->classes($id)),
+            'class' => ['id' => (int) $class['id'], 'name' => $class['name'], 'code' => $view ? null : $class['code'], 'view' => $view],
+            'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name'], 'view' => (int) $c['teacher_id'] !== $id], [...$this->db->classes($id), ...$this->db->viewedClasses($id)]),
             'tests' => array_map(fn($t) => [
                 'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']),
                 'published' => (bool) $t['published'], 'subject' => self::subjectOf($t), 'part' => $t['part'], 'solved' => count($byTest[$t['id']] ?? []),
@@ -688,7 +715,7 @@ class PageApi
     private function mistakes(int $id, int $attemptId): array
     {
         $a = $this->db->attempt($attemptId) ?? throw new InvalidArgumentException('Natija topilmadi.');
-        $this->ownTest($id, ['test' => (int) $a['test_id']]); // begona sinfning natijasi ko'rinmaydi
+        $this->seeTest($id, ['test' => (int) $a['test_id']]); // begona sinfning natijasi ko'rinmaydi
         $wrong = [];
         foreach ($a['questions'] as $n => $q) {
             if ($a['answers'][$n] !== $q['c']) {
