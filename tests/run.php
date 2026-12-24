@@ -539,6 +539,16 @@ foreach ([
     check("faqat ko'radi: {$action}", !$dov(901, $action, $in)['ok']);
 }
 check('ko\'rish: chatdagi fayl o\'z sinfiga tushadi', $dbv->currentClass(901)['teacher_id'] === 901);
+$dbv->addViewer($cv['id'], 902, true);
+$h2 = $dov(902, 'class', ['class' => $cv['id']]);
+check('teng ustoz: to\'liq ochiq', $h2['ok'] && !$h2['class']['view'] && $h2['class']['code'] === $cv['code'] && array_column($h2['classes'], 'view') === [false, false] && !isset($h2['teachers']) && array_filter($reads, fn($x) => !$dov(902, ...$x)['ok']) === [], $h2['class']);
+$nv = $dov(902, 'import', ['class' => $cv['id']] + $doc('N.txt', "1. X?\nA) p\nB) q\nJavob: A"))['test']['id'];
+check('teng ustoz: o\'zgartiradi', $dov(902, 'publish', ['test' => $nv, 'on' => true])['ok'] && $dov(902, 'block', ['class' => $cv['id'], 'child' => 1, 'on' => true])['ok'] && $dov(902, 'block', ['class' => $cv['id'], 'child' => 1, 'on' => false])['ok']
+    && $dov(902, 'delete', ['test' => $nv])['class']['id'] === $cv['id'] && $dbv->currentClass(902)['id'] === $cv['id'] && $dov(900, 'load')['ok'] && !$dov(902, 'invite')['ok']);
+check('teng ustoz: egasining boshqa sinfi yopiq', !$dov(902, 'class', ['class' => $dov(900, 'class_add', ['name' => 'Boshqa'])['class']['id']])['ok']);
+check('faqat ko\'radigan ustoz baribir o\'zgartira olmaydi', !$dov(901, 'publish', ['test' => $tv, 'on' => false])['ok']);
+$dbv->removeViewer($cv['id'], 902);
+check('teng ustoz: ruxsat olinsa yopiladi', !$dov(902, 'publish', ['test' => $tv, 'on' => false])['ok'] && !$dov(902, 'class', ['class' => $cv['id']])['ok']);
 $dbv->removeViewer($cv['id'], 901);
 check('ko\'rish: ruxsat olinsa yopiladi', array_filter($reads, fn($x) => $dov(901, ...$x)['ok']) === [] && $dov(901, 'load')['class']['id'] !== $cv['id']);
 unset($dbv, $apv);

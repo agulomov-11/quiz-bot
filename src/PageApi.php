@@ -5,7 +5,7 @@
  *
  * Bola:       faqat o'zi kirgan sinflarning testlari va o'z natijasi. Reytingda sinfdoshlarining faqat ismi va bali.
  * O'qituvchi: faqat o'z sinflari. Har bir amal ownClass() yoki ownTest() dan o'tadi.
- *             Ruxsat berilgan boshqa sinfni faqat ko'radi (viewers): seeClass(), seeTest(). O'zgartiradigan amalga bular ishlatilmaydi.
+ *             Boshqa sinfga ruxsat (viewers): edit = 1 bo'lsa o'ziniki kabi boshqaradi, bo'lmasa faqat ko'radi: seeClass(), seeTest(). O'zgartiradigan amalga bular ishlatilmaydi.
  * Bot egasi:  (config'dagi admin_id) o'qituvchi, yana o'qituvchilarni qo'shadi va to'xtatadi.
  *             Boshqalarning sinfidagi bolalar va natijalarni u ham ko'rmaydi.
  */
@@ -458,17 +458,23 @@ class PageApi
 
     // ---------- O'qituvchi ----------
 
+    /** O'z sinfi yoki to'liq boshqarish ruxsati berilgan sinf */
+    private function manages(int $id, array $class): bool
+    {
+        return (int) $class['teacher_id'] === $id || !empty(array_column($this->db->viewedClasses($id), 'edit', 'id')[$class['id']]);
+    }
+
     private function ownClass(int $id, array $in): array
     {
         $class = $this->db->classById(self::int($in, 'class'));
-        return $class !== null && (int) $class['teacher_id'] === $id ? $class : throw new InvalidArgumentException('Bu sinf topilmadi.');
+        return $class !== null && $this->manages($id, $class) ? $class : throw new InvalidArgumentException('Bu sinf topilmadi.');
     }
 
     private function ownTest(int $id, array $in): array
     {
         $test  = $this->db->test(self::int($in, 'test'));
         $class = $test === null ? null : $this->db->classById((int) $test['class_id']);
-        return $class !== null && (int) $class['teacher_id'] === $id ? $test : throw new InvalidArgumentException('Bu test topilmadi.');
+        return $class !== null && $this->manages($id, $class) ? $test : throw new InvalidArgumentException('Bu test topilmadi.');
     }
 
     private function sees(int $id, array $class): bool
@@ -602,7 +608,7 @@ class PageApi
 
     private function teacherHome(int $id, array $class): array
     {
-        $view     = (int) $class['teacher_id'] !== $id;
+        $view     = !$this->manages($id, $class);
         $children = $this->db->children((int) $class['id']);
         $active   = array_column(array_filter($children, fn($p) => !$p['blocked']), 'user_id');
         $byTest   = $byChild = [];
@@ -618,7 +624,7 @@ class PageApi
             'bot'   => $this->botName,
             'subjects' => self::subjectList(),
             'class' => ['id' => (int) $class['id'], 'name' => $class['name'], 'code' => $view ? null : $class['code'], 'view' => $view],
-            'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name'], 'view' => (int) $c['teacher_id'] !== $id], [...$this->db->classes($id), ...$this->db->viewedClasses($id)]),
+            'classes' => array_map(fn($c) => ['id' => (int) $c['id'], 'name' => $c['name'], 'view' => !$this->manages($id, $c)], [...$this->db->classes($id), ...$this->db->viewedClasses($id)]),
             'tests' => array_map(fn($t) => [
                 'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']),
                 'published' => (bool) $t['published'], 'subject' => self::subjectOf($t), 'part' => $t['part'], 'solved' => count($byTest[$t['id']] ?? []),

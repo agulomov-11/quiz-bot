@@ -6,7 +6,7 @@
  * teachers: o'qituvchilar. Bot egasi (config'dagi admin_id) ham shu yerda. current_class: oxirgi ochgan sinfi.
  * invites:  yangi o'qituvchi uchun bir martalik takliflar.
  * classes:  sinflar. Har biri bitta o'qituvchiniki, bola havola yoki kod orqali kiradi.
- * viewers:  boshqa o'qituvchining sinfini faqat ko'rish huquqi.
+ * viewers:  boshqa o'qituvchining sinfiga ruxsat. edit = 1: to'liq boshqaradi, 0: faqat ko'radi.
  * members:  qaysi bola qaysi sinfda. blocked = 1: o'qituvchi ro'yxatdan chiqargan.
  * tests:    sinf testlari. Savollar JSON: [{"q": savol, "o": [variantlar], "c": to'g'ri variant raqami yoki null}]
  *           subject: fani (PageApi::SUBJECTS kaliti).
@@ -45,7 +45,7 @@ class Database
                 id INTEGER PRIMARY KEY AUTOINCREMENT, teacher_id INTEGER NOT NULL, name TEXT NOT NULL,
                 code TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL
             );
-            CREATE TABLE IF NOT EXISTS viewers (class_id INTEGER NOT NULL, teacher_id INTEGER NOT NULL, PRIMARY KEY (class_id, teacher_id));
+            CREATE TABLE IF NOT EXISTS viewers (class_id INTEGER NOT NULL, teacher_id INTEGER NOT NULL, edit INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (class_id, teacher_id));
             CREATE TABLE IF NOT EXISTS members (
                 class_id INTEGER NOT NULL, user_id INTEGER NOT NULL, blocked INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (class_id, user_id)
@@ -82,6 +82,9 @@ class Database
         }
         if (!in_array('subject', array_column($this->all('PRAGMA table_info(tests)'), 'name'), true)) {
             $this->pdo->exec('ALTER TABLE tests ADD COLUMN subject TEXT');
+        }
+        if (!in_array('edit', array_column($this->all('PRAGMA table_info(viewers)'), 'name'), true)) {
+            $this->pdo->exec('ALTER TABLE viewers ADD COLUMN edit INTEGER NOT NULL DEFAULT 0');
         }
         $this->pdo->exec('CREATE INDEX IF NOT EXISTS tests_class ON tests (class_id)');
     }
@@ -298,9 +301,10 @@ class Database
         return $this->all('SELECT * FROM classes WHERE teacher_id = ? ORDER BY id', [$teacherId]);
     }
 
-    public function addViewer(int $classId, int $teacherId): void
+    /** @param bool $edit true: sinf egasi bilan teng boshqaradi */
+    public function addViewer(int $classId, int $teacherId, bool $edit = false): void
     {
-        $this->run('INSERT OR IGNORE INTO viewers (class_id, teacher_id) VALUES (?, ?)', [$classId, $teacherId]);
+        $this->run('INSERT OR REPLACE INTO viewers (class_id, teacher_id, edit) VALUES (?, ?, ?)', [$classId, $teacherId, (int) $edit]);
     }
 
     public function removeViewer(int $classId, int $teacherId): void
@@ -308,10 +312,10 @@ class Database
         $this->run('DELETE FROM viewers WHERE class_id = ? AND teacher_id = ?', [$classId, $teacherId]);
     }
 
-    /** Faqat ko'radigan (boshqa o'qituvchining) sinflari */
+    /** Ruxsat berilgan (boshqa o'qituvchining) sinflari, edit bilan */
     public function viewedClasses(int $teacherId): array
     {
-        return $this->all('SELECT c.* FROM classes c JOIN viewers v ON v.class_id = c.id WHERE v.teacher_id = ? AND c.teacher_id <> ? ORDER BY c.id', [$teacherId, $teacherId]);
+        return $this->all('SELECT c.*, v.edit FROM classes c JOIN viewers v ON v.class_id = c.id WHERE v.teacher_id = ? AND c.teacher_id <> ? ORDER BY c.id', [$teacherId, $teacherId]);
     }
 
     public function classById(int $id): ?array
@@ -319,12 +323,13 @@ class Database
         return $this->one('SELECT * FROM classes WHERE id = ?', [$id]);
     }
 
-    /** O'zining oxirgi ochgan sinfi, bo'lmasa birinchisi. Ko'radigan sinfi kirmaydi: chatdan yuborilgan fayl begona sinfga tushmasin */
+    /** O'zi boshqaradigan oxirgi ochgan sinfi, bo'lmasa o'zining birinchisi. Faqat ko'radigan sinfi kirmaydi: chatdan yuborilgan fayl begona sinfga tushmasin */
     public function currentClass(int $teacherId): array
     {
         return $this->one('
-            SELECT c.* FROM classes c JOIN teachers t ON t.user_id = c.teacher_id
-            WHERE c.teacher_id = ? ORDER BY c.id = t.current_class DESC, c.id LIMIT 1
+            SELECT c.* FROM classes c JOIN teachers t ON t.user_id = ?
+            WHERE c.teacher_id = t.user_id OR c.id IN (SELECT class_id FROM viewers WHERE teacher_id = t.user_id AND edit = 1)
+            ORDER BY c.id = t.current_class DESC, c.teacher_id = t.user_id DESC, c.id LIMIT 1
         ', [$teacherId]) ?? throw new RuntimeException("Sinf yo'q");
     }
 
