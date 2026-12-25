@@ -69,3 +69,11 @@ Javobi topilmagan savollar sahifada sariq ramka bilan ko'rinadi, uni bosib belgi
 | `src/Database.php` | SQLite (`data/quiz.sqlite`), har kuni nusxasi `data/backup/` da |
 
 Testlar: `php tests/run.php` (haqiqiy bot, baza va AI hisobiga tegmaydi).
+
+## Server
+Bot Ubuntu serverda ishlaydi: papkasi `/opt/quiz-bot`, bot `quizbot` xizmati, sahifa Caddy va PHP-FPM orqali (https://95-217-239-52.sslip.io). Yangi server: `deploy/server/setup.sh`, keyin `config.php`, `data/quiz.sqlite` va `page/ovoz/*.mp3` ko'chiriladi.
+
+- Yangilash: `cd /opt/quiz-bot && git pull --ff-only && chgrp -R quizbot . && systemctl restart quizbot`
+- Holati: `systemctl status quizbot`, xatolar: `journalctl -u quizbot -n 50` va `data/api.log`
+- Bazaning kunlik nusxasi: `data/backup/` (oxirgi 14 tasi)
+- Token bitta joyda ishlaydi: server yoniq paytda bot kompyuterda yoqilmasin (`data/serverda.txt` shuni to'sadi).

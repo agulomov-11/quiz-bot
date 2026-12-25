@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://api.github.com https://*.trycloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; connect-src https://95-217-239-52.sslip.io">
 <title>Quiz</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -19,19 +19,14 @@ button { margin-top: 12px; padding: 14px 28px; border: 0; border-radius: 16px; b
 <main><b>🎈</b><span id="text" role="status">Ochilmoqda…</span><br><button id="again" type="button" hidden>Qayta urinish</button></main>
 <script>
 'use strict';
-// Doimiy manzil: BotFather'dagi Mini App shu sahifani ochadi. Bot turgan kompyuterning manzili har yoqilganda
-// o'zgaradi, uni bot "manzil" tarmog'iga yozib turadi (publish.php). Bu yerda u o'qilib, asosiy sahifaga o'tiladi.
+// BotFather'dagi Mini App shu sahifani ochadi, bu yerdan serverdagi asosiy sahifaga o'tiladi.
+const SERVER = 'https://95-217-239-52.sslip.io';
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
   tg.ready(); tg.expand();
   if (tg.isVersionAtLeast('6.1')) { tg.setHeaderColor('#dff1ff'); tg.setBackgroundColor('#dff1ff'); }
 }
 const text = document.getElementById('text'), again = document.getElementById('again');
-const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1];
-const sources = [
-  `https://raw.githubusercontent.com/${owner}/${repo}/manzil/manzil.txt`,          // cheklovsiz, lekin 5 daqiqagacha kechikadi
-  `https://api.github.com/repos/${owner}/${repo}/contents/manzil.txt?ref=manzil`   // yangi, lekin soatiga cheklangan
-];
 
 async function get(url, options = {}) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 8000);
@@ -45,15 +40,9 @@ async function get(url, options = {}) {
 async function start() {
   again.hidden = true;
   text.textContent = 'Ochilmoqda…';
-  let last = '';
-  for (const source of sources) {
-    const url = await get(source, source.includes('api.github') ? { headers: { Accept: 'application/vnd.github.raw+json' } } : {});
-    if (url === last || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) continue;
-    last = url;
-    if ((await get(url + '/health')).includes('"quiz"')) {
-      location.replace(url + '/' + location.search + location.hash); // hash ichida Telegram imzosi bor
-      return;
-    }
+  if ((await get(SERVER + '/health')).includes('"quiz"')) {
+    location.replace(SERVER + '/' + location.search + location.hash); // hash ichida Telegram imzosi bor
+    return;
   }
   text.textContent = "Bot hozir dam olyapti. Birozdan keyin qayta urinib ko'ring.";
   again.hidden = false;
