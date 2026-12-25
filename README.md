@@ -39,6 +39,10 @@ GitHub'da Settings → Pages → `main` / `docs` ni yoqing, `config.php` da `pub
 - **Xatolarim:** bolaning oxirgi javobi xato bo'lgan savollar. To'g'ri yechilgani ro'yxatdan chiqadi. Ball bermaydi.
 - **Haftalik natija:** bolaning «Men» bo'limida. Ota-ona shu yerdan ko'radi: nechta test, necha kun mashq qilgan, fanlar bo'yicha foiz va takrorlash kerak bo'lgan mavzular.
 
+## Haftalik musobaqa va yangilanadigan savollar
+- **Musobaqa:** dushanbadan yakshanbagacha, har sinfda alohida. Har testdan haftadagi eng yaxshi natija va kunlik topshiriq hisoblanadi. Birinchi 3 o'rin va «Eng tirishqoq» (eng ko'p kun, kamida 3 kun) medal oladi, g'oliblar `winners` jadvalida saqlanadi.
+- **Qayta yechish:** birinchi safar testning o'z savollari chiqadi. Keyingi safar misollarning sonlari almashadi (`Misol::like`), qolgan savollar shu bo'limdan, bola ko'rmaganlari oldin (`PageApi::renew`).
+
 ## Savollar fayli
 Word (.docx) va TXT:
 ```

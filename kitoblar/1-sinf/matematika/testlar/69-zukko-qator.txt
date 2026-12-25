@@ -1,0 +1,107 @@
+Mavzu: 74. Qatorni davom ettir
+Bo'lim: Zukko
+
+1. Qatorni davom ettir: 12, 16, 20, 24, 28, □. Keyingi son qaysi?
+A) 33
+B) 32
+C) 31
+D) 42
+Javob: B
+
+2. Qatorni davom ettir: 83, 80, 77, 74, 71, □. Keyingi son qaysi?
+A) 67
+B) 68
+C) 78
+D) 66
+Javob: B
+
+3. Qatorni davom ettir: 9, 10, 12, 15, 19, □. Keyingi son qaysi?
+A) 24
+B) 34
+C) 25
+D) 23
+Javob: A
+
+4. Qatorni davom ettir: 11, 16, 14, 19, 17, □. Keyingi son qaysi?
+A) 15
+B) 21
+C) 22
+D) 32
+Javob: C
+
+5. Qatorni davom ettir: 3, 6, 12, 24, 48, □. Keyingi son qaysi?
+A) 72
+B) 106
+C) 96
+D) 94
+Javob: C
+
+6. Qatorni davom ettir: 10, 16, 22, 28, 34, □. Keyingi son qaysi?
+A) 40
+B) 38
+C) 50
+D) 39
+Javob: A
+
+7. Qatorni davom ettir: 66, 61, 56, 51, 46, □. Keyingi son qaysi?
+A) 42
+B) 51
+C) 40
+D) 41
+Javob: D
+
+8. Qatorni davom ettir: 2, 3, 5, 8, 12, □. Keyingi son qaysi?
+A) 18
+B) 16
+C) 27
+D) 17
+Javob: D
+
+9. Qatorni davom ettir: 17, 23, 20, 26, 23, □. Keyingi son qaysi?
+A) 29
+B) 20
+C) 39
+D) 27
+Javob: A
+
+10. Qatorni davom ettir: 1, 2, 4, 8, 16, □. Keyingi son qaysi?
+A) 24
+B) 32
+C) 42
+D) 30
+Javob: B
+
+11. Qatorni davom ettir: 20, 23, 26, 29, 32, □. Keyingi son qaysi?
+A) 37
+B) 34
+C) 45
+D) 35
+Javob: D
+
+12. Qatorni davom ettir: 65, 62, 59, 56, 53, □. Keyingi son qaysi?
+A) 49
+B) 50
+C) 60
+D) 52
+Javob: B
+
+13. Qatorni davom ettir: 11, 12, 14, 17, 21, □. Keyingi son qaysi?
+A) 26
+B) 36
+C) 27
+D) 25
+Javob: A
+
+14. Qatorni davom ettir: 14, 20, 17, 23, 20, □. Keyingi son qaysi?
+A) 36
+B) 17
+C) 26
+D) 27
+Javob: C
+
+15. Qatorni davom ettir: 2, 4, 8, 16, 32, □. Keyingi son qaysi?
+A) 62
+B) 64
+C) 48
+D) 74
+Javob: B

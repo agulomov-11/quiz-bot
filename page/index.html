@@ -105,8 +105,8 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .pic svg { width: 34px; height: 34px; }
 .pic.sm { width: 46px; height: 46px; border-radius: 50%; } .pic.sm svg { width: 24px; height: 24px; }
 .num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--go-bg); color: var(--go-ink); font-weight: 800; }
-.item > .num:first-child { flex: none; }
-.item > .num + span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item > .num:first-child, .item > .face:first-child { flex: none; }
+.item > .num + span, .item > .face + span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
 /* Mashqlar */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
@@ -138,6 +138,7 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .pickfan { display: flex; align-items: center; gap: 12px; }
 .pickfan label { flex: 1; margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); }
+.badges.medals { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
 .seg.two { grid-template-columns: 1fr 1fr; margin: 12px 0 4px; }
 .seg button { min-height: 44px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--muted); font-weight: 600; font-size: 15px; }
 .seg [aria-pressed="true"] { background: var(--go-bg); color: var(--go-ink); }
@@ -500,7 +501,7 @@ function partCards(id, list, foot, done) {
 }
 const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', 'Shakl va chiziqlar': '📐', Yakuniy: '🏆',
   'Nutq va gap': '💬', 'Tovush va harf': '🔤', 'Unli tovushlar': '🅰️', 'Undosh tovushlar': '🅱️', "Bo'g'in va so'z": '🧩', 'Shaxs va narsa': '👧', 'Bosh harf': '🔠', Harakat: '🏃', Belgi: '🎨', 'Sanoq va tartib': '🥇', "O'qish": '📚',
-  'Hello!': '👋', '1. School': '🏫', '2. Toys': '🧸', '3. Family': '👪', '4. At home': '🏠', '5. My body': '✋', '6. Food': '🍎', '7. Actions': '🤸', '8. Animals': '🦁', 'Qiyin misollar': '⚡' };
+  'Hello!': '👋', '1. School': '🏫', '2. Toys': '🧸', '3. Family': '👪', '4. At home': '🏠', '5. My body': '✋', '6. Food': '🍎', '7. Actions': '🤸', '8. Animals': '🦁', 'Qiyin misollar': '⚡', Zukko: '💡' };
 /** Bo'lim ochiq bo'lsa: [ko'rinadigan testlar, orqaga, sarlavha]. Bo'limda test qolmagan bo'lsa, fan sahifasi */
 function partView(id, all) {
   const list = openPart && inParts(all) ? all.filter(t => (t.part || OTHER) === openPart) : [];
@@ -528,8 +529,24 @@ function childHome() {
       el('span', { class: 'fire', role: 'img', 'aria-label': `Ketma-ket ${home.streak} kun` }, '🔥', String(home.streak)), sun()),
     next ? el('div', { class: 'hero' }, icon('cup'), el('h2', {}, plain(next.title)), el('p', {}, `${subjectName(next.subject)}, ${next.count} ta savol`), el('button', { onclick: () => play(next.id) }, 'Boshlash ›'))
       : el('div', { class: 'hero blue' }, icon('cup'), el('h2', {}, left ? 'Hammasini yechding! 🏆' : "Hozircha test yo'q 🎈"), el('p', {}, left ? 'Endi har kuni yangi topshiriq va cheksiz misollar bor.' : "O'qituvching yangi test ochsa, shu yerda chiqadi."), el('button', { onclick: sumsPage }, 'Misollar ›')),
+    ...contestCards(),
     ...drillCards(),
     ...subjectCards(list => `${list.filter(t => t.stars).length} / ${list.length} yechildi`, false));
+}
+
+/** Haftalik musobaqa: hozirgi o'rni, dushanba va seshanba kuni o'tgan hafta g'oliblari ham */
+const daysLeft = n => n ? `${n} kun qoldi` : 'bugun oxirgi kun';
+const MEDAL = ['💪', '🥇', '🥈', '🥉'];
+const winnerRows = list => list.map(w => el('div', { class: w.me ? 'me' : '' }, el('span', { class: 'place', 'aria-label': w.place ? w.place + "-o'rin" : 'Eng tirishqoq' }, MEDAL[w.place]),
+  el('span', { class: 'who' }, el('b', {}, w.name), w.place === 0 && el('small', {}, 'Eng tirishqoq')), el('b', {}, w.place ? w.points + ' ball' : w.points + ' kun')));
+const winnersCard = (list, name = "O'tgan hafta g'oliblari") => [el('h2', {}, name), el('div', { class: 'card list' }, winnerRows(list))];
+function contestCards() {
+  const c = home.contest, go = () => { rate.class = home.classes.find(x => x.id === c.class); rate.subject = ''; rate.period = 'week'; rating(); };
+  const text = !c.place ? 'Test yech va qatnash' : c.gap ? `${c.points} ball. ${c.next}-o'ringacha ${c.gap} ball` : `${c.points} ball. Birinchisan, bo'sh kelma!`;
+  return [el('h2', {}, 'Haftalik musobaqa'),
+    el('button', { class: 'task', onclick: go }, el('span', { class: 'pic sm', style: '--c:#d97706' }, icon('cup')),
+      el('span', {}, el('b', {}, c.place ? `Sen ${c.place}-o'rindasan` : 'Hali qatnashmading'), el('small', {}, `${text}, ${daysLeft(c.left)}`)), el('span', { class: 'end' }, '›')),
+    ...(c.fresh && c.winners.length ? winnersCard(c.winners) : [])];
 }
 
 /** Har kuni qilinadigan ishlar: kunlik topshiriq, o'zi tuziladigan misollar, xatolar ustida ishlash */
@@ -681,7 +698,7 @@ function finish(g, r) {
     el('div', { class: 'stars', role: 'img', 'aria-label': r.stars + ' yulduz' }, [1, 2, 3].map(i => el('span', {}, i <= r.stars ? '★' : el('i', {}, '★')))),
     el('h1', {}, ['', "Yaxshi urinish! Yana bir bor yechib ko'r 💪", 'Juda yaxshi! 👏', 'Sen zo\'rsan! 🏆'][r.stars]),
     el('p', { class: 'score' }, `${total} tadan ${r.score} ta to'g'ri`)),
-    btn('Boshqa testlar', g.leave, 'main'), btn('Yana yechish 🔄', () => play(g.testId)));
+    btn('Boshqa testlar', g.leave, 'main'), btn(home.role === 'teacher' ? 'Yana yechish' : 'Yangi savollar bilan yechish', () => play(g.testId)));
   if (r.stars > 1) party(r.stars === 3 ? '🏆' : null, 45);
 }
 
@@ -736,10 +753,17 @@ function teacherStats() {
     el('span', { style: 'flex:1;min-width:0' }, el('b', {}, c.name), el('small', {}, c.tests ? `${c.tests} ta test, ${c.percent}% to'g'ri` : 'Hali test yechmagan')), el('span', { class: 'end' }, `🏅 ${c.points}`));
   page('stats', null, title('Statistika', home.class.name),
     three([[all.length, 'bola'], [did.length, 'test yechgan'], [(did.length ? Math.round(did.reduce((n, c) => n + c.percent, 0) / did.length) : 0) + '%', "o'rtacha natija"]]),
-    home.classes.length > 1 && btn('Boshqa sinf', () => classList(to('Statistika', statsPage))), el('h2', {}, "O'quvchilar"),
+    home.classes.length > 1 && btn('Boshqa sinf', () => classList(to('Statistika', statsPage))), btn("🏆 Haftalik g'oliblar", winnersPage), el('h2', {}, "O'quvchilar"),
     ...(all.length ? all.sort((a, b) => b.points - a.points).map(row) : [el('div', { class: 'card' }, el('p', {}, 'Hali hech kim kirmagan. Sinf havolasini ota-onalar guruhiga yuboring.'))]),
     canShare() && btn('🔗 Sinf havolasini ulashish', shareClass), out.length > 0 && el('h2', {}, "Ro'yxatdan chiqarilganlar"), ...out.map(row));
 }
+
+/** O'qituvchiga: har haftaning g'oliblari */
+const winnersPage = () => open(async () => {
+  const { weeks } = await call('winners', { class: home.class.id }), short = d => d.slice(8, 10) + '.' + d.slice(5, 7);
+  return () => show(to('Statistika', statsPage), el('h1', {}, "Haftalik g'oliblar"), el('p', { class: 'muted' }, home.class.name + ". Musobaqa har dushanba yangidan boshlanadi."),
+    ...(weeks.length ? weeks.flatMap(w => winnersCard(w.winners, `${short(w.from)} – ${short(w.to)}`)) : [el('div', { class: 'card' }, el('p', {}, "Birinchi g'oliblar dushanba kuni chiqadi."))]));
+}, to('Statistika', statsPage));
 
 // ---------- Reyting ----------
 
@@ -754,11 +778,11 @@ function rating() {
   const back = home.classes.length > 1 ? to('Sinflar', ratingPage) : null;
   page('cup', null);
   open(async () => {
-    const { rows } = await call('rating', { class: rate.class.id, period: rate.period, ...(rate.subject && { subject: rate.subject }) });
-    return () => ratingTable(rows, back);
+    const { rows, left, winners } = await call('rating', { class: rate.class.id, period: rate.period, ...(rate.subject && { subject: rate.subject }) });
+    return () => ratingTable(rows, back, left, winners);
   }, to('Asosiy', goHome));
 }
-function ratingTable(rows, back) {
+function ratingTable(rows, back, left, winners) {
   const pick = picker('Fanni tanlang', [['', 'Hamma fanlar'], ...shownSubjects().map(s => [s.id, s.name])], rate.subject, v => { rate.subject = v; rating(); }, true);
   const mine = rows.find(r => r.me), metal = ['#eab308', '#94a3b8', '#c2703d'];
   const step = i => rows[i] ? el('div', { class: 'p' + (i + 1) + (rows[i].me ? ' me' : '') }, i === 0 && el('span', { 'aria-hidden': 'true' }, '👑'), Object.assign(face(rows[i].name), {}), el('small', {}, rows[i].name),
@@ -769,10 +793,12 @@ function ratingTable(rows, back) {
     el('div', { class: 'card pickfan' }, pic(rate.subject || 'all', true), el('div', { style: 'flex:1' }, el('span', { class: 'muted' }, 'Fan'), pick)),
     el('div', { class: 'seg' }, [['day', 'Bugun'], ['week', 'Hafta'], ['month', 'Oy'], ['all', 'Umumiy']].map(([id, text]) =>
       el('button', { 'aria-pressed': String(rate.period === id), onclick: () => { rate.period = id; rating(); } }, text))),
+    winners && el('p', { class: 'muted' }, `Haftalik musobaqa: ${daysLeft(left)}. Dushanba kuni hamma yana noldan boshlaydi.`),
     home.role === 'child' && el('div', { class: 'card' }, mine ? el('b', {}, `Sen ${mine.place}-o'rindasan: ${mine.points} ball 🎯`) : 'Bu yerda hali test yechmagansan.'),
     rows.length ? stand : el('div', { class: 'card' }, el('p', {}, "Hozircha hech kim test yechmagan.")),
     rows.length > 3 && el('div', { class: 'card list' }, rows.slice(3).map(r => el('div', { class: r.me ? 'me' : '' }, el('span', { class: 'place' }, String(r.place)), face(r.name),
       el('span', { class: 'who' }, el('b', {}, r.name), el('small', {}, `${r.tests} ta test`)), el('b', {}, String(r.points))))),
+    ...(winners && winners.length ? winnersCard(winners) : []),
     rows.length > 0 && el('p', { class: 'muted' }, "Bitta to'g'ri javob 1 ball. Har testdan eng yaxshi natija olinadi, kunlik topshiriq ham qo'shiladi."));
 }
 
@@ -805,6 +831,8 @@ function childMe(weeks) {
     el('div', { class: 'card' }, el('b', {}, 'Darajang: ' + LEVELS[at][1]), el('div', { class: 'muted' }, next ? `${next[1]} darajasiga yana ${next[0] - p} ball` : 'Eng yuqori daraja! 👑'),
       el('div', { class: 'meter' }, el('i', { style: `width:${next ? 100 * (p - from) / (next[0] - from) : 100}%` }))),
     weekCard(weeks),
+    el('div', { class: 'card' }, el('b', {}, 'Musobaqa medallari'), home.medals.some(n => n) ? el('div', { class: 'badges medals' }, [1, 2, 3, 0].map(i => el('div', { class: home.medals[i] ? '' : 'off' }, el('b', { 'aria-hidden': 'true' }, MEDAL[i]), i ? i + "-o'rin" : 'Tirishqoq', el('small', {}, home.medals[i] + ' ta'))))
+      : el('p', { class: 'muted', style: 'margin:6px 0 0' }, "Haftada birinchi 3 o'ringa chiqsang yoki eng ko'p kun mashq qilsang, medal olasan.")),
     el('div', { class: 'card' }, el('p', {}, el('b', {}, 'Nishonlar '), el('span', { class: 'muted' }, `${badges.filter(b => b.on).length} / ${badges.length}`)),
       el('div', { class: 'badges' }, badges.map(b => el('div', { class: b.on ? '' : 'off' }, el('b', { 'aria-hidden': 'true' }, b.e), b.text, b.goal ? [el('div', { class: 'meter' }, el('i', { style: `width:${100 * b.n / b.goal}%` })), el('small', {}, `${b.n} / ${b.goal}`)] : null)))),
     btn("✏️ Ismni o'zgartirish", nameForm));

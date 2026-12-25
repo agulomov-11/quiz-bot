@@ -1,0 +1,98 @@
+Mavzu: 79. Mantiqiy savollar
+Bo'lim: Zukko
+
+1. Ali Validan baland, Vali Solidan baland. Kim eng past?
+A) Ali
+B) Vali
+C) Soli
+Javob: C
+
+2. Olma nokdan og'ir, nok o'rikdan og'ir. Qaysi biri eng og'ir?
+A) o'rik
+B) nok
+C) olma
+Javob: C
+
+3. Lola Nodiradan katta, Sevara Loladan katta. Kim eng kichik?
+A) Lola
+B) Nodira
+C) Sevara
+Javob: B
+
+4. Poygada quyon tulkidan oldin, toshbaqa tulkidan keyin keldi. Ikkinchi bo'lib qaysi hayvon keldi?
+A) toshbaqa
+B) quyon
+C) tulki
+Javob: C
+
+5. Bugun seshanba. Indinga qaysi kun bo'ladi?
+A) dushanba
+B) payshanba
+C) juma
+D) chorshanba
+Javob: B
+
+6. Kecha juma edi. Ertaga qaysi kun bo'ladi?
+A) juma
+B) yakshanba
+C) dushanba
+D) shanba
+Javob: B
+
+7. Agar indinga dushanba bo'lsa, bugun qaysi kun?
+A) shanba
+B) chorshanba
+C) yakshanba
+D) juma
+Javob: A
+
+8. Qizil sharcha ko'kidan katta, yashili ko'kidan kichik. Qaysi sharcha eng katta?
+A) ko'k
+B) yashil
+C) qizil
+Javob: C
+
+9. Uchta quti bor: birinchisi bo'sh, konfet ikkinchisida emas. Konfet qaysi qutida?
+A) ikkinchi
+B) uchinchi
+C) birinchi
+Javob: B
+
+10. Anvar, Bobur va Karim yonma-yon o'tiribdi. Bobur o'rtada emas, Karim ham o'rtada emas. O'rtada kim?
+A) Anvar
+B) Bobur
+C) Karim
+Javob: A
+
+11. Stolda 4 ta burchak bor. Bitta burchagi arralab tashlansa, nechta burchak bo'ladi?
+A) 5 ta
+B) 1 ta
+C) 4 ta
+D) 3 ta
+Javob: A
+
+12. 1 kg temir og'irmi yoki 1 kg paxtami?
+A) temir
+B) ikkalasi teng
+C) paxta
+Javob: B
+
+13. Shoxda 5 ta qush o'tirgan edi. Mushuk keldi, hammasi uchib ketdi. Shoxda nechta qush qoldi?
+A) bittasi ham qolmadi
+B) 4 ta
+C) 5 ta
+Javob: A
+
+14. Bir oilada 2 ta o'g'il bor, har birining bittadan singlisi bor. Singil ikkalasiga umumiy. Oilada nechta farzand bor?
+A) 4 ta
+B) 5 ta
+C) 3 ta
+D) 2 ta
+Javob: C
+
+15. Ikki ota va ikki o'g'il 3 ta olmani bo'lishdi, har biriga bittadan tegdi. Ular necha kishi edi?
+A) 4 kishi
+B) 6 kishi
+C) 2 kishi
+D) 3 kishi
+Javob: D

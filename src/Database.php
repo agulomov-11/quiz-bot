@@ -15,6 +15,7 @@
  * attempts: testni bir marta yechish. Savollarning o'sha paytdagi nusxasi saqlanadi,
  *           test keyin o'zgarsa ham eski natija buzilmaydi.
  * drills:   mashqlar: kunlik topshiriq, o'zi tuzgan misollar, xatolar ustida ishlash (PageApi::drill). Savolda f: fani.
+ * winners:  haftalik musobaqa g'oliblari. week: dushanba sanasi. place: 1–3-o'rin, 0: eng tirishqoq (points: necha kun mashq qilgani).
  * jobs:     navbatdagi ishlar (AI test, bolalarga xabar), worker.php bajaradi.
  */
 class Database
@@ -67,6 +68,10 @@ class Database
             );
             CREATE INDEX IF NOT EXISTS drills_user ON drills (user_id, kind);
             CREATE INDEX IF NOT EXISTS drills_class ON drills (class_id, kind);
+            CREATE TABLE IF NOT EXISTS winners (
+                class_id INTEGER NOT NULL, week TEXT NOT NULL, user_id INTEGER NOT NULL, place INTEGER NOT NULL, points INTEGER NOT NULL,
+                PRIMARY KEY (class_id, week, user_id, place)
+            );
             CREATE TABLE IF NOT EXISTS jobs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL,
                 params TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', test_id INTEGER, error TEXT,
@@ -417,10 +422,13 @@ class Database
         return ['q' => $q['q'], 'o' => array_map(fn($i) => $q['o'][$i], $order), 'c' => array_search($q['c'], $order, true)] + (isset($q['f']) ? ['f' => $q['f']] : []);
     }
 
-    /** Tugallanmagan urinish bo'lsa o'shani, bo'lmasa variantlari aralashtirilgan yangisini qaytaradi */
-    public function startAttempt(int $userId, array $test): array
+    /**
+     * Tugallanmagan urinish bo'lsa o'shani, bo'lmasa variantlari aralashtirilgan yangisini qaytaradi.
+     * @param ?callable $renew bola bu testni oldin tugatgan bo'lsa, savollarni shu tuzadi: javoblar yodlab olinmasin
+     */
+    public function startAttempt(int $userId, array $test, ?callable $renew = null): array
     {
-        return $this->locked(function () use ($userId, $test) {
+        return $this->locked(function () use ($userId, $test, $renew) {
             $open = $this->one(
                 'SELECT * FROM attempts WHERE user_id = ? AND test_id = ? AND version = ? AND finished_at IS NULL ORDER BY id DESC',
                 [$userId, $test['id'], $test['version']]
@@ -428,7 +436,8 @@ class Database
             if ($open !== null) {
                 return self::decodeAttempt($open);
             }
-            $questions = array_map(self::shuffled(...), $test['questions']);
+            $again = $renew !== null && $this->one('SELECT id FROM attempts WHERE user_id = ? AND test_id = ? AND finished_at IS NOT NULL', [$userId, $test['id']]) !== null;
+            $questions = array_map(self::shuffled(...), $again ? $renew() : $test['questions']);
             $this->run(
                 'INSERT INTO attempts (user_id, test_id, version, questions, total, started_at) VALUES (?, ?, ?, ?, ?, ?)',
                 [$userId, $test['id'], $test['version'], self::json($questions), count($questions), date('Y-m-d H:i:s')]
@@ -470,6 +479,64 @@ class Database
               AND (:u IS NULL OR a.user_id = :u) AND (:t IS NULL OR a.test_id = :t) AND (:c IS NULL OR t.class_id = :c)
             ORDER BY a.id
         ', ['u' => $userId, 't' => $testId, 'c' => $classId]);
+    }
+
+    /** Bola shu testlarda ko'rgan savollar: matni => nechanchi bo'lib ko'rgani (kattasi yangiroq) */
+    public function seen(int $userId, array $testIds): array
+    {
+        $seen = [];
+        $in   = implode(',', array_map(intval(...), $testIds));
+        foreach ($this->all("SELECT questions FROM attempts WHERE user_id = ? AND test_id IN ({$in}) ORDER BY id", [$userId]) as $n => $row) {
+            foreach (json_decode($row['questions'], true) as $q) {
+                $seen[self::questionKey($q)] = $n + 1;
+            }
+        }
+        return $seen;
+    }
+
+    /** Bir xil matnli, lekin variantlari boshqa savollar aralashib ketmasin. Misolda matnning o'zi yetadi. */
+    public static function questionKey(array $q): string
+    {
+        return Misol::parts($q) !== null ? $q['q'] : $q['q'] . '|' . $q['o'][$q['c']];
+    }
+
+    // ---------- Haftalik musobaqa ----------
+
+    public function hasWinners(int $classId, string $week): bool
+    {
+        return $this->one('SELECT 1 AS x FROM winners WHERE class_id = ? AND week = ? LIMIT 1', [$classId, $week]) !== null;
+    }
+
+    /** @param array $rows [[bola, o'rin, ball], ...]. Bir vaqtda ikki so'rov kelsa ham takrorlanmaydi */
+    public function saveWinners(int $classId, string $week, array $rows): void
+    {
+        $this->locked(function () use ($classId, $week, $rows) {
+            foreach ($rows as [$user, $place, $points]) {
+                $this->run('INSERT OR IGNORE INTO winners (class_id, week, user_id, place, points) VALUES (?, ?, ?, ?, ?)', [$classId, $week, $user, $place, $points]);
+            }
+        });
+    }
+
+    /** Sinfdan chiqarilgan bolalarsiz, yangi hafta oldinda */
+    public function winners(int $classId, ?string $week = null): array
+    {
+        return $this->all('
+            SELECT w.week, w.user_id, w.place, w.points, p.name FROM winners w JOIN players p ON p.user_id = w.user_id
+            JOIN members m ON m.class_id = w.class_id AND m.user_id = w.user_id AND m.blocked = 0
+            WHERE w.class_id = :c AND (:w IS NULL OR w.week = :w) ORDER BY w.week DESC, w.place = 0, w.place, p.name COLLATE NOCASE
+        ', ['c' => $classId, 'w' => $week]);
+    }
+
+    /** Bolaning medallari: o'rni => nechta */
+    public function medals(int $userId): array
+    {
+        return array_column($this->all('SELECT place, COUNT(*) AS n FROM winners WHERE user_id = ? GROUP BY place', [$userId]), 'n', 'place');
+    }
+
+    /** Sinfdagi tugagan mashqlar (hamma turi): kim qaysi kuni ishlagan */
+    public function drillDays(int $classId, string $from, string $to): array
+    {
+        return $this->all('SELECT DISTINCT user_id, substr(finished_at, 1, 10) AS day FROM drills WHERE class_id = ? AND finished_at >= ? AND finished_at < ?', [$classId, $from, $to]);
     }
 
     // ---------- Mashqlar ----------

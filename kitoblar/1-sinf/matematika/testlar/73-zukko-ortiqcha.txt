@@ -1,0 +1,107 @@
+Mavzu: 78. Ortiqchasini top
+Bo'lim: Zukko
+
+1. Qaysi son ortiqcha? 10, 20, 30, 35, 40
+A) 20
+B) 35
+C) 10
+D) 40
+Javob: B
+
+2. Qaysi son ortiqcha? 2, 4, 6, 7, 8
+A) 8
+B) 7
+C) 2
+D) 6
+Javob: B
+
+3. Qaysi son ortiqcha? 11, 22, 33, 45, 55
+A) 55
+B) 11
+C) 33
+D) 45
+Javob: D
+
+4. Qaysi son ortiqcha? 5, 15, 25, 32, 45
+A) 32
+B) 25
+C) 45
+D) 5
+Javob: A
+
+5. Qaysi son ortiqcha? 1, 3, 5, 8, 9
+A) 9
+B) 8
+C) 1
+D) 3
+Javob: B
+
+6. Qaysi so'z ortiqcha? uchburchak, kvadrat, doira, olma
+A) kvadrat
+B) uchburchak
+C) doira
+D) olma
+Javob: D
+
+7. Qaysi so'z ortiqcha? dushanba, juma, mart, yakshanba
+A) dushanba
+B) yakshanba
+C) juma
+D) mart
+Javob: D
+
+8. Qaysi so'z ortiqcha? bahor, qish, yoz, tong
+A) tong
+B) qish
+C) yoz
+D) bahor
+Javob: A
+
+9. Qaysi so'z ortiqcha? sigir, qo'y, bo'ri, echki
+A) bo'ri
+B) qo'y
+C) sigir
+D) echki
+Javob: A
+
+10. Qaysi so'z ortiqcha? metr, santimetr, detsimetr, litr
+A) detsimetr
+B) litr
+C) metr
+D) santimetr
+Javob: B
+
+11. Qaysi so'z ortiqcha? laylak, qaldirg'och, kapalak, chumchuq
+A) kapalak
+B) laylak
+C) chumchuq
+D) qaldirg'och
+Javob: A
+
+12. Qaysi so'z ortiqcha? sabzi, piyoz, kartoshka, gilos
+A) sabzi
+B) kartoshka
+C) gilos
+D) piyoz
+Javob: C
+
+13. Qaysi misol ortiqcha? Uchtasining javobi bir xil.
+A) 9 + 4
+B) 15 − 3
+C) 7 + 5
+D) 6 + 6
+Javob: A
+
+14. Qaysi misol ortiqcha? Uchtasining javobi bir xil. Yaxshilab hisobla.
+A) 10 + 9
+B) 25 − 6
+C) 12 + 7
+D) 30 − 12
+Javob: D
+
+15. Qaysi misol ortiqcha? Uchtasining javobi 50.
+A) 20 + 30
+B) 45 + 5
+C) 70 − 20
+D) 25 + 35
+Javob: D

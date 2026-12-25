@@ -180,7 +180,7 @@ foreach ([
 
 $s = $do(1, 'start', ['test' => $t['id']]);
 check('to\'g\'ri javob oldindan yuborilmaydi', array_keys($s['questions'][0]) === ['q', 'o'], $s);
-$right = fn($s, $n) => array_search(['olma', 'qizil'][$n], $s['questions'][$n]['o'], true);
+$right = fn($s, $n) => array_search(array_values(array_intersect($s['questions'][$n]['o'], ['olma', 'qizil']))[0], $s['questions'][$n]['o'], true); // qayta yechganda tartibi boshqa
 check('sakrab javob berib bo\'lmaydi', !$do(1, 'answer', ['attempt' => $s['attempt'], 'n' => 1, 'option' => 0])['ok']);
 check('begona urinish', !$do(2, 'answer', ['attempt' => $s['attempt'], 'n' => 0, 'option' => 0])['ok']);
 $wrong = $right($s, 0) === 0 ? 1 : 0;
@@ -307,7 +307,7 @@ check('fan almashadi, savollar versiyasi oshmaydi', $sv(['subject' => 'matematik
 
 // ---------- Reyting va statistika ----------
 $rt = $do(1, 'rating', ['class' => $A]);
-check('reyting: faqat ism va ball', $rt['ok'] && count($rt['rows']) === 1 && array_keys($rt['rows'][0]) === ['name', 'points', 'tests', 'percent', 'me', 'place'] && $rt['rows'][0]['points'] === 2 && $rt['rows'][0]['me'], $rt);
+check('reyting: faqat ism va ball', $rt['ok'] && count($rt['rows']) === 1 && array_keys($rt['rows'][0]) === ['name', 'points', 'tests', 'percent', 'place', 'me'] && $rt['rows'][0]['points'] === 2 && $rt['rows'][0]['me'], $rt);
 check('reyting: fan bo\'yicha', count($do(1, 'rating', ['class' => $A, 'subject' => 'matematika'])['rows']) === 1 && $do(1, 'rating', ['class' => $A, 'subject' => 'ingliz-tili'])['rows'] === []);
 check('reyting: davrlar', count(array_filter(['day', 'week', 'month', 'all'], fn($p) => count($do(1, 'rating', ['class' => $A, 'period' => $p])['rows'] ?? []) === 1)) === 4 && !$do(1, 'rating', ['class' => $A, 'period' => 'x'])['ok']);
 check('reyting: begona sinf yopiq', !$do(1, 'rating', ['class' => $B])['ok'] && !$do(901, 'rating', ['class' => $A])['ok'] && $do(900, 'rating', ['class' => $A])['ok'] && !$do(77, 'rating', ['class' => $A])['ok']);
@@ -513,6 +513,72 @@ check('hafta: chegarasi, fanlar, takrorlash kerak', $wk['tests'] === 3 && $wk['a
 check('hafta: ismsiz va begona ko\'rmaydi', $do3(77, 'week')['ok'] === false);
 unset($db3, $api3);
 
+// ---------- Qayta yechganda yangi savollar ----------
+$faults = [];
+foreach ($ready as $k => $t) {
+    foreach ($t['questions'] as $q) {
+        $own = Misol::parts($q);
+        $new = $own === null ? null : (new Misol)->like($t['questions'], $q);
+        if ($new === null) { continue; }
+        $n = Misol::parts($new);
+        $same = array_filter(array_map(Misol::parts(...), $t['questions']), fn($p) => $p !== null && $p[1] === $own[1]);
+        if ($n === null || ($n[1] === '+' ? $n[0] + $n[2] : $n[0] - $n[2]) !== $n[3] || $n[3] > max(array_column($same, 3)) || count(array_unique($new['o'])) !== min(4, max(3, count($q['o'])))) { $faults[] = [$k, $new]; }
+    }
+}
+check('yangi misol: to\'g\'ri va mavzudan chiqmaydi', $faults === [], array_slice($faults, 0, 3));
+$dbn = new Database("{$tmp}/renew.sqlite");
+$apn = new PageApi($dbn, ['admin_id' => '900', 'contest_from' => '2000-01-01'] + $config, "{$tmp}/jobs", 'quiz_bot');
+$don = fn(int $id, string $action, array $in = []) => $apn->handle(['id' => $id, 'first_name' => 'T'], ['action' => $action] + $in);
+$cn  = $don(900, 'load')['class'];
+$sql = new PDO("sqlite:{$tmp}/renew.sqlite");
+$dbn->addReady($cn['id'], array_filter($ready, fn($t, $k) => str_contains($k, '1-sinf/matematika/') || str_contains($k, '1-sinf/ona-tili'), ARRAY_FILTER_USE_BOTH));
+foreach ($dbn->tests($cn['id']) as $x) { $dbn->publish((int) $x['id'], true); }
+$do1 = function (int $id, int $test, int $wrong = 0) use ($don, $sql) {
+    $g = $don($id, 'start', ['test' => $test]);
+    foreach (json_decode($sql->query("SELECT questions FROM attempts WHERE id = {$g['attempt']}")->fetchColumn(), true) as $n => $q) { $don($id, 'answer', ['attempt' => $g['attempt'], 'n' => $n, 'option' => $n < $wrong ? ($q['c'] + 1) % count($q['o']) : $q['c']]); }
+    return $g;
+};
+foreach ([1 => 'Ali Bir', 2 => 'Vali Ikki', 3 => 'Lola Uch', 4 => 'Nodir Tort', 5 => 'Sora Besh'] as $id => $name) { $don($id, 'join', ['code' => $cn['code']]); $don($id, 'name', ['name' => $name]); }
+$src = array_column($dbn->tests($cn['id']), null, 'source');
+$faults = [];
+foreach (['1-sinf/matematika/08-qoshish-10', '1-sinf/matematika/61-qiyin-otib-qoshish', '1-sinf/matematika/67-qiyin-masalalar', array_values(array_filter(array_keys($src), fn($k) => str_contains($k, 'ona-tili')))[5]] as $k) {
+    $id = (int) $src[$k]['id'];
+    $a  = array_column($do1(1, $id)['questions'], 'q');
+    $b  = $do1(1, $id)['questions'];
+    $c2 = array_column($do1(1, $id)['questions'], 'q');
+    $orig = array_column($src[$k]['questions'], 'q');
+    sort($orig); $a2 = $a; sort($a2);
+    if ($a2 !== $orig || count($b) !== count($a) || count(array_intersect(array_column($b, 'q'), $a)) > 4 || $c2 === array_column($b, 'q') || isset($b[0]['c'])) { $faults[$k] = array_intersect(array_column($b, 'q'), $a); }
+}
+check('birinchi safar asl test, keyin yangi savollar', $faults === [], $faults);
+$g1 = $don(1, 'start', ['test' => $id]); $g2 = $don(1, 'start', ['test' => $id]);
+check('yarim qolgan urinish almashib ketmaydi', $g1 === $g2);
+$own = $don(900, 'import', ['class' => $cn['id']] + $doc('O.txt', "1. Meva?\nA) olma\nB) tosh\nJavob: A\n2. Rang?\nA) qizil\nB) stol\nJavob: A"))['test']['id'];
+$don(900, 'publish', ['test' => $own, 'on' => true]);
+$do1(1, $own); $q2 = array_column($do1(1, $own)['questions'], 'q'); sort($q2);
+check('o\'qituvchining o\'z testiga begona savol kirmaydi', $q2 === ['Meva?', 'Rang?'], $q2);
+
+// ---------- Haftalik musobaqa ----------
+$sql->exec('DELETE FROM attempts');
+$w1 = date('Y-m-d', strtotime('monday this week -7 day'));
+$tid = fn(int $i) => (int) array_values($src)[$i]['id'];
+$do1(1, $tid(0)); $do1(2, $tid(0)); $do1(3, $tid(0), 5); $do1(4, $tid(0), 9);
+$sql->exec("UPDATE attempts SET finished_at = '{$w1} 10:00:00'");
+foreach ([1, 2, 3] as $i) { $do1(5, $tid($i), 14); $sql->exec("UPDATE attempts SET finished_at = '" . date('Y-m-d', strtotime("{$w1} +{$i} day")) . " 10:00:00' WHERE user_id = 5 AND test_id = " . $tid($i)); }
+$h1 = $don(1, 'load');
+check('musobaqa: g\'oliblar, teng ball bitta o\'rin, tirishqoq', array_map(fn($w) => [$w['name'], $w['place']], $h1['contest']['winners']) === [['Ali Bir', 1], ['Vali Ikki', 1], ['Lola Uch', 3], ['Sora Besh', 0]], $h1['contest']['winners']);
+check('musobaqa: yangi hafta noldan, umumiy ball joyida', $h1['contest']['place'] === null && $h1['contest']['points'] === 0 && $h1['points'] > 0 && $h1['medals'] === [0, 1, 0, 0], $h1['contest']);
+$do1(1, $tid(4), 3); $do1(2, $tid(4));
+$h1 = $don(1, 'load')['contest'];
+check('musobaqa: o\'rin va farq', $h1['place'] === 2 && $h1['next'] === 1 && $h1['gap'] === 3 && $don(2, 'load')['contest']['gap'] === 0, $h1);
+$do1(2, $tid(4)); $rw = $don(1, 'rating', ['class' => $cn['id'], 'period' => 'week']);
+check('musobaqa: bitta test haftada bir marta', $rw['rows'][0]['points'] === count($src[array_keys($src)[4]]['questions']) && count($rw['winners']) === 4 && $rw['left'] === 7 - (int) date('N'));
+check('musobaqa: bola boshqaning ID sini ko\'rmaydi', !str_contains(json_encode([$rw, $h1]), 'user_id') && !isset($rw['rows'][0]['id']) && !isset($don(1, 'rating', ['class' => $cn['id']])['winners']));
+$sql->exec('DELETE FROM attempts WHERE user_id = 1');
+$ws = $don(900, 'winners', ['class' => $cn['id']])['weeks'];
+check('musobaqa: g\'oliblar saqlanib qoladi, bolaga yopiq', count($ws) === 1 && $ws[0]['from'] === $w1 && $ws[0]['winners'][0]['name'] === 'Ali Bir' && !$don(1, 'winners', ['class' => $cn['id']])['ok'], $ws);
+unset($dbn, $apn, $sql);
+
 // ---------- Boshqa sinfni faqat ko'rish ----------
 $dbv = new Database("{$tmp}/viewer.sqlite");
 $apv = new PageApi($dbv, ['admin_id' => '900'] + $config, "{$tmp}/jobs", 'quiz_bot');
@@ -524,7 +590,7 @@ $dov(1, 'join', ['code' => $cv['code']]);
 $dov(1, 'name', ['name' => 'Ali Valiyev']);
 $dov(1, 'answer', ['attempt' => $av = $dov(1, 'start', ['test' => $tv])['attempt'], 'n' => 0, 'option' => 0]);
 foreach ([901, 902] as $x) { $dbv->ensureTeacher($x, 'Ustoz'); }
-$reads = [['class', ['class' => $cv['id']]], ['test', ['test' => $tv]], ['results', ['test' => $tv]], ['rating', ['class' => $cv['id']]], ['child', ['class' => $cv['id'], 'child' => 1]], ['mistakes', ['attempt' => $av]], ['start', ['test' => $tv]]];
+$reads = [['class', ['class' => $cv['id']]], ['test', ['test' => $tv]], ['results', ['test' => $tv]], ['rating', ['class' => $cv['id']]], ['winners', ['class' => $cv['id']]], ['child', ['class' => $cv['id'], 'child' => 1]], ['mistakes', ['attempt' => $av]], ['start', ['test' => $tv]]];
 check('ko\'rish: ruxsatsiz yopiq', array_filter($reads, fn($x) => $dov(901, ...$x)['ok']) === []);
 $dbv->addViewer($cv['id'], 901);
 check('ko\'rish: ruxsat bilan ochiq', array_filter($reads, fn($x) => !$dov(901, ...$x)['ok']) === []);

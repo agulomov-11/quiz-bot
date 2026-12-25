@@ -1,0 +1,107 @@
+Mavzu: 75. Qatorda tushib qolgan son
+Bo'lim: Zukko
+
+1. Qatorda qaysi son tushib qolgan? 17, 20, 23, □, 29, 32
+A) 26
+B) 28
+C) 27
+D) 36
+Javob: A
+
+2. Qatorda qaysi son tushib qolgan? 65, 59, 53, □, 41, 35
+A) 57
+B) 46
+C) 49
+D) 47
+Javob: D
+
+3. Qatorda qaysi son tushib qolgan? 7, 8, 10, 13, □, 22
+A) 17
+B) 18
+C) 15
+D) 27
+Javob: A
+
+4. Qatorda qaysi son tushib qolgan? 6, □, 9, 15, 12, 18
+A) 22
+B) 12
+C) 13
+D) 11
+Javob: B
+
+5. Qatorda qaysi son tushib qolgan? 3, 6, □, 24, 48, 96
+A) 12
+B) 13
+C) 22
+D) 11
+Javob: A
+
+6. Qatorda qaysi son tushib qolgan? 18, 23, □, 33, 38, 43
+A) 27
+B) 28
+C) 29
+D) 38
+Javob: B
+
+7. Qatorda qaysi son tushib qolgan? 65, □, 49, 41, 33, 25
+A) 55
+B) 67
+C) 58
+D) 57
+Javob: D
+
+8. Qatorda qaysi son tushib qolgan? 10, 11, 13, 16, □, 25
+A) 30
+B) 20
+C) 21
+D) 19
+Javob: B
+
+9. Qatorda qaysi son tushib qolgan? 11, 17, 15, □, 19, 25
+A) 19
+B) 22
+C) 31
+D) 21
+Javob: D
+
+10. Qatorda qaysi son tushib qolgan? 2, 4, □, 16, 32, 64
+A) 18
+B) 6
+C) 8
+D) 10
+Javob: C
+
+11. Qatorda qaysi son tushib qolgan? 13, 19, 25, □, 37, 43
+A) 31
+B) 30
+C) 41
+D) 32
+Javob: A
+
+12. Qatorda qaysi son tushib qolgan? 84, 78, 72, 66, □, 54
+A) 70
+B) 60
+C) 59
+D) 61
+Javob: B
+
+13. Qatorda qaysi son tushib qolgan? 8, 9, □, 14, 18, 23
+A) 11
+B) 12
+C) 10
+D) 21
+Javob: A
+
+14. Qatorda qaysi son tushib qolgan? 4, □, 7, 11, 10, 14
+A) 8
+B) 18
+C) 10
+D) 9
+Javob: A
+
+15. Qatorda qaysi son tushib qolgan? 3, □, 12, 24, 48, 96
+A) 8
+B) 6
+C) 16
+D) 7
+Javob: B

@@ -1,0 +1,107 @@
+Mavzu: 81. Raqamlar siri
+Bo'lim: Zukko
+
+1. Men ikki xonali sonman. O'nliklarim 5 ta, birliklarim 4 ta. Men qaysi sonman?
+A) 55
+B) 45
+C) 54
+D) 9
+Javob: C
+
+2. 81 sonining raqamlari yig'indisi nechaga teng?
+A) 10
+B) 11
+C) 81
+D) 9
+Javob: D
+
+3. 59 sonining raqamlari o'rni almashtirilsa, qaysi son chiqadi?
+A) 14
+B) 95
+C) 59
+D) 94
+Javob: B
+
+4. Bir son o'yladim. Unga 8 ni qo'shsam, 78 bo'ldi. Qaysi sonni o'yladim?
+A) 78
+B) 70
+C) 69
+D) 86
+Javob: B
+
+5. Men 48 dan katta, 50 dan kichik sonman. Men qaysi sonman?
+A) 50
+B) 51
+C) 49
+D) 48
+Javob: C
+
+6. 21 sonidan bitta o'nlik olib tashlansa, qaysi son qoladi?
+A) 31
+B) 10
+C) 20
+D) 11
+Javob: D
+
+7. Men ikki xonali sonman. O'nliklarim 6 ta, birliklarim 7 ta. Men qaysi sonman?
+A) 76
+B) 13
+C) 68
+D) 67
+Javob: D
+
+8. 61 sonining raqamlari yig'indisi nechaga teng?
+A) 7
+B) 61
+C) 6
+D) 5
+Javob: A
+
+9. 74 sonining raqamlari o'rni almashtirilsa, qaysi son chiqadi?
+A) 11
+B) 45
+C) 74
+D) 47
+Javob: D
+
+10. Bir son o'yladim. Unga 9 ni qo'shsam, 39 bo'ldi. Qaysi sonni o'yladim?
+A) 48
+B) 30
+C) 31
+D) 39
+Javob: B
+
+11. Men 84 dan katta, 86 dan kichik sonman. Men qaysi sonman?
+A) 86
+B) 85
+C) 84
+D) 87
+Javob: B
+
+12. 51 sonidan bitta o'nlik olib tashlansa, qaysi son qoladi?
+A) 41
+B) 40
+C) 50
+D) 61
+Javob: A
+
+13. Men ikki xonali sonman. O'nliklarim 2 ta, birliklarim 6 ta. Men qaysi sonman?
+A) 27
+B) 26
+C) 8
+D) 62
+Javob: B
+
+14. 57 sonining raqamlari yig'indisi nechaga teng?
+A) 57
+B) 10
+C) 13
+D) 12
+Javob: D
+
+15. 83 sonining raqamlari o'rni almashtirilsa, qaysi son chiqadi?
+A) 83
+B) 11
+C) 37
+D) 38
+Javob: D

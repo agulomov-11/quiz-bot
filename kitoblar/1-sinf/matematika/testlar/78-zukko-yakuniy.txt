@@ -1,0 +1,107 @@
+Mavzu: 83. Zukko: yakuniy test
+Bo'lim: Zukko
+
+1. Qatorni davom ettir: 4, 5, 7, 10, 14, □. Keyingi son qaysi?
+A) 21
+B) 19
+C) 29
+D) 18
+Javob: B
+
+2. Qatorda qaysi son tushib qolgan? 70, □, 64, 61, 58, 55
+A) 77
+B) 67
+C) 69
+D) 65
+Javob: B
+
+3. 🍎 + 🍎 = 16, 🍎 + 🍌 = 21. 🍌 nechaga teng?
+A) 21
+B) 13
+C) 8
+D) 11
+Javob: B
+
+4. Men 56 dan katta, 58 dan kichik sonman. Men qaysi sonman?
+A) 56
+B) 55
+C) 58
+D) 57
+Javob: D
+
+5. 🍓 + 🍓 = 18, 🍓 + 🍋 = 13. 🍋 nechaga teng?
+A) 13
+B) 4
+C) 2
+D) 9
+Javob: B
+
+6. Qatorni davom ettir: 7, 8, 10, 13, 17, □. Keyingi son qaysi?
+A) 22
+B) 21
+C) 20
+D) 32
+Javob: A
+
+7. Qatorda qaysi son tushib qolgan? 7, 8, 10, □, 17, 22
+A) 13
+B) 12
+C) 11
+D) 23
+Javob: A
+
+8. 🐱 + 🐱 + 🐱 = 24, 🐶 − 🐱 = 5. 🐶 nechaga teng?
+A) 14
+B) 5
+C) 13
+D) 29
+Javob: C
+
+9. Bir son o'yladim. Unga 4 ni qo'shsam, 74 bo'ldi. Qaysi sonni o'yladim?
+A) 72
+B) 74
+C) 70
+D) 78
+Javob: C
+
+10. 🍎 + 🍎 = 8, 🍎 + 🍌 = 14. 🍌 nechaga teng?
+A) 10
+B) 14
+C) 8
+D) 4
+Javob: A
+
+11. Qatorni davom ettir: 1, 2, 4, 7, 11, □. Keyingi son qaysi?
+A) 26
+B) 16
+C) 14
+D) 15
+Javob: B
+
+12. Qatorda qaysi son tushib qolgan? 80, 78, 76, 74, □, 70
+A) 82
+B) 71
+C) 74
+D) 72
+Javob: D
+
+13. ⭐ + ⭐ + ⭐ = 9, 🌙 − ⭐ = 9. 🌙 nechaga teng?
+A) 18
+B) 12
+C) 9
+D) 14
+Javob: B
+
+14. 72 sonining raqamlari o'rni almashtirilsa, qaysi son chiqadi?
+A) 26
+B) 72
+C) 27
+D) 9
+Javob: C
+
+15. ⭐ + ⭐ = 22, ⭐ + 🌙 = 23. 🌙 nechaga teng?
+A) 12
+B) 14
+C) 11
+D) 23
+Javob: A

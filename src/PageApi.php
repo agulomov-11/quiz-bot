@@ -141,9 +141,16 @@ class PageApi
             'all'   => self::yearStart(),
             default => throw new InvalidArgumentException("Noto'g'ri so'rov."),
         };
+        $rows = array_map(fn($row) => array_diff_key($row, ['id' => 0]) + ['me' => $row['id'] === $me], $this->standings($classId, $from, null, $subject));
+        return ['rows' => $rows] + (($in['period'] ?? '') === 'week' ? ['left' => self::daysLeft(), 'winners' => $this->lastWinners($classId, $me)] : []);
+    }
+
+    /** Shu oraliqda test yoki kunlik topshiriq yechgan bolalar, bali bo'yicha */
+    private function standings(int $classId, string $from, ?string $to = null, ?string $subject = null): array
+    {
         $byChild = [];
         foreach ($this->db->history(null, $classId) as $a) {
-            if ($a['finished_at'] >= $from && ($subject === null || (is_int($a['test_id']) && self::subjectOf($a) === $subject))) {
+            if ($a['finished_at'] >= $from && ($to === null || $a['finished_at'] < $to) && ($subject === null || (is_int($a['test_id']) && self::subjectOf($a) === $subject))) {
                 $byChild[$a['user_id']][] = $a;
             }
         }
@@ -151,7 +158,7 @@ class PageApi
         foreach ($this->db->children($classId) as $p) {
             $sum = self::points($byChild[$p['user_id']] ?? []);
             if (!$p['blocked'] && isset($byChild[$p['user_id']])) {
-                $rows[] = ['name' => $p['name'], 'points' => $sum['points'], 'tests' => $sum['tests'], 'percent' => $sum['percent'], 'me' => (int) $p['user_id'] === $me];
+                $rows[] = ['id' => (int) $p['user_id'], 'name' => $p['name'], 'points' => $sum['points'], 'tests' => $sum['tests'], 'percent' => $sum['percent']];
             }
         }
         usort($rows, fn($a, $b) => [$b['points'], $b['percent'], $a['name']] <=> [$a['points'], $a['percent'], $b['name']]);
@@ -159,9 +166,119 @@ class PageApi
             $row['place'] = $i > 0 && $rows[$i - 1]['points'] === $row['points'] ? $rows[$i - 1]['place'] : $i + 1;
         }
         unset($row);
-        return ['rows' => $rows];
+        return $rows;
     }
 
+    // ---------- Haftalik musobaqa: dushanba 00:00 dan yakshanba oxirigacha ----------
+
+    private const CONTEST_FROM = '2026-12-21'; // birinchi musobaqa haftasi
+    private const DILIGENT = 3; // «Eng tirishqoq» uchun kamida shuncha kun mashq qilish kerak
+
+    /** Hafta tugashiga necha kun qoldi. Yakshanba kuni 0 */
+    private static function daysLeft(): int
+    {
+        return 7 - (int) date('N');
+    }
+
+    /** O'tgan hafta g'oliblari. Yangi hafta boshlangach, birinchi so'rovda aniqlanadi va saqlanadi: keyin o'zgarmaydi */
+    private function lastWinners(int $classId, int $me): array
+    {
+        $to   = date('Y-m-d', strtotime('monday this week'));
+        $from = date('Y-m-d', strtotime("{$to} -7 day"));
+        if ($from < ($this->config['contest_from'] ?? self::CONTEST_FROM)) {
+            return []; // musobaqa hali boshlanmagan edi
+        }
+        if (!$this->db->hasWinners($classId, $from)) {
+            $new  = array_map(fn($r) => [$r['id'], $r['place'], $r['points']], array_filter($this->standings($classId, $from, $to), fn($r) => $r['place'] <= 3 && $r['points'] > 0));
+            $days = [];
+            foreach ($this->db->history(null, $classId) as $a) {
+                if ($a['finished_at'] >= $from && $a['finished_at'] < $to) {
+                    $days[$a['user_id']][substr($a['finished_at'], 0, 10)] = true;
+                }
+            }
+            foreach ($this->db->drillDays($classId, $from, $to) as $d) {
+                $days[$d['user_id']][$d['day']] = true;
+            }
+            $open = array_column(array_filter($this->db->children($classId), fn($p) => !$p['blocked']), 'user_id');
+            $days = array_intersect_key(array_map(count(...), $days), array_flip($open));
+            $most = $days === [] ? 0 : max($days);
+            foreach ($most >= self::DILIGENT ? array_keys($days, $most, true) : [] as $user) {
+                $new[] = [$user, 0, $most];
+            }
+            $this->db->saveWinners($classId, $from, $new);
+        }
+        return array_map(fn($w) => self::winnerView($w) + ['me' => (int) $w['user_id'] === $me], $this->db->winners($classId, $from));
+    }
+
+    private static function winnerView(array $w): array
+    {
+        return ['name' => $w['name'], 'place' => (int) $w['place'], 'points' => (int) $w['points']];
+    }
+
+    /** Bolaning asosiy sahifasidagi musobaqa kartasi */
+    private function contest(int $id, int $classId): array
+    {
+        $rows = $this->standings($classId, date('Y-m-d', strtotime('monday this week')));
+        $mine = array_values(array_filter($rows, fn($r) => $r['id'] === $id))[0] ?? null;
+        $up   = $mine === null ? null : (array_values(array_filter($rows, fn($r) => $r['points'] > $mine['points'])) ?: [null]);
+        $up   = $up === null ? null : end($up);
+        return ['class' => $classId, 'left' => self::daysLeft(), 'place' => $mine['place'] ?? null, 'points' => $mine['points'] ?? 0,
+            'next' => $up['place'] ?? null, 'gap' => $up === null ? 0 : $up['points'] - $mine['points'],
+            'fresh' => (int) date('N') <= 2, 'winners' => $this->lastWinners($classId, $id)];
+    }
+
+    /** O'qituvchiga: hamma haftalar */
+    private function allWinners(int $classId): array
+    {
+        $this->lastWinners($classId, 0);
+        $weeks = [];
+        foreach ($this->db->winners($classId) as $w) {
+            $weeks[$w['week']][] = self::winnerView($w);
+        }
+        return ['weeks' => array_map(fn($week, $rows) => ['from' => $week, 'to' => date('Y-m-d', strtotime("{$week} +6 day")), 'winners' => $rows], array_keys($weeks), $weeks)];
+    }
+
+    /**
+     * Testni qayta yechayotgan bolaga yangi savollar: misollarning sonlari almashadi, qolgan savollar shu bo'limning
+     * boshqa testlaridan olinadi, avval ko'rmaganlari. O'qituvchi o'zi tuzgan testda faqat tartib almashadi.
+     */
+    private function renew(int $id, array $test): array
+    {
+        $pool = [$test];
+        if ($test['source'] !== null) {
+            $index = $this->library->index();
+            $kind  = fn($t) => [dirname($t['source'] ?? ''), self::subjectOf($t), $index[$t['source'] ?? '']['part'] ?? null];
+            $pool  = array_filter($this->db->tests((int) $test['class_id']), fn($t) => $t['published'] && $kind($t) === $kind($test) && $t['questions'] !== [] && Questions::unanswered($t['questions']) === 0) ?: [$test];
+        }
+        $seen  = $this->db->seen($id, array_column($pool, 'id'));
+        $other = [];
+        foreach (array_merge(...array_column($pool, 'questions')) as $q) {
+            if (Misol::parts($q) === null) {
+                $other[Database::questionKey($q)] = $q;
+            }
+        }
+        $keys = array_keys($other);
+        shuffle($keys);
+        usort($keys, fn($a, $b) => ($seen[$a] ?? 0) <=> ($seen[$b] ?? 0)); // ko'rmaganlari oldinda, keyin eng eskisi
+        $misol = new Misol();
+        $out   = [];
+        $add   = function (?array $q) use (&$out) { if ($q !== null) { $out[Database::questionKey($q)] ??= $q; } };
+        foreach ($test['questions'] as $q) {
+            if (Misol::parts($q) !== null) {
+                $add($misol->like($test['questions'], $q, $seen + $out) ?? $misol->like($test['questions'], $q, $out));
+            } elseif ($keys !== []) {
+                $add($other[array_shift($keys)]);
+            }
+        }
+        foreach ([...array_map(fn($k) => $other[$k], $keys), ...$test['questions']] as $q) { // yetmasa to'ldiramiz
+            if (count($out) < count($test['questions'])) {
+                $add($q);
+            }
+        }
+        $out = array_values($out);
+        shuffle($out);
+        return $out;
+    }
     public function handle(array $user, array $in): array
     {
         $id     = (int) $user['id'];
@@ -209,7 +326,7 @@ class PageApi
                 if ($test === null || !in_array($test['class_id'], $open, true) || $this->db->player($id) === null) {
                     throw new InvalidArgumentException('Bu test topilmadi.');
                 }
-                return $test['published'] ? $this->start($id, $test) : throw new InvalidArgumentException('Bu test hozir yopiq.');
+                return $test['published'] ? $this->start($id, $test, fn() => $this->renew($id, $test)) : throw new InvalidArgumentException('Bu test hozir yopiq.');
             case 'answer':
                 return $this->answer($id, $in);
             case 'drill':
@@ -264,7 +381,9 @@ class PageApi
             'subjects' => self::subjectList(),
             'classes' => array_values(array_map(fn($m) => ['id' => (int) $m['class_id'], 'name' => $this->db->classById((int) $m['class_id'])['name']], $classes)), 'tests' => array_map(fn($t) => [
             'id' => (int) $t['id'], 'title' => $t['title'], 'count' => count($t['questions']), 'stars' => $best[$t['id']] ?? 0, 'class' => $t['class'], 'subject' => self::subjectOf($t), 'part' => $t['part'],
-        ], $this->arrange($this->db->openTests($id)))] + $this->drillHome($id, $drills);
+        ], $this->arrange($this->db->openTests($id))),
+            'contest' => $this->contest($id, (int) reset($classes)['class_id']), 'medals' => array_values(array_replace([0, 0, 0, 0], $this->db->medals($id))),
+        ] + $this->drillHome($id, $drills);
     }
 
     // ---------- Mashqlar: kunlik topshiriq, misollar, xatolar ----------
@@ -410,12 +529,12 @@ class PageApi
         return $this->childHome((int) $user['id']);
     }
 
-    private function start(int $id, array $test): array
+    private function start(int $id, array $test, ?callable $renew = null): array
     {
         if ($test['questions'] === [] || Questions::unanswered($test['questions']) > 0) {
             throw new InvalidArgumentException("Avval hamma savolning to'g'ri javobini belgilang.");
         }
-        $a = $this->db->startAttempt($id, $test);
+        $a = $this->db->startAttempt($id, $test, $renew);
         $english = self::subjectOf($test) === 'ingliz-tili';
         return [
             'attempt'   => (int) $a['id'],
@@ -559,6 +678,8 @@ class PageApi
                 return $this->results($this->seeTest($id, $in));
             case 'rating':
                 return $this->rating((int) $this->seeClass($id, $in)['id'], $in, 0);
+            case 'winners':
+                return $this->allWinners((int) $this->seeClass($id, $in)['id']);
             case 'child':
                 return $this->childResults($this->seeClass($id, $in), self::int($in, 'child'));
             case 'mistakes':

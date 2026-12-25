@@ -67,6 +67,61 @@ class Misol
         throw new InvalidArgumentException("Bunday mavzu yo'q.");
     }
 
+    /** «a + b = ?» yoki «□ o'rnida qaysi son? a − □ = r» bo'lsa: [a, amal, b, natija, yashiringani]. Boshqa savol bo'lsa null */
+    public static function parts(array $q): ?array
+    {
+        if (!preg_match('/^(?:□ o\'rnida qaysi son\? )?(\d+|□) ([+−]) (\d+|□) = (\d+|\?)$/u', $q['q'], $m) || $q['c'] === null || !ctype_digit($x = $q['o'][$q['c']])) {
+            return null;
+        }
+        [, $a, $sign, $b, $r] = $m;
+        $hidden = $a === '□' ? 'a' : ($b === '□' ? 'b' : null);
+        if (($hidden === null) !== ($r === '?') || $a === $b && $hidden !== null) {
+            return null;
+        }
+        return [(int) ($hidden === 'a' ? $x : $a), $sign, (int) ($hidden === 'b' ? $x : $b), (int) ($hidden === null ? $x : $r), $hidden];
+    }
+
+    /**
+     * Testdagi misolga o'xshash, lekin sonlari boshqa misol: mavzusi o'zgarmaydi (10 ichida bo'lsa 10 ichida qoladi,
+     * o'nlikdan o'tmaydigan bo'lsa o'tmaydi). Ikkita nomzoddan sonlari kattarog'i olinadi, shuning uchun biroz qiyinroq.
+     * @param array $test testning hamma savollari, chegaralar shulardan olinadi
+     * @param array<string, mixed> $skip kalitlari: chiqmasligi kerak bo'lgan savollar
+     */
+    public function like(array $test, array $q, array $skip = []): ?array
+    {
+        $own = self::parts($q);
+        if ($own === null) {
+            return null;
+        }
+        [, $sign, , , $hidden] = $own;
+        $same  = array_filter(array_map(self::parts(...), $test), fn($p) => $p !== null && $p[1] === $sign && ($p[4] === null) === ($hidden === null));
+        $carry = fn($a, $b) => $sign === '+' ? $a % 10 + $b % 10 >= 10 : $a % 10 < $b % 10;
+        $over  = array_unique(array_map(fn($p) => $carry($p[0], $p[2]), $same));
+        $tens  = array_filter($same, fn($p) => $p[0] % 10 || $p[2] % 10) === [] ? 10 : 1;
+        [$a0, $a1, $b0, $b1, $r0, $r1] = [min($c = array_column($same, 0)), max($c), min($c = array_column($same, 2)), max($c), min($c = array_column($same, 3)), max($c)];
+        if (max($a1, $b1, $r1) > 100) {
+            return null;
+        }
+        $found = [];
+        for ($i = 0; $i < 600 && count($found) < 2; $i++) {
+            $a = $tens * $this->rnd->getInt(intdiv($a0, $tens), intdiv($a1, $tens));
+            $b = $tens * $this->rnd->getInt(intdiv($b0, $tens), intdiv($b1, $tens));
+            $n = $sign === '+' ? $a + $b : $a - $b;
+            if ($n < $r0 || $n > $r1 || count($over) === 1 && $carry($a, $b) !== reset($over)) {
+                continue;
+            }
+            $text = $hidden === null ? "{$a} {$sign} {$b} = ?" : "□ o'rnida qaysi son? " . ($hidden === 'a' ? "□ {$sign} {$b}" : "{$a} {$sign} □") . " = {$n}";
+            if (!isset($skip[$text])) {
+                $found[] = [$a + $b, $text, $hidden === 'a' ? $a : ($hidden === 'b' ? $b : $n), $a, $b, $n];
+            }
+        }
+        if ($found === []) {
+            return null;
+        }
+        [, $text, $x, $a, $b, $n] = max($found);
+        return $this->question($text, $x, $hidden === null ? $this->slips($a, $sign, $b, $n) : [$x + 10, $x - 10, $n], count($q['o']) > 3 ? 2 : 1);
+    }
+
     private function sign(): string
     {
         return $this->rnd->getInt(0, 1) === 1 ? '+' : '−';

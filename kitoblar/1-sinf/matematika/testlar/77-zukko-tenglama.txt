@@ -1,0 +1,107 @@
+Mavzu: 82. Rasmli tenglamalar
+Bo'lim: Zukko
+
+1. 🍎 + 🍎 = 18, 🍎 + 🍌 = 17. 🍌 nechaga teng?
+A) 17
+B) 8
+C) 7
+D) 9
+Javob: B
+
+2. 🍐 + 🍐 + 🍐 = 12, 🍇 − 🍐 = 14. 🍇 nechaga teng?
+A) 16
+B) 18
+C) 14
+D) 26
+Javob: B
+
+3. 🍓 + 🍓 = 24, 🍋 + 🍋 = 28. 🍓 + 🍋 nechaga teng?
+A) 26
+B) 52
+C) 25
+D) 24
+Javob: A
+
+4. ⭐ + ⭐ = 20, ⭐ + 🌙 = 13. 🌙 nechaga teng?
+A) 3
+B) 13
+C) 10
+D) 4
+Javob: A
+
+5. 🐱 + 🐱 + 🐱 = 30, 🐶 − 🐱 = 4. 🐶 nechaga teng?
+A) 14
+B) 4
+C) 34
+D) 12
+Javob: A
+
+6. 🍎 + 🍎 = 18, 🍌 + 🍌 = 8. 🍎 + 🍌 nechaga teng?
+A) 26
+B) 18
+C) 12
+D) 13
+Javob: D
+
+7. 🍐 + 🍐 = 20, 🍐 + 🍇 = 24. 🍇 nechaga teng?
+A) 24
+B) 14
+C) 10
+D) 15
+Javob: B
+
+8. 🍓 + 🍓 + 🍓 = 30, 🍋 − 🍓 = 8. 🍋 nechaga teng?
+A) 20
+B) 18
+C) 8
+D) 38
+Javob: B
+
+9. ⭐ + ⭐ = 22, 🌙 + 🌙 = 8. ⭐ + 🌙 nechaga teng?
+A) 30
+B) 14
+C) 15
+D) 22
+Javob: C
+
+10. 🐱 + 🐱 = 24, 🐱 + 🐶 = 22. 🐶 nechaga teng?
+A) 22
+B) 8
+C) 12
+D) 10
+Javob: D
+
+11. 🍎 + 🍎 + 🍎 = 6, 🍌 − 🍎 = 6. 🍌 nechaga teng?
+A) 6
+B) 10
+C) 12
+D) 8
+Javob: D
+
+12. 🍐 + 🍐 = 10, 🍇 + 🍇 = 28. 🍐 + 🍇 nechaga teng?
+A) 19
+B) 10
+C) 38
+D) 21
+Javob: A
+
+13. 🍓 + 🍓 = 18, 🍓 + 🍋 = 12. 🍋 nechaga teng?
+A) 12
+B) 3
+C) 5
+D) 9
+Javob: B
+
+14. ⭐ + ⭐ + ⭐ = 27, 🌙 − ⭐ = 5. 🌙 nechaga teng?
+A) 14
+B) 12
+C) 32
+D) 5
+Javob: A
+
+15. 🐱 + 🐱 = 4, 🐶 + 🐶 = 8. 🐱 + 🐶 nechaga teng?
+A) 12
+B) 4
+C) 8
+D) 6
+Javob: D

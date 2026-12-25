@@ -1,0 +1,107 @@
+Mavzu: 80. Yosh va vaqt masalalari
+Bo'lim: Zukko
+
+1. Ali 7 yoshda. Akasi undan 5 yosh katta. 3 yildan keyin akasi necha yoshda bo'ladi?
+A) 15
+B) 14
+C) 12
+D) 10
+Javob: A
+
+2. Madina 8 yoshda, ukasi 5 yoshda. 10 yildan keyin Madina ukasidan necha yosh katta bo'ladi?
+A) 5
+B) 13
+C) 3
+D) 10
+Javob: C
+
+3. Buvim 60 yoshda, oyim undan 25 yosh kichik. Oyim necha yoshda?
+A) 36
+B) 35
+C) 85
+D) 45
+Javob: B
+
+4. Hozir Sardor 9 yoshda. 4 yil oldin u necha yoshda edi?
+A) 5
+B) 13
+C) 3
+D) 6
+Javob: A
+
+5. 2 yil oldin Lola 6 yoshda edi. 2 yildan keyin u necha yoshda bo'ladi?
+A) 8
+B) 9
+C) 10
+D) 6
+Javob: C
+
+6. Hozir soat 9. Dars 4 soatdan keyin tugaydi, tushlik esa dars tugashidan 3 soat oldin. Tushlik soat nechada?
+A) 12
+B) 10
+C) 9
+D) 13
+Javob: B
+
+7. Kino soat 3 da boshlandi va 2 soat davom etdi. Keyin 1 soat sayr qildik. Soat necha bo'ldi?
+A) 5
+B) 4
+C) 7
+D) 6
+Javob: D
+
+8. Bugun oyning 12-kuni. Bir haftadan keyin oyning nechanchi kuni bo'ladi?
+A) 19
+B) 13
+C) 21
+D) 17
+Javob: A
+
+9. Bugun oyning 20-kuni. Bir hafta oldin oyning nechanchi kuni edi?
+A) 13
+B) 27
+C) 15
+D) 11
+Javob: A
+
+10. Bir haftada 7 kun bor. 2 haftada necha kun bor?
+A) 9
+B) 10
+C) 14
+D) 15
+Javob: C
+
+11. Aka va uka birga 14 yoshda. Uka 5 yoshda. Aka necha yoshda?
+A) 9
+B) 19
+C) 8
+D) 10
+Javob: A
+
+12. Tug'ilgan kunimgacha 3 hafta qoldi. Bu necha kun?
+A) 21
+B) 10
+C) 14
+D) 22
+Javob: A
+
+13. Otasi 35 yoshda, o'g'li 10 yoshda. O'g'li 20 yoshga to'lganda otasi necha yoshda bo'ladi?
+A) 45
+B) 30
+C) 55
+D) 44
+Javob: A
+
+14. Poyezd soat 8 da yo'lga chiqdi va 5 soat yurdi. U soat nechada yetib keldi?
+A) 3
+B) 14
+C) 12
+D) 13
+Javob: D
+
+15. Egizak ikki singil birga 12 yoshda. Har biri necha yoshda?
+A) 10
+B) 6
+C) 12
+D) 7
+Javob: B
