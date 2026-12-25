@@ -1,0 +1,92 @@
+Mavzu: 50. There's a sofa. How many are there?
+Bo'lim: 2-sinf: 4. Rooms
+
+1. «There's a lamp in the bedroom.» o'zbekcha nima?
+A) Yotoqxonada chiroq yo'q.
+B) Yotoqxonada chiroq bor.
+C) Oshxonada chiroq bor.
+Javob: B
+
+2. «There are two sofas.» Nechta divan bor?
+A) 2 ta
+B) 1 ta
+C) 3 ta
+Javob: A
+
+3. «How many clocks are there?» o'zbekcha nima?
+A) Nechta soat bor?
+B) Soat necha?
+C) Soat qayerda?
+Javob: A
+
+4. Bo'sh joyni to'ldiring: ... a mirror in the hallway.
+A) There's
+B) There are
+C) They are
+Javob: A
+
+5. Bo'sh joyni to'ldiring: ... four chairs in the kitchen.
+A) It's
+B) There's
+C) There are
+Javob: C
+
+6. «Let's tidy up!» o'zbekcha nima?
+A) Keling, o'ynaymiz!
+B) Keling, yig'ishtiramiz!
+C) Keling, uxlaymiz!
+Javob: B
+
+7. Kiyimlarni qayerga ilamiz?
+A) wardrobe
+B) sofa
+C) bookcase
+Javob: A
+
+8. Kitoblarni qayerga qo'yamiz?
+A) clock
+B) mirror
+C) bookcase
+Javob: C
+
+9. Vaqtni nimadan bilamiz?
+A) table
+B) lamp
+C) clock
+Javob: C
+
+10. Qorong'ida nimani yoqamiz?
+A) lamp
+B) wardrobe
+C) sofa
+Javob: A
+
+11. O'zimizni nimada ko'ramiz?
+A) cupboard
+B) phone
+C) mirror
+Javob: C
+
+12. Mehmonxonada nimada o'tiramiz?
+A) table
+B) lamp
+C) sofa
+Javob: C
+
+13. Do'stimizga nima orqali qo'ng'iroq qilamiz?
+A) mirror
+B) clock
+C) phone
+Javob: C
+
+14. «The phone is on the table.» Telefon qayerda?
+A) Stol ustida
+B) Stol tagida
+C) Shkafda
+Javob: A
+
+15. «The ball is under the sofa.» Koptok qayerda?
+A) Divan ustida
+B) Divan tagida
+C) Divan yonida
+Javob: B

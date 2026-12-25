@@ -1,0 +1,92 @@
+Mavzu: 48. Qaysi so'roqqa javob?
+Bo'lim: Qiyin savollar
+
+1. «Novvoy» so'zi qaysi so'roqqa javob beradi?
+A) Kim?
+B) Nima?
+C) Qanday?
+Javob: A
+
+2. «Laylak» so'zi qaysi so'roqqa javob beradi?
+A) Kim?
+B) Nima?
+C) Qayer?
+Javob: B
+
+3. «Yashil» so'zi qaysi so'roqqa javob beradi?
+A) Qanday?
+B) Nima?
+C) Nechta?
+Javob: A
+
+4. «Sakradi» so'zi qaysi so'roqqa javob beradi?
+A) Nima?
+B) Qanday?
+C) Nima qildi?
+Javob: C
+
+5. «Uchinchi» so'zi qaysi so'roqqa javob beradi?
+A) Qanday?
+B) Nechta?
+C) Nechanchi?
+Javob: C
+
+6. «Yettita» so'zi qaysi so'roqqa javob beradi?
+A) Kim?
+B) Nechta?
+C) Nechanchi?
+Javob: B
+
+7. «Shifokorlar» so'zi qaysi so'roqqa javob beradi?
+A) Nimalar?
+B) Kim?
+C) Kimlar?
+Javob: C
+
+8. «Daraxtlar» so'zi qaysi so'roqqa javob beradi?
+A) Kimlar?
+B) Nima?
+C) Nimalar?
+Javob: C
+
+9. «O'qiyapti» so'zi qaysi so'roqqa javob beradi?
+A) Nima qiladi?
+B) Nima qildi?
+C) Nima qilyapti?
+Javob: C
+
+10. «Ertaga boraman». Bu gapdagi harakat qachon bo'ladi?
+A) Keyin
+B) Hozir
+C) Oldin
+Javob: A
+
+11. «Qizil gul ochildi». Gapda belgini bildirgan so'z qaysi?
+A) Ochildi
+B) Qizil
+C) Gul
+Javob: B
+
+12. «Chaqqon bola yugurdi». Gapda harakatni bildirgan so'z qaysi?
+A) Yugurdi
+B) Chaqqon
+C) Bola
+Javob: A
+
+13. «Bobom beshta ko'chat ekdi». Gapda sonni bildirgan so'z qaysi?
+A) Ko'chat
+B) Ekdi
+C) Beshta
+Javob: C
+
+14. «Kichkina qush uyaga kirdi». Gapda nima kirdi?
+A) Qush
+B) Kichkina
+C) Uya
+Javob: A
+
+15. «Lola singlisiga ertak aytdi». Ertakni kim aytdi?
+A) Buvisi
+B) Singlisi
+C) Lola
+Javob: C

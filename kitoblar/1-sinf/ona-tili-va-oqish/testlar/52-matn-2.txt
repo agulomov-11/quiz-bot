@@ -1,0 +1,92 @@
+Mavzu: 52. Hayvonlar haqida
+Bo'lim: Matnni tushunish
+
+1. Tipratikan kuzda ko'p ovqat yeydi. Qishda u barglar ostida uxlaydi va bahorda uyg'onadi. Tikanlari uni dushmanlardan saqlaydi. Tipratikan qishda nima qiladi?
+A) Suzadi
+B) Uya quradi
+C) Uxlaydi
+Javob: C
+
+2. Tipratikan kuzda ko'p ovqat yeydi. Qishda u barglar ostida uxlaydi va bahorda uyg'onadi. Tikanlari uni dushmanlardan saqlaydi. U qayerda uxlaydi?
+A) Daraxt ustida
+B) Barglar ostida
+C) Suv ichida
+Javob: B
+
+3. Tipratikan kuzda ko'p ovqat yeydi. Qishda u barglar ostida uxlaydi va bahorda uyg'onadi. Tikanlari uni dushmanlardan saqlaydi. Tikanlari nima uchun kerak?
+A) Chiroy uchun
+B) Suzish uchun
+C) Himoyalanish uchun
+Javob: C
+
+4. Tipratikan kuzda ko'p ovqat yeydi. Qishda u barglar ostida uxlaydi va bahorda uyg'onadi. Tikanlari uni dushmanlardan saqlaydi. U qachon uyg'onadi?
+A) Bahorda
+B) Qishda
+C) Kuzda
+Javob: A
+
+5. Tipratikan kuzda ko'p ovqat yeydi. Qishda u barglar ostida uxlaydi va bahorda uyg'onadi. Tikanlari uni dushmanlardan saqlaydi. Nega u kuzda ko'p yeydi?
+A) Issiq bo'lgani uchun
+B) Tez yugurish uchun
+C) Qishda uxlagani uchun
+Javob: C
+
+6. Asalarilar guldan gulga uchib, shira yig'adi. Bir qoshiq asal uchun ular minglab gulga qo'nadi. Asalari bir-biriga gul qayerdaligini raqs bilan aytadi. Asalari guldan nima yig'adi?
+A) Barg
+B) Suv
+C) Shira
+Javob: C
+
+7. Asalarilar guldan gulga uchib, shira yig'adi. Bir qoshiq asal uchun ular minglab gulga qo'nadi. Asalari bir-biriga gul qayerdaligini raqs bilan aytadi. Bir qoshiq asal uchun nechta gul kerak?
+A) Minglab
+B) Bitta
+C) O'nta
+Javob: A
+
+8. Asalarilar guldan gulga uchib, shira yig'adi. Bir qoshiq asal uchun ular minglab gulga qo'nadi. Asalari bir-biriga gul qayerdaligini raqs bilan aytadi. Asalarilar gul joyini qanday aytadi?
+A) Raqs bilan
+B) Yozib
+C) Qichqirib
+Javob: A
+
+9. Asalarilar guldan gulga uchib, shira yig'adi. Bir qoshiq asal uchun ular minglab gulga qo'nadi. Asalari bir-biriga gul qayerdaligini raqs bilan aytadi. Asalari haqida qaysi gap to'g'ri?
+A) U mehnatkash
+B) U suvda yashaydi
+C) U dangasa
+Javob: A
+
+10. Asalarilar guldan gulga uchib, shira yig'adi. Bir qoshiq asal uchun ular minglab gulga qo'nadi. Asalari bir-biriga gul qayerdaligini raqs bilan aytadi. Matn nima haqida?
+A) Asalarining mehnati haqida
+B) Bozor haqida
+C) Qish haqida
+Javob: A
+
+11. Qaldirg'och issiq o'lkadan bahorda keladi. U loydan uya quradi va hasharotlarni tutib yeydi. Shuning uchun odamlar uning uyasini buzmaydi. Qaldirg'och qachon keladi?
+A) Qishda
+B) Kuzda
+C) Bahorda
+Javob: C
+
+12. Qaldirg'och issiq o'lkadan bahorda keladi. U loydan uya quradi va hasharotlarni tutib yeydi. Shuning uchun odamlar uning uyasini buzmaydi. Uyasini nimadan quradi?
+A) Loydan
+B) Qog'ozdan
+C) Temirdan
+Javob: A
+
+13. Qaldirg'och issiq o'lkadan bahorda keladi. U loydan uya quradi va hasharotlarni tutib yeydi. Shuning uchun odamlar uning uyasini buzmaydi. U nima bilan oziqlanadi?
+A) Hasharotlar bilan
+B) Baliq bilan
+C) Non bilan
+Javob: A
+
+14. Qaldirg'och issiq o'lkadan bahorda keladi. U loydan uya quradi va hasharotlarni tutib yeydi. Shuning uchun odamlar uning uyasini buzmaydi. Odamlar nega uyasini buzmaydi?
+A) U foyda keltiradi
+B) Undan qo'rqadi
+C) Uyasi baland
+Javob: A
+
+15. Qaldirg'och issiq o'lkadan bahorda keladi. U loydan uya quradi va hasharotlarni tutib yeydi. Shuning uchun odamlar uning uyasini buzmaydi. Qaldirg'och qishni qayerda o'tkazadi?
+A) Issiq o'lkada
+B) Uyasida
+C) G'orda
+Javob: A

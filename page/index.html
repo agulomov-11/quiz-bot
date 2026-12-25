@@ -140,6 +140,7 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); }
 .badges.medals { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
 .seg.two { grid-template-columns: 1fr 1fr; margin: 12px 0 4px; }
+.seg.kls { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .seg button { min-height: 44px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--muted); font-weight: 600; font-size: 15px; }
 .seg [aria-pressed="true"] { background: var(--go-bg); color: var(--go-ink); }
 .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; margin-bottom: 14px; }
@@ -175,6 +176,10 @@ svg.ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentC
 .bar i { display: block; height: 100%; border-radius: 9px; background: var(--star); transition: width .3s; }
 .ask { padding: 24px 18px; margin: 12px 0 14px; border-radius: 22px; background: var(--card); font-size: 24px; font-weight: 700; line-height: 1.35; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
 .ask.long { font-size: 19px; text-align: left; text-wrap: wrap; }
+.ask .story { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-weight: 500; line-height: 1.5; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pics .opt { justify-content: center; min-height: 112px; margin: 0; font-size: 58px; line-height: 1; }
+.pics .opt i { display: none; }
 .opt {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; margin-bottom: 10px;
   text-align: left; font-size: 20px; font-weight: 600; border: 3px solid var(--line); border-radius: 18px; background: var(--card);
@@ -291,6 +296,7 @@ const ICONS = {
   'ingliz-tili': 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3c3 2.6 3.6 6 3.6 9S15 18.400 12 21c-3-2.600-3.600-6-3.600-9S9 5.600 12 3', 'tabiiy-fanlar': 'M5 19C4 10 9 4 20 4c0 11-6 16-13 14M5 21c1-5 4-9 9-11',
   target: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M7.5 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M12 12h.01', redo: 'M4 4.5v5h5M4.4 9.500a8 8 0 1 1-.300 4.500',
   sums: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.500 7h7v2.500h-7zM8.500 13.500h.01M12 13.500h.01M15.500 13.500h.01M8.500 17h.01M12 17h.01M15.500 17h.01',
+  clock: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l3.5 2', ears: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z',
   sound: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11',
   tarbiya: 'M12 20s-8-4.700-8-10.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15.300 12 20 12 20z', all: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
 };
@@ -420,7 +426,17 @@ async function call(action, data = {}, ms = 20000) {
   } catch (e) { throw new Error("Aloqa uzildi. Internetni tekshirib, qayta urinib ko'ring."); }
   finally { clearTimeout(timer); }
   if (!got.ok) throw new Error(got.error || "Xatolik bo'ldi.");
+  if (got.contests) useClass(got);
   return got;
+}
+/** Bola bir nechta sinfda bo'lsa (masalan, 2-sinf testlariga taklif qilingan), hamma sahifa bitta tanlangan sinfni ko'rsatadi. Hamma testlar h.all da */
+let klass = (() => { try { return +localStorage.getItem('klass'); } catch (e) { return 0; } })();
+function useClass(h, id = klass) {
+  klass = (h.classes.find(c => c.id === id) || h.classes[0]).id;
+  try { localStorage.setItem('klass', klass); } catch (e) { /* saqlanmasa, birinchi sinf ochiladi */ }
+  h.all = h.all || h.tests;
+  h.tests = h.all.filter(t => t.cid === klass);
+  h.contest = h.contests.find(c => c.class === klass) || h.contest;
 }
 
 /** Tugma bosilganda: ikki marta bosilmaydi, xato tugma ustida chiqadi */
@@ -490,22 +506,26 @@ const shownSubjects = () => home.subjects.filter(s => ['boshlangich', 'matematik
 /** Bu fanlar avval bo'limlarini ko'rsatadi: Qo'shish, Ayirish... Bo'limsiz testlar «Boshqa testlar» da */
 let openPart = null; // hozir ochiq bo'lim
 const OTHER = 'Boshqa testlar';
+const partName = p => (s => s[0].toUpperCase() + s.slice(1))(p.replace(/^\d-sinf: /, '')); // «2-sinf: imlo» -> «Imlo»
 const PARTED = ['matematika', 'ona-tili-va-oqish', 'ingliz-tili'];
 const inParts = list => list.length > 5 && PARTED.includes(list[0].subject) && new Set(list.map(t => t.part)).size > 1;
 function partCards(id, list, foot, done) {
   return [...new Set(list.map(t => t.part || OTHER))].map(p => {
     const own = list.filter(t => (t.part || OTHER) === p);
     return el('button', { class: 'item', onclick: () => { openPart = p; subjectPage(id); } }, el('span', { class: 'num', 'aria-hidden': 'true' }, PART_ICON[p] || '📘'),
-      el('span', {}, el('b', {}, p), el('small', {}, `${own.length} ta test, ${foot(own)}`)), el('span', { class: 'end' }, done(own) ? '✅' : '›'));
+      el('span', {}, el('b', {}, partName(p)), el('small', {}, `${own.length} ta test, ${foot(own)}`)), el('span', { class: 'end' }, done(own) ? '✅' : '›'));
   });
 }
 const PART_ICON = { Sonlar: '🔢', Taqqoslash: '⚖️', "Qo'shish": '➕', Ayirish: '➖', "O'nlikdan o'tish": '🍒', 'Yashiringan son': '🔍', "Ko'paytirish": '✖️', "Bo'lish": '➗', 'Aralash misollar': '🧠', Masalalar: '📖', "O'lchov, soat, pul": '📏', 'Shakl va chiziqlar': '📐', Yakuniy: '🏆',
   'Nutq va gap': '💬', 'Tovush va harf': '🔤', 'Unli tovushlar': '🅰️', 'Undosh tovushlar': '🅱️', "Bo'g'in va so'z": '🧩', 'Shaxs va narsa': '👧', 'Bosh harf': '🔠', Harakat: '🏃', Belgi: '🎨', 'Sanoq va tartib': '🥇', "O'qish": '📚',
-  'Hello!': '👋', '1. School': '🏫', '2. Toys': '🧸', '3. Family': '👪', '4. At home': '🏠', '5. My body': '✋', '6. Food': '🍎', '7. Actions': '🤸', '8. Animals': '🦁', 'Qiyin misollar': '⚡', Zukko: '💡' };
+  'Hello!': '👋', '1. School': '🏫', '2. Toys': '🧸', '3. Family': '👪', '4. At home': '🏠', '5. My body': '✋', '6. Food': '🍎', '7. Actions': '🤸', '8. Animals': '🦁', 'Qiyin misollar': '⚡', Zukko: '💡',
+  '2-sinfga tayyorgarlik': '🎒', 'Qiyin savollar': '⚡', 'Matnni tushunish': '📖', '100 ichida': '💯', 'Uch xonali sonlar': '🔢', "O'lchov va vaqt": '⏰', Tenglamalar: '⚖️', "Ko'paytirish jadvali": '✖️', "Bo'lish jadvali": '➗', 'Amallar tartibi': '🔀', 'Katta sonlar': '🚀', 'Hajmli shakllar': '🧊', '2-sinf masalalari': '📖', Olimpiada: '🥇', '2-sinf yakuniy': '🏆',
+  '2-sinf: tovush va harf': '🔤', '2-sinf: imlo': '✏️', "2-sinf: so'z": '🧩', "2-sinf: so'z turlari": '🎨', '2-sinf: gap va matn': '📚',
+  '2-sinf: Hello again!': '👋', '2-sinf: 1. Transport': '🚗', '2-sinf: 2. Pets': '🐶', '2-sinf: 3. Clothes': '👕', '2-sinf: 4. Rooms': '🛋️', '2-sinf: 5. Meals': '🥕', '2-sinf: 6. Activities': '🎾', '2-sinf: 7. In town': '🏙️', '2-sinf: 8. On the farm': '🐄', '2-sinf: 2-sinf yakuniy': '🏆' };
 /** Bo'lim ochiq bo'lsa: [ko'rinadigan testlar, orqaga, sarlavha]. Bo'limda test qolmagan bo'lsa, fan sahifasi */
 function partView(id, all) {
   const list = openPart && inParts(all) ? all.filter(t => (t.part || OTHER) === openPart) : [];
-  if (list.length) return [list, to(subjectName(id), () => { openPart = null; subjectPage(id); }), openPart];
+  if (list.length) return [list, to(subjectName(id), () => { openPart = null; subjectPage(id); }), partName(openPart)];
   openPart = null;
   return [all, to('Fanlar', goHome), subjectName(id)];
 }
@@ -527,12 +547,20 @@ function childHome() {
   page('home', null,
     el('div', { class: 'top hello' }, face(home.name, tgUser.photo_url), el('div', {}, el('h1', {}, 'Salom, ' + home.name.split(' ')[0] + '! 👋'), el('p', {}, 'Bugun nimani o\'rganamiz?')),
       el('span', { class: 'fire', role: 'img', 'aria-label': `Ketma-ket ${home.streak} kun` }, '🔥', String(home.streak)), sun()),
+    ...offerCards(),
+    home.classes.length > 1 && el('div', { class: 'seg kls', role: 'group', 'aria-label': 'Sinf' }, home.classes.map(c => el('button', { 'aria-pressed': String(c.id === klass), onclick: () => { useClass(home, c.id); childHome(); } }, c.name))),
     next ? el('div', { class: 'hero' }, icon('cup'), el('h2', {}, plain(next.title)), el('p', {}, `${subjectName(next.subject)}, ${next.count} ta savol`), el('button', { onclick: () => play(next.id) }, 'Boshlash ›'))
       : el('div', { class: 'hero blue' }, icon('cup'), el('h2', {}, left ? 'Hammasini yechding! 🏆' : "Hozircha test yo'q 🎈"), el('p', {}, left ? 'Endi har kuni yangi topshiriq va cheksiz misollar bor.' : "O'qituvching yangi test ochsa, shu yerda chiqadi."), el('button', { onclick: sumsPage }, 'Misollar ›')),
     ...contestCards(),
     ...drillCards(),
     ...subjectCards(list => `${list.filter(t => t.stars).length} / ${list.length} yechildi`, false));
 }
+
+/** O'qituvchi boshqa sinf testlariga taklif qilgan */
+const offerCards = () => home.offers.map(o => {
+  const go = el('button', { onclick: () => act(go, async () => { home = await call('offer_accept', { class: o.class }); useClass(home, o.class); childHome(); party('🎓', 40); }) }, 'Qabul qilaman');
+  return el('div', { class: 'hero blue' }, icon('cup'), el('h2', {}, 'Seni taklif qilishdi! 🎓'), el('p', {}, `Yaxshi natijalaring uchun «${o.name}» testlari ochiladi: ${o.tests} ta. Hozirgi testlaring ham qoladi.`), go);
+});
 
 /** Haftalik musobaqa: hozirgi o'rni, dushanba va seshanba kuni o'tgan hafta g'oliblari ham */
 const daysLeft = n => n ? `${n} kun qoldi` : 'bugun oxirgi kun';
@@ -546,6 +574,8 @@ function contestCards() {
   return [el('h2', {}, 'Haftalik musobaqa'),
     el('button', { class: 'task', onclick: go }, el('span', { class: 'pic sm', style: '--c:#d97706' }, icon('cup')),
       el('span', {}, el('b', {}, c.place ? `Sen ${c.place}-o'rindasan` : 'Hali qatnashmading'), el('small', {}, `${text}, ${daysLeft(c.left)}`)), el('span', { class: 'end' }, '›')),
+    el('div', { class: 'card' }, el('div', { class: 'row' }, el('b', {}, 'Sinf maqsadi'), el('span', { class: 'muted' }, `${c.team.points} / ${c.team.goal} ball`)), el('div', { class: 'meter' }, el('i', { style: `width:${Math.min(100, 100 * c.team.points / c.team.goal)}%` })),
+      el('p', { class: 'muted', style: 'margin:8px 0 0' }, c.team.points >= c.team.goal ? 'Bajarildi! Hammangiz barakalla 🎉' : "Hammaning bu haftadagi bali qo'shiladi")),
     ...(c.fresh && c.winners.length ? winnersCard(c.winners) : [])];
 }
 
@@ -557,7 +587,56 @@ function drillCards() {
       el('span', {}, el('b', {}, 'Kunlik topshiriq'), el('small', {}, d.done ? `Bajarildi: ${d.total} tadan ${d.score}. Yangisi ertaga` : d.answered ? `${d.answered} / ${d.total} savol yechildi` : `${d.total} ta savol, har kuni yangi`)),
       el('span', { class: 'end' }, d.done ? '✓' : d.answered ? 'Davom ›' : 'Boshlash ›')),
     el('div', { class: 'duo' }, tile('sums', '#5b5fef', 'Misollar', 'Cheksiz mashq', sumsPage),
-      tile('redo', '#e11d48', 'Xatolarim', home.wrong ? `${home.wrong} ta savol` : "Xato yo'q", home.wrong ? () => drill('xato') : null))];
+      tile('redo', '#e11d48', 'Xatolarim', home.wrong ? `${home.wrong} ta savol` : "Xato yo'q", home.wrong ? () => drill('xato') : null),
+      tile('clock', '#0d9488', "Tezlik o'yini", home.speed.best ? `Rekording: ${home.speed.best}` : '60 soniya', speedPage),
+      tile('ears', '#8a4fd0', 'Eshitib top', "Inglizcha so'zlar", () => drill('tingla')))];
+}
+
+/** Tezlik o'yini: 60 soniyada nechta misol. To'g'risini sahifa darhol ko'rsatadi, natijani server qayta sanaydi */
+function speedPage() {
+  page('home', to('Asosiy', goHome), el('h1', {}, "Tezlik o'yini ⏱"), el('div', { class: 'card' }, el('p', { style: 'margin:0' }, "60 soniyada nechta misol yecha olasan? Avval osonlari chiqadi. Xato qilsang, bir soniya yo'qotasan, shuning uchun shoshma.")),
+    three([[home.speed.best, 'rekording'], [home.speed.class, 'sinf rekordi'], [60, 'soniya']]), btn('Boshlash', speedRun, 'main'));
+}
+const speedRun = () => open(async () => { const g = await call('drill', { kind: 'tez' }); return () => speedGame(g); }, to("Tezlik o'yini", speedPage));
+function speedGame(g) {
+  const picks = [], fill = el('i', { style: 'width:100%' }), clock = el('span', {}), points = el('span', {}), task = el('div', { class: 'ask sum' }), box = el('div', {});
+  let score = 0, over = false;
+  show(to("Tezlik o'yini", () => open(async () => { home = await call('load'); return speedPage; })), el('div', { class: 'bar' }, fill), el('div', { class: 'row muted' }, clock, points), task, box);
+  const here = screen, end = Date.now() + g.seconds * 1000;
+  const paint = () => {
+    const q = g.questions[picks.length], [, a, sign, b] = q.q.match(/^(\d+) ([+−]) (\d+) = \?$/), right = String(sign === '+' ? +a + +b : a - b);
+    task.textContent = q.q;
+    points.textContent = `⭐ ${score}`;
+    const options = q.o.map((text, i) => el('button', { class: 'opt', style: '--c:' + COLORS[i], onclick: () => {
+      if (over) return;
+      const good = text === right;
+      picks.push(i);
+      score += good;
+      options.forEach((o, k) => { o.disabled = true; o.classList.add(q.o[k] === right ? 'good' : k === i ? 'bad' : 'dim'); });
+      if (!good) buzz('error');
+      setTimeout(() => { if (here !== screen || over) return; picks.length < g.questions.length ? paint() : stop(); }, good ? 130 : 1000);
+    } }, el('i', {}, 'ABCDEF'[i]), el('span', {}, text)));
+    box.replaceChildren(...options);
+  };
+  const tick = () => {
+    if (here !== screen) return clearInterval(timer);
+    const left = Math.max(0, end - Date.now());
+    clock.textContent = `${Math.ceil(left / 1000)} soniya`;
+    fill.style.width = left / (g.seconds * 10) + '%';
+    if (left === 0) stop();
+  };
+  const stop = () => { if (!over) { over = true; clearInterval(timer); open(() => send(), to("Tezlik o'yini", speedPage)); } };
+  const send = async () => { const r = await call('speed_end', { attempt: g.attempt, picks }); return () => speedEnd(r); };
+  const timer = setInterval(tick, 200);
+  paint();
+  tick();
+}
+function speedEnd(r) {
+  const record = r.score > home.speed.best;
+  home.speed = { best: r.best, class: r.class };
+  show(to('Asosiy', goHome), el('div', { class: 'end-screen' }, el('div', { style: 'font-size:72px;line-height:1.1' }, record ? '🏆' : '⏱'), el('h1', {}, record ? 'Yangi rekord!' : 'Vaqt tugadi'),
+    el('p', { class: 'score' }, `60 soniyada ${r.score} ta to'g'ri misol`)), three([[r.score, 'hozir'], [r.best, 'rekording'], [r.class, 'sinf rekordi']]), btn('Yana bir marta', speedRun, 'main'), btn('Asosiy sahifa', goHome));
+  if (record) party('🏆', 40);
 }
 const steps = n => el('span', { class: 'steps', 'aria-hidden': 'true' }, [1, 2, 3].map(i => el('i', { class: i <= n ? 'on' : '' })));
 function sumsPage() {
@@ -576,24 +655,21 @@ function drill(kind, topic) {
 function drillEnd(g, r) {
   const total = g.questions.length, up = r.level - g.level;
   const text = { kunlik: 'Kunlik topshiriq bajarildi.' + (r.score ? ` +${r.score} ball` : ''), xato: r.score ? `${r.score} ta xato tuzatildi` : "Bu savollarni yana bir bor ko'rib chiq",
+    tingla: `${r.score} ta so'zni eshitib topding 🎧`,
     misol: up > 0 ? `Daraja oshdi: ${r.level_name}` : up < 0 ? `Endi osonroq misollar: ${r.level_name}` : `Daraja: ${g.level_name || r.level_name}` }[g.drill];
+  const again = { misol: 'Yana 10 ta misol', tingla: "Yana 10 ta so'z" }[g.drill];
   show(g.leave, el('div', { class: 'end-screen' }, el('div', { class: 'stars', role: 'img', 'aria-label': r.stars + ' yulduz' }, [1, 2, 3].map(i => el('span', {}, i <= r.stars ? '★' : el('i', {}, '★')))),
     el('h1', {}, text), el('p', { class: 'score' }, `${total} tadan ${r.score} ta to'g'ri`)),
-    g.drill === 'misol' && btn('Yana 10 ta misol', () => drill('misol', g.topic), 'main'), btn(g.drill === 'misol' ? 'Boshqa mavzu' : 'Asosiy sahifa', g.leave, g.drill === 'misol' ? '' : 'main'));
+    again && btn(again, () => drill(g.drill, g.topic), 'main'), btn(g.drill === 'misol' ? 'Boshqa mavzu' : 'Asosiy sahifa', g.leave, again ? '' : 'main'));
   if (r.stars === 3) party(null, 30);
 }
 
 function childSubject(id) {
-  const [list, back, name] = partView(id, home.tests.filter(t => t.subject === id)), many = new Set(list.map(t => t.class)).size > 1;
-  let n = 0;
+  const [list, back, name] = partView(id, home.tests.filter(t => t.subject === id));
   if (!openPart && inParts(list)) return page('home', back, el('h1', {}, name), ...partCards(id, list, own => `${own.filter(t => t.stars).length} tasi yechildi`, own => own.every(t => t.stars)));
   page('home', back, el('h1', {}, name),
-    ...list.flatMap((t, i) => {
-      const fresh = many && (i === 0 || list[i - 1].class !== t.class);
-      if (fresh) n = 0;
-      return [fresh && el('h2', {}, t.class), el('button', { class: 'item', onclick: () => play(t.id) }, el('span', { class: 'num' }, String(++n)),
-        el('span', {}, el('b', {}, plain(t.title)), el('small', {}, t.count + ' ta savol')), t.stars ? starRow(t.stars) : el('span', { class: 'end' }, '▶️'))];
-    }).filter(Boolean),
+    ...list.map((t, i) => el('button', { class: 'item', onclick: () => play(t.id) }, el('span', { class: 'num' }, String(i + 1)),
+      el('span', {}, el('b', {}, plain(t.title)), el('small', {}, t.count + ' ta savol')), t.stars ? starRow(t.stars) : el('span', { class: 'end' }, '▶️'))),
     list.length === 0 && el('div', { class: 'card' }, el('p', {}, "Bu fanda hozircha test yo'q. 🎈")));
 }
 
@@ -609,7 +685,7 @@ function nameForm() {
 function play(testId) {
   const t = home.tests.find(x => x.id === testId);
   if (t && home.role !== 'teacher') openPart = inParts(home.tests.filter(x => x.subject === t.subject)) ? t.part || OTHER : null;
-  const leave = home.role === 'teacher' ? to('Test', () => openTest(testId)) : t ? to(openPart || subjectName(t.subject), () => goSubject(t.subject)) : to('Fanlar', goHome);
+  const leave = home.role === 'teacher' ? to('Test', () => openTest(testId)) : t ? to(openPart ? partName(openPart) : subjectName(t.subject), () => goSubject(t.subject)) : to('Fanlar', goHome);
   open(async () => {
     const g = await call('start', { test: testId });
     return () => question({ ...g, n: g.answered, testId, leave });
@@ -645,6 +721,11 @@ function hear(name, label, text) {
   return b;
 }
 
+/** Matnli savol: avval hikoya, ostida savolning o'zi */
+function askText(text) {
+  const m = text.length > 110 && text.match(/^(.{60,}[.!»]) (?=[A-ZO«])(.+\?)$/);
+  return m ? [el('p', { class: 'story' }, m[1]), m[2]] : [text];
+}
 function question(g) {
   const q = g.questions[g.n], total = g.questions.length, last = g.n === total - 1;
   const fill = el('i', { style: `width:${100 * g.n / total}%` });
@@ -673,6 +754,7 @@ function question(g) {
         say.textContent = hot ? `🔥 Ketma-ket ${g.streak} ta to'g'ri!` : `${word} ${face}`;
         party(hot ? '🔥' : face, hot ? 30 : 18);
       } else say.textContent = "Hechqisi yo'q, to'g'risi yashil 💚";
+      if (r.word) say.textContent = `${q.o[r.correct]} ${r.word}`;
       buzz(right ? 'success' : 'error');
       fill.style.width = 100 * (g.n + 1) / total + '%';
       g.score = r.score;
@@ -686,10 +768,12 @@ function question(g) {
       lock(false); // javob yozilib qolgan bo'lsa ham xavfsiz: server birinchisini saqlaydi
     }
   }
+  const sound = q.s && hear(q.s, 'savoldagi so\'z', 'Eshitish'), row = options.map((o, i) => q.os && q.os[i] ? el('div', { class: 'hears' }, o, hear(q.os[i], q.o[i])) : o);
   show(to(g.leave.label, () => ask(g.drill ? 'Chiqasanmi? Bugun shu joydan davom etsang bo\'ladi.' : "Testdan chiqasanmi? Keyin shu joydan davom etasan.", g.leave)),
     el('div', { class: 'bar' }, fill), el('div', { class: 'row muted' }, el('span', {}, `Savol ${g.n + 1} / ${total}`), el('span', {}, `⭐ ${g.score}`)),
-    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : /^[\d\s+−×:()]+= \?$/.test(q.q) && q.q.length < 16 ? ' sum' : '') }, q.q, q.s && hear(q.s, 'savoldagi so\'z', 'Eshitish')),
-    ...options.map((o, i) => q.os && q.os[i] ? el('div', { class: 'hears' }, o, hear(q.os[i], q.o[i])) : o), say, next);
+    el('div', { class: 'ask' + (q.q.length > 110 ? ' long' : /^[\d\s+−×:()]+= \?$/.test(q.q) && q.q.length < 16 ? ' sum' : '') }, askText(q.q), sound),
+    ...(q.pics ? [el('div', { class: 'pics' }, row)] : row), say, next);
+  if (q.pics && sound) sound.click(); // so'z o'zi aytiladi, telefon ruxsat bermasa, bola tugmani bosadi
 }
 
 function finish(g, r) {
@@ -753,9 +837,32 @@ function teacherStats() {
     el('span', { style: 'flex:1;min-width:0' }, el('b', {}, c.name), el('small', {}, c.tests ? `${c.tests} ta test, ${c.percent}% to'g'ri` : 'Hali test yechmagan')), el('span', { class: 'end' }, `🏅 ${c.points}`));
   page('stats', null, title('Statistika', home.class.name),
     three([[all.length, 'bola'], [did.length, 'test yechgan'], [(did.length ? Math.round(did.reduce((n, c) => n + c.percent, 0) / did.length) : 0) + '%', "o'rtacha natija"]]),
-    home.classes.length > 1 && btn('Boshqa sinf', () => classList(to('Statistika', statsPage))), btn("🏆 Haftalik g'oliblar", winnersPage), el('h2', {}, "O'quvchilar"),
+    home.classes.length > 1 && btn('Boshqa sinf', () => classList(to('Statistika', statsPage))), btn("🏆 Haftalik g'oliblar", winnersPage), !home.class.view && otherClasses().length > 0 && btn('🎓 Kuchlilarni boshqa sinfga taklif', offersPage), el('h2', {}, "O'quvchilar"),
     ...(all.length ? all.sort((a, b) => b.points - a.points).map(row) : [el('div', { class: 'card' }, el('p', {}, 'Hali hech kim kirmagan. Sinf havolasini ota-onalar guruhiga yuboring.'))]),
     canShare() && btn('🔗 Sinf havolasini ulashish', shareClass), out.length > 0 && el('h2', {}, "Ro'yxatdan chiqarilganlar"), ...out.map(row));
+}
+
+/** Kuchli bolalarni boshqa sinf (masalan, 2-sinf) testlariga taklif qilish. Bola o'z sinfida ham qoladi */
+const otherClasses = () => home.classes.filter(c => !c.view && c.id !== home.class.id);
+let offerTo = 0;
+const offersPage = () => open(async () => {
+  const list = otherClasses(), goal = list.find(c => c.id === offerTo) || list.find(c => /^2/.test(c.name)) || list[0];
+  offerTo = goal.id;
+  const { rows } = await call('offers', { class: home.class.id, to: goal.id });
+  return () => offerTable(rows, list, goal);
+}, to('Statistika', statsPage));
+function offerTable(rows, list, goal) {
+  const set = (b, r, on) => act(b, async () => { const got = await call('offer', { class: home.class.id, to: goal.id, child: r.id, on }); offerTable(got.rows, list, goal); });
+  const row = r => {
+    const b = el('button', { class: 'item', disabled: r.state === 'in', onclick: () => r.state ? ask(`${r.name}: taklifni qaytarib olasizmi?`, () => set(b, r, false)) : set(b, r, true) }, face(r.name),
+      el('span', { style: 'flex:1;min-width:0' }, el('b', {}, r.name), el('small', {}, `${r.points} ball, ${r.percent}% to'g'ri`)), el('span', { class: 'tag' + (r.state ? ' on' : '') }, { in: "Qo'shildi ✓", offered: 'Taklif qilindi' }[r.state] || '+ Taklif'));
+    return b;
+  };
+  const best = rows.filter(r => r.advised), rest = rows.filter(r => !r.advised);
+  show(to('Statistika', statsPage), el('h1', {}, 'Kuchlilarni taklif qilish'), el('p', { class: 'muted' }, `Bosgan bolangizga bot xabar yuboradi. Qabul qilsa, unga «${goal.name}» testlari ham ochiladi, ${home.class.name} testlari joyida qoladi.`),
+    list.length > 1 && el('label', {}, 'Qaysi sinfga', picker('Sinfni tanlang', list.map(c => [c.id, c.name]), goal.id, v => { offerTo = +v; offersPage(); })),
+    best.length > 0 && el('h2', {}, 'Tavsiya: eng kuchlilari'), ...best.map(row), rest.length > 0 && el('h2', {}, 'Boshqa bolalar'), ...rest.map(row),
+    rows.length === 0 && el('div', { class: 'card' }, el('p', {}, 'Hali hech kim test yechmagan.')));
 }
 
 /** O'qituvchiga: har haftaning g'oliblari */
@@ -818,12 +925,13 @@ const LEVELS = [[0, 'Boshlovchi'], [50, 'Izlanuvchi'], [150, 'Zukko'], [300, "Bi
 function mePage() { return home.role === 'teacher' ? teacherMe() : open(async () => { home = await call('load'); const { weeks } = await call('week'); return () => childMe(weeks); }, to('Asosiy', goHome)); }
 function childMe(weeks) {
   const p = home.points, at = LEVELS.filter(l => l[0] <= p).length - 1, next = LEVELS[at + 1], from = LEVELS[at][0];
-  const gold = home.tests.filter(t => t.stars === 3).length;
+  const gold = home.all.filter(t => t.stars === 3).length;
   // Har qatorda bitta nishon: olgani va keyingisigacha qancha qolgani
   const rows = [['📚', 'test', home.solved, [1, 10, 25, 50, 100, 150]], ['🔥', 'kun ketma-ket', home.best_streak, [3, 7, 14, 30, 60]], ['⭐', 'testda 3 yulduz', gold, [5, 25, 50, 100, 150]],
-    ['🎯', 'kunlik topshiriq', home.daily.count, [1, 7, 30, 100]], ['🧮', "misol to'g'ri", home.sums, [50, 200, 500, 1000, 3000]], ['🔁', 'xato tuzatildi', home.fixed, [10, 50, 150, 400]]]
+    ['🎯', 'kunlik topshiriq', home.daily.count, [1, 7, 30, 100]], ['🧮', "misol to'g'ri", home.sums, [50, 200, 500, 1000, 3000]], ['🔁', 'xato tuzatildi', home.fixed, [10, 50, 150, 400]],
+    ['⏱', 'misol 60 soniyada', home.speed.best, [10, 15, 20, 25, 30]], ['🎧', "so'z eshitib topildi", home.heard, [10, 50, 200, 500]]]
     .map(([e, text, n, marks]) => { const got = marks.filter(m => n >= m).pop(), goal = marks.find(m => n < m); return { e, on: !!got, text: `${got || marks[0]} ${text}`, n, goal }; });
-  const masters = shownSubjects().map(s => { const own = home.tests.filter(t => t.subject === s.id), n = own.filter(t => t.stars).length; return { e: '🎓', on: own.length > 0 && n === own.length, text: s.name + ' ustasi', n, goal: n < own.length ? own.length : 0, own: own.length }; }).filter(b => b.own);
+  const masters = shownSubjects().map(s => { const own = home.all.filter(t => t.subject === s.id && t.cid === home.classes[0].id), n = own.filter(t => t.stars).length; return { e: '🎓', on: own.length > 0 && n === own.length, text: s.name + ' ustasi', n, goal: n < own.length ? own.length : 0, own: own.length }; }).filter(b => b.own);
   const badges = [...rows, ...masters];
   page('user', null, title('Men'),
     el('div', { class: 'me-page' }, face(home.name, tgUser.photo_url), el('h1', { style: 'margin:0' }, home.name), home.username && el('p', { class: 'muted' }, '@' + home.username), el('p', {}, el('span', { class: 'tag' }, '✨ ' + LEVELS[at][1]))),
@@ -847,7 +955,7 @@ function weekCard(weeks) {
       ...(w.active ? [
         el('div', { class: 'three' }, [[w.tests, 'test'], [`${w.active} / 7`, 'kun mashq'], [w.percent + '%', "to'g'ri javob"]].map(([a, b]) => el('div', {}, el('b', {}, String(a)), el('span', {}, b)))),
         el('div', { class: 'week' }, w.days.map((d, i) => el('div', { class: d ? '' : 'none' }, d ? String(d) : '', el('i', { style: `height:${Math.round(70 * d / top)}px` }), ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'][i]))),
-        w.drills > 0 && el('p', { class: 'muted', style: 'margin:12px 0 0' }, `Bundan tashqari ${w.drills} marta misol va xatolar ustida ishladi.`),
+        w.drills > 0 && el('p', { class: 'muted', style: 'margin:12px 0 0' }, `Bundan tashqari ${w.drills} marta mashq va o'yin qildi.`),
         ...w.subjects.map(s => el('div', { style: 'margin-top:14px;--c:' + LOOK[s.id][0] }, el('div', { class: 'row' }, el('span', {}, subjectName(s.id)), el('b', {}, s.percent + '%')), el('div', { class: 'meter' }, el('i', { style: `width:${s.percent}%` })))),
         w.weak.length > 0 && el('div', { style: 'margin-top:18px' }, el('b', {}, 'Takrorlash kerak'), w.weak.map(x => el('div', { class: 'row', style: 'gap:12px;margin-top:6px' }, el('span', {}, plain(x.title)), el('span', { class: 'muted', style: 'flex:none' }, `${x.total} tadan ${x.score}`)))),
       ].filter(Boolean) : [el('p', { class: 'muted', style: 'margin:0' }, n ? "O'tgan hafta mashq qilinmagan." : 'Bu hafta hali mashq qilinmadi. Kunlik topshiriqdan boshlasa bo\'ladi.')]));
@@ -1104,7 +1212,9 @@ function openLink() {
   linked = 0;
   if (!id) return false;
   if (home.role === 'teacher') { openTest(id); return true; } // boshqa sinfida bo'lishi mumkin
-  if (!home.tests.some(t => t.id === id)) return false;
+  const t = home.all.find(x => x.id === id);
+  if (!t) return false;
+  useClass(home, t.cid);
   play(id);
   return true;
 }

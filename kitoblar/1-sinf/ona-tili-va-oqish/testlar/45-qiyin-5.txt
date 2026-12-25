@@ -1,0 +1,92 @@
+Mavzu: 45. So'zlardan gap tuzamiz
+Bo'lim: Qiyin savollar
+
+1. So'zlardan to'g'ri gap tuzing: kitob, Lola, o'qidi
+A) Kitob Lola o'qidi.
+B) Lola kitob o'qidi.
+C) O'qidi kitob Lola.
+Javob: B
+
+2. So'zlardan to'g'ri gap tuzing: suv, gulga, quydim
+A) Suvga gul quydim.
+B) Gulga suv quydim.
+C) Quydim suvga gul.
+Javob: B
+
+3. So'zlardan to'g'ri gap tuzing: bordi, maktabga, Anvar
+A) Bordi Anvarga maktab.
+B) Maktab Anvarga bordi.
+C) Anvar maktabga bordi.
+Javob: C
+
+4. Qaysi gap ma'noli?
+A) Baliq daraxtda suzadi.
+B) Suv baliqda suzadi.
+C) Baliq suvda suzadi.
+Javob: C
+
+5. Endi buni toping: Qaysi gap ma'noli?
+A) Sut mushukni ichdi.
+B) Kitob mushukni o'qidi.
+C) Mushuk sichqonni ko'rdi.
+Javob: C
+
+6. Qaysi gapda so'zlar tartibi to'g'ri?
+A) Juda bugun issiq havo.
+B) Issiq juda havo bugun.
+C) Bugun havo juda issiq.
+Javob: C
+
+7. Gapni to'ldiring: Quyosh ... porlaydi.
+A) sakrab
+B) charaqlab
+C) yugurib
+Javob: B
+
+8. Gapni to'ldiring: Bolalar hovlida to'p ...
+A) o'ynashdi
+B) o'qishdi
+C) yozishdi
+Javob: A
+
+9. Gapni to'ldiring: Men ukam ... kattaman.
+A) dan
+B) ni
+C) ga
+Javob: A
+
+10. Gapni to'ldiring: Oyim bozor... keldi.
+A) ning
+B) dan
+C) ni
+Javob: B
+
+11. Gapni to'ldiring: Kitob... rasmi chiroyli.
+A) ning
+B) dan
+C) ga
+Javob: A
+
+12. Gapni to'ldiring: Yomg'ir yog'di, shuning uchun ...
+A) qor erimadi
+B) yer ho'l bo'ldi
+C) yer qurib qoldi
+Javob: B
+
+13. Gapni to'ldiring: Agar tishimni yuvsam, ...
+A) tishim sarg'ayadi
+B) tishim og'riydi
+C) tishim sog'lom bo'ladi
+Javob: C
+
+14. «Nega kech qolding?» gapining oxiriga nega shu belgi qo'yilgan?
+A) Quvonch bor
+B) Buyruq bor
+C) So'roq bor
+Javob: C
+
+15. Qaysi gapda so'z ortiqcha?
+A) Men bugun keldim.
+B) Men ertalab keldim.
+C) Men bugun ertaga keldim.
+Javob: C

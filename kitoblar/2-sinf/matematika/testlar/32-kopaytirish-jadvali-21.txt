@@ -1,0 +1,107 @@
+Mavzu: 110. Ko'paytirishga masalalar
+Bo'lim: Ko'paytirish jadvali
+
+1. Har bir qutida 5 tadan shar bor. 8 ta qutida jami nechta shar bor?
+A) 13
+B) 40
+C) 35
+D) 41
+Javob: B
+
+2. Sardorda 5 ta gilos bor. Madinada undan 9 marta ko'p. Madinada nechta gilos bor?
+A) 50
+B) 47
+C) 45
+D) 14
+Javob: C
+
+3. Har bir qutida 6 tadan kitob bor. 3 ta qutida jami nechta kitob bor?
+A) 18
+B) 12
+C) 9
+D) 28
+Javob: A
+
+4. Boburda 9 ta daftar bor. Zilolada undan 3 marta ko'p. Zilolada nechta daftar bor?
+A) 36
+B) 26
+C) 27
+D) 12
+Javob: C
+
+5. Har bir qutida 6 tadan daftar bor. 6 ta qutida jami nechta daftar bor?
+A) 34
+B) 36
+C) 30
+D) 12
+Javob: B
+
+6. Madinada 3 ta qalam bor. Sardorda undan 5 marta ko'p. Sardorda nechta qalam bor?
+A) 16
+B) 15
+C) 8
+D) 18
+Javob: B
+
+7. Har bir qutida 5 tadan shar bor. 5 ta qutida jami nechta shar bor?
+A) 20
+B) 25
+C) 24
+D) 10
+Javob: B
+
+8. Alida 3 ta olma bor. Madinada undan 7 marta ko'p. Madinada nechta olma bor?
+A) 23
+B) 21
+C) 10
+D) 24
+Javob: B
+
+9. Har bir qutida 4 tadan olma bor. 7 ta qutida jami nechta olma bor?
+A) 28
+B) 11
+C) 38
+D) 24
+Javob: A
+
+10. Lolada 8 ta marka bor. Valida undan 9 marta ko'p. Valida nechta marka bor?
+A) 17
+B) 70
+C) 72
+D) 80
+Javob: C
+
+11. Har bir qutida 8 tadan yong'oq bor. 8 ta qutida jami nechta yong'oq bor?
+A) 64
+B) 74
+C) 56
+D) 16
+Javob: A
+
+12. Valida 5 ta qalam bor. Lolada undan 3 marta ko'p. Lolada nechta qalam bor?
+A) 8
+B) 15
+C) 16
+D) 20
+Javob: B
+
+13. Har bir qutida 8 tadan tugma bor. 9 ta qutida jami nechta tugma bor?
+A) 72
+B) 64
+C) 74
+D) 17
+Javob: A
+
+14. Lolada 6 ta kitob bor. Jasurda undan 7 marta ko'p. Jasurda nechta kitob bor?
+A) 40
+B) 42
+C) 48
+D) 13
+Javob: B
+
+15. Har bir qutida 6 tadan qalam bor. 3 ta qutida jami nechta qalam bor?
+A) 17
+B) 12
+C) 18
+D) 9
+Javob: C

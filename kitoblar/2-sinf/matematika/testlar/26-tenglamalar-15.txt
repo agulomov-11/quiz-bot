@@ -1,0 +1,107 @@
+Mavzu: 104. Tenglamalar: ko'paytirish va bo'lish
+Bo'lim: Tenglamalar
+
+1. x × 3 = 9. x nechaga teng?
+A) 9
+B) 1
+C) 6
+D) 3
+Javob: D
+
+2. x : 9 = 8. x nechaga teng?
+A) 82
+B) 81
+C) 72
+D) 17
+Javob: C
+
+3. 25 : x = 5. x nechaga teng?
+A) 4
+B) 20
+C) 3
+D) 5
+Javob: D
+
+4. x × 7 = 28. x nechaga teng?
+A) 28
+B) 4
+C) 6
+D) 21
+Javob: B
+
+5. x : 8 = 7. x nechaga teng?
+A) 15
+B) 66
+C) 64
+D) 56
+Javob: D
+
+6. 10 : x = 5. x nechaga teng?
+A) 5
+B) 1
+C) 2
+D) 3
+Javob: C
+
+7. x × 3 = 18. x nechaga teng?
+A) 18
+B) 6
+C) 15
+D) 8
+Javob: B
+
+8. x : 4 = 3. x nechaga teng?
+A) 12
+B) 16
+C) 7
+D) 11
+Javob: A
+
+9. 45 : x = 9. x nechaga teng?
+A) 9
+B) 5
+C) 36
+D) 4
+Javob: B
+
+10. x × 5 = 40. x nechaga teng?
+A) 40
+B) 7
+C) 8
+D) 35
+Javob: C
+
+11. x : 6 = 3. x nechaga teng?
+A) 18
+B) 24
+C) 9
+D) 20
+Javob: A
+
+12. 4 : x = 2. x nechaga teng?
+A) 12
+B) 4
+C) 2
+D) 3
+Javob: C
+
+13. x × 4 = 12. x nechaga teng?
+A) 12
+B) 1
+C) 3
+D) 8
+Javob: C
+
+14. x : 2 = 3. x nechaga teng?
+A) 16
+B) 6
+C) 5
+D) 8
+Javob: B
+
+15. 21 : x = 3. x nechaga teng?
+A) 3
+B) 7
+C) 18
+D) 9
+Javob: B

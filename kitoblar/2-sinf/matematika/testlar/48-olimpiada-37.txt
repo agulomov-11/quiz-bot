@@ -1,0 +1,107 @@
+Mavzu: 126. Son o'yladim
+Bo'lim: Olimpiada
+
+1. Bir son o'yladim. Uni 5 ga ko'paytirib, 8 ni qo'shdim, 28 chiqdi. Qaysi sonni o'yladim?
+A) 5
+B) 6
+C) 4
+D) 20
+Javob: C
+
+2. Bir son o'yladim. Uni 3 ga ko'paytirib, 4 ni ayirdim, 20 chiqdi. Qaysi sonni o'yladim?
+A) 8
+B) 7
+C) 10
+D) 24
+Javob: A
+
+3. Bir sonni 6 ga bo'lib, 7 ni qo'shdim, 12 chiqdi. Avvalgi son qaysi?
+A) 36
+B) 5
+C) 30
+D) 32
+Javob: C
+
+4. Bir songa 6 ni qo'shib, natijani 2 ga ko'paytirdim, 28 chiqdi. Avvalgi son qaysi?
+A) 8
+B) 10
+C) 9
+D) 14
+Javob: A
+
+5. Bir son o'yladim. Uni 2 ga ko'paytirib, 11 ni qo'shdim, 27 chiqdi. Qaysi sonni o'yladim?
+A) 8
+B) 16
+C) 7
+D) 10
+Javob: A
+
+6. Bir son o'yladim. Uni 4 ga ko'paytirib, 1 ni ayirdim, 15 chiqdi. Qaysi sonni o'yladim?
+A) 4
+B) 3
+C) 6
+D) 16
+Javob: A
+
+7. Bir sonni 2 ga bo'lib, 6 ni qo'shdim, 10 chiqdi. Avvalgi son qaysi?
+A) 4
+B) 9
+C) 10
+D) 8
+Javob: D
+
+8. Bir songa 12 ni qo'shib, natijani 2 ga ko'paytirdim, 40 chiqdi. Avvalgi son qaysi?
+A) 18
+B) 9
+C) 20
+D) 8
+Javob: D
+
+9. Bir son o'yladim. Uni 4 ga ko'paytirib, 5 ni qo'shdim, 29 chiqdi. Qaysi sonni o'yladim?
+A) 16
+B) 24
+C) 6
+D) 8
+Javob: C
+
+10. Bir son o'yladim. Uni 3 ga ko'paytirib, 1 ni ayirdim, 23 chiqdi. Qaysi sonni o'yladim?
+A) 24
+B) 7
+C) 18
+D) 8
+Javob: D
+
+11. Bir sonni 6 ga bo'lib, 3 ni qo'shdim, 7 chiqdi. Avvalgi son qaysi?
+A) 24
+B) 34
+C) 4
+D) 30
+Javob: A
+
+12. Bir songa 6 ni qo'shib, natijani 2 ga ko'paytirdim, 26 chiqdi. Avvalgi son qaysi?
+A) 13
+B) 8
+C) 7
+D) 9
+Javob: C
+
+13. Bir son o'yladim. Uni 3 ga ko'paytirib, 6 ni qo'shdim, 27 chiqdi. Qaysi sonni o'yladim?
+A) 21
+B) 7
+C) 9
+D) 17
+Javob: B
+
+14. Bir son o'yladim. Uni 3 ga ko'paytirib, 1 ni ayirdim, 20 chiqdi. Qaysi sonni o'yladim?
+A) 21
+B) 6
+C) 7
+D) 9
+Javob: C
+
+15. Bir sonni 3 ga bo'lib, 9 ni qo'shdim, 14 chiqdi. Avvalgi son qaysi?
+A) 15
+B) 18
+C) 5
+D) 25
+Javob: A

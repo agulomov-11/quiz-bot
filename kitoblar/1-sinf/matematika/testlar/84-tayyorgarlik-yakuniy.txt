@@ -1,0 +1,107 @@
+Mavzu: 89. Tayyorgarlik: yakuniy test
+Bo'lim: 2-sinfga tayyorgarlik
+
+1. 40 − 10 = ?
+A) 40
+B) 3
+C) 30
+D) 32
+Javob: C
+
+2. 87 + 10 = ?
+A) 98
+B) 99
+C) 97
+D) 90
+Javob: C
+
+3. 14 − 4 = ?
+A) 10
+B) 9
+C) 4
+D) 12
+Javob: A
+
+4. 50 − 9 = ?
+A) 40
+B) 51
+C) 41
+D) 43
+Javob: C
+
+5. 88 ga nechani qo'shsak, 90 bo'ladi?
+A) 2
+B) 4
+C) 12
+D) 8
+Javob: A
+
+6. 61 ga nechani qo'shsak, 70 bo'ladi?
+A) 9
+B) 19
+C) 8
+D) 1
+Javob: A
+
+7. 9 + 9 + 9 = ?
+A) 26
+B) 36
+C) 27
+D) 18
+Javob: C
+
+8. 7 + 7 + 7 = ?
+A) 28
+B) 21
+C) 14
+D) 20
+Javob: B
+
+9. 3 + 3 + 3 = ?
+A) 9
+B) 6
+C) 12
+D) 8
+Javob: A
+
+10. 16 + (11 − 6) = ?
+A) 33
+B) 21
+C) 31
+D) 23
+Javob: B
+
+11. 31 − (15 − 7) = ?
+A) 9
+B) 23
+C) 24
+D) 25
+Javob: B
+
+12. 30 − (10 − 7) = ?
+A) 13
+B) 28
+C) 25
+D) 27
+Javob: D
+
+13. 1 soatda 60 minut bor. 40 minut o'tdi. Soat to'lishiga necha minut qoldi?
+A) 21
+B) 20
+C) 30
+D) 40
+Javob: B
+
+14. 1 dm da 10 sm bor. 5 dm necha santimetr?
+A) 50
+B) 49
+C) 5
+D) 15
+Javob: A
+
+15. 1 dm da 10 sm bor. 4 dm necha santimetr?
+A) 40
+B) 38
+C) 4
+D) 14
+Javob: A

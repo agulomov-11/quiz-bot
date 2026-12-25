@@ -1,0 +1,92 @@
+Mavzu: 44. I've got a car. Has he got a plane?
+Bo'lim: 2-sinf: 1. Transport
+
+1. «I've got a tractor.» o'zbekcha nima?
+A) Menda traktor bor.
+B) Traktor katta.
+C) Menda traktor yo'q.
+Javob: A
+
+2. «He's got a helicopter.» o'zbekcha nima?
+A) Vertolyot uchdi.
+B) Menda vertolyot bor.
+C) Unda vertolyot bor.
+Javob: C
+
+3. «She's got a train.» Bu gap kim haqida?
+A) O'g'il bola
+B) O'zim
+C) Qiz bola
+Javob: C
+
+4. «He's got a train.» Bu gap kim haqida?
+A) Qiz bola
+B) O'zim
+C) O'g'il bola
+Javob: C
+
+5. «Has he got a plane?» Javobni toping
+A) Yes, it is.
+B) Yes, he has.
+C) Yes, I have.
+Javob: B
+
+6. «Has she got a car?» Javobni toping
+A) No, he hasn't.
+B) No, I can't.
+C) No, she hasn't.
+Javob: C
+
+7. «Have you got a boat?» Javobni toping
+A) Yes, she has.
+B) Yes, he has.
+C) Yes, I have.
+Javob: C
+
+8. O'yinchoqni navbat bilan o'ynash uchun nima deymiz?
+A) Go away!
+B) Can I have a turn, please?
+C) Good night!
+Javob: B
+
+9. «Can I have a turn, please?» o'zbekcha nima?
+A) Men ketdim
+B) Menga ham navbat bering
+C) Bu meniki
+Javob: B
+
+10. Suvda qaysi biri suzadi?
+A) tractor
+B) bus
+C) boat
+Javob: C
+
+11. Dalani qaysi biri haydaydi?
+A) train
+B) tractor
+C) plane
+Javob: B
+
+12. Osmonda qaysi biri uchadi?
+A) lorry
+B) motorbike
+C) helicopter
+Javob: C
+
+13. Relsda qaysi biri yuradi?
+A) bus
+B) boat
+C) train
+Javob: C
+
+14. Og'ir yukni qaysi biri tashiydi?
+A) bike
+B) motorbike
+C) lorry
+Javob: C
+
+15. Qaysi birida ikkita g'ildirak bor?
+A) motorbike
+B) bus
+C) lorry
+Javob: A

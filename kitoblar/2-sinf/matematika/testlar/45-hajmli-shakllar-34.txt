@@ -1,0 +1,107 @@
+Mavzu: 123. Kub, shar, aylana va doira
+Bo'lim: Hajmli shakllar
+
+1. Kubning nechta yog'i (tekis tomoni) bor?
+A) 6
+B) 8
+C) 12
+D) 4
+Javob: A
+
+2. Kubning nechta uchi (burchagi) bor?
+A) 8
+B) 6
+C) 4
+D) 12
+Javob: A
+
+3. Kubning nechta qirrasi bor?
+A) 8
+B) 6
+C) 10
+D) 12
+Javob: D
+
+4. Koptok qaysi shaklga o'xshaydi?
+A) Konus
+B) Kub
+C) Silindr
+D) Shar
+Javob: D
+
+5. Konserva bankasi qaysi shaklga o'xshaydi?
+A) Kub
+B) Konus
+C) Shar
+D) Silindr
+Javob: D
+
+6. Muzqaymoqning uchli stakanchasi qaysi shaklga o'xshaydi?
+A) Konus
+B) Shar
+C) Kub
+D) Silindr
+Javob: A
+
+7. Aylananing markazidan chetigacha bo'lgan masofa nima deyiladi?
+A) Diametr
+B) Perimetr
+C) Radius
+D) Burchak
+Javob: C
+
+8. Aylananing radiusi 4 sm. Diametri necha santimetr?
+A) 4
+B) 16
+C) 8
+D) 2
+Javob: C
+
+9. Aylananing diametri 12 sm. Radiusi necha santimetr?
+A) 6
+B) 3
+C) 12
+D) 24
+Javob: A
+
+10. Qaysi shaklni dumalatib bo'lmaydi?
+A) Silindr
+B) Kub
+C) Shar
+D) Konus
+Javob: B
+
+11. Tanga ustidan qalam yuritsak, qaysi chiziq hosil bo'ladi?
+A) Kesma
+B) Kvadrat
+C) Aylana
+D) Uchburchak
+Javob: C
+
+12. Kubning har bir yog'i qaysi shakl?
+A) Doira
+B) Uchburchak
+C) Kvadrat
+D) Beshburchak
+Javob: C
+
+13. Kichik kublardan 2 qavat qurildi. Har qavatda 4 tadan kub bor. Jami nechta kub ishlatildi?
+A) 6
+B) 10
+C) 8
+D) 4
+Javob: C
+
+14. Kichik kublardan 3 qavat qurildi. Har qavatda 6 tadan kub bor. Jami nechta kub ishlatildi?
+A) 18
+B) 12
+C) 24
+D) 9
+Javob: A
+
+15. Aylananing ichi bilan birga qolgan shakl nima deyiladi?
+A) Radius
+B) Doira
+C) Kub
+D) Kesma
+Javob: B

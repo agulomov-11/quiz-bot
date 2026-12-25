@@ -1,0 +1,93 @@
+Mavzu: 40. Qiyin savollar: yakuniy test
+Bo'lim: Qiyin savollar
+
+1. Qaysi harf tushib qolgan? m_uth (og'iz)
+A) o
+B) i
+C) a
+Javob: A
+
+2. Qaysi harf tushib qolgan? nos_ (burun)
+A) a
+B) i
+C) e
+Javob: C
+
+3. Harflardan so'z tuzing: h - t - o - u - m
+A) cat
+B) mouth
+C) milk
+Javob: B
+
+4. Harflardan so'z tuzing: e - o - s - h - r
+A) mouth
+B) horse
+C) bird
+Javob: B
+
+5. ten − one = ?
+A) nine
+B) five
+C) eight
+Javob: A
+
+6. two + six = ?
+A) nine
+B) eight
+C) four
+Javob: B
+
+7. Qaysi so'z ortiqcha? apple, banana, chair, egg
+A) apple
+B) banana
+C) chair
+D) egg
+Javob: C
+
+8. Qaysi so'z ortiqcha? two, four, six, seven (uchtasi juft son)
+A) four
+B) six
+C) seven
+D) two
+Javob: C
+
+9. «I'm long. I've got no legs.» Bu qaysi jonivor?
+A) snake
+B) duck
+C) cow
+Javob: A
+
+10. «I can swim. I can't walk.» Bu qaysi jonivor?
+A) fish
+B) horse
+C) cat
+Javob: A
+
+11. «It's a triangle.» Savolini toping
+A) What shape is it?
+B) Where are you?
+C) Who's that?
+Javob: A
+
+12. «Where's the ball?» Javobni toping
+A) It's a ball.
+B) It's in the yard.
+C) It's red.
+Javob: B
+
+13. Bo'sh joyni to'ldiring: Wash your ... Then eat.
+A) hands
+B) books
+C) toys
+Javob: A
+
+14. «Fish can read books.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+15. «I've got two brothers and one sister.» Uning nechta akasi yoki ukasi bor?
+A) 2 ta
+B) 3 ta
+C) 1 ta
+Javob: A

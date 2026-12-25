@@ -1,0 +1,92 @@
+Mavzu: 42. Tanishamiz va harflab aytamiz
+Bo'lim: 2-sinf: Hello again!
+
+1. «What's your name?» Javobni toping
+A) I'm seven.
+B) It's a pen.
+C) My name's Anna.
+Javob: C
+
+2. «How do you spell cat?» Javobni toping
+A) C-A-T
+B) B-A-G
+C) D-O-G
+Javob: A
+
+3. «How do you spell dog?» Javobni toping
+A) C-A-T
+B) D-O-G
+C) P-E-N
+Javob: B
+
+4. «How do you spell pen?» Javobni toping
+A) P-E-N
+B) B-A-G
+C) D-O-G
+Javob: A
+
+5. «What's this?» 📖 Javobni toping
+A) It's a pen.
+B) It's a ball.
+C) It's a book.
+Javob: C
+
+6. «How do you spell your name?» o'zbekcha nima?
+A) Isming nima?
+B) Necha yoshdasan?
+C) Ismingni harflab ayt
+Javob: C
+
+7. «How old are you?» 8 yoshli bola nima deydi?
+A) I'm eight.
+B) I'm five.
+C) I'm ten.
+Javob: A
+
+8. Yangi bola bilan tanishganda nima deymiz?
+A) Sorry!
+B) Good night!
+C) Nice to meet you.
+Javob: C
+
+9. «Hello again!» o'zbekcha nima?
+A) Xayr!
+B) Rahmat!
+C) Yana salom!
+Javob: C
+
+10. «How many pencils?» ✏️✏️✏️✏️✏️✏️ Nechta?
+A) six
+B) five
+C) seven
+Javob: A
+
+11. «How many books?» 📖📖📖📖📖📖📖📖 Nechta?
+A) nine
+B) eight
+C) seven
+Javob: B
+
+12. Sondan keyin nima keladi? seven, eight, nine, ...
+A) one
+B) six
+C) ten
+Javob: C
+
+13. Orqaga sanaymiz: five, four, three, ...
+A) two
+B) one
+C) six
+Javob: A
+
+14. Qaysi son eng katta?
+A) six
+B) three
+C) nine
+Javob: C
+
+15. Qaysi son eng kichik?
+A) eight
+B) two
+C) five
+Javob: B

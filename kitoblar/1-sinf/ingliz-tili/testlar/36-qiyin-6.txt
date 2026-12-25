@@ -1,0 +1,92 @@
+Mavzu: 36. Suhbatlar
+Bo'lim: Qiyin savollar
+
+1. «Can you swim?» Javobni toping
+A) No, it isn't.
+B) No, I can't.
+C) I'm seven.
+Javob: B
+
+2. «Is it a robot?» Javobni toping
+A) Yes, I do.
+B) Yes, I can.
+C) Yes, it is.
+Javob: C
+
+3. «Do you like cheese?» Javobni toping
+A) Yes, I do.
+B) Yes, I have.
+C) Yes, it is.
+Javob: A
+
+4. «Have you got a bike?» Javobni toping
+A) Yes, it is.
+B) Yes, I have.
+C) Yes, I can.
+Javob: B
+
+5. «Where's the ball?» Javobni toping
+A) It's a ball.
+B) It's in the yard.
+C) It's red.
+Javob: B
+
+6. «What colour is it?» Javobni toping
+A) It's green.
+B) It's a cat.
+C) It's in the kitchen.
+Javob: A
+
+7. «Who's this?» Javobni toping
+A) It's a pencil.
+B) I'm fine.
+C) This is my dad.
+Javob: C
+
+8. «How old are you?» Javobni toping
+A) I'm Ali.
+B) I'm seven.
+C) I'm fine.
+Javob: B
+
+9. «What's this?» Javobni toping
+A) I'm hungry.
+B) It's a kite.
+C) It's in the yard.
+Javob: B
+
+10. «Can I have an apple, please?» Javobni toping
+A) I'm six.
+B) It's blue.
+C) Here you are.
+Javob: C
+
+11. «Thank you!» Oldin nima deyilgan?
+A) Goodbye!
+B) Here you are.
+C) Sorry!
+Javob: B
+
+12. «It's a triangle.» Savolini toping
+A) What shape is it?
+B) Where are you?
+C) Who's that?
+Javob: A
+
+13. «I'm in the kitchen.» Savolini toping
+A) Where are you?
+B) What's your name?
+C) How are you?
+Javob: A
+
+14. «My name's Lola.» Savolini toping
+A) How old are you?
+B) What's this?
+C) What's your name?
+Javob: C
+
+15. «No, I don't.» Savolini toping
+A) Do you like fish?
+B) Can you sing?
+C) Is it a doll?
+Javob: A

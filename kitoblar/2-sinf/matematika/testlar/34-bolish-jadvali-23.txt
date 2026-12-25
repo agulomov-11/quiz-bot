@@ -1,0 +1,107 @@
+Mavzu: 112. 8 va 9 ga bo'lish
+Bo'lim: Bo'lish jadvali
+
+1. 36 : 9 = ?
+A) 4
+B) 6
+C) 5
+D) 3
+Javob: A
+
+2. 40 : 8 = ?
+A) 5
+B) 4
+C) 7
+D) 6
+Javob: A
+
+3. 56 : 8 = ?
+A) 7
+B) 8
+C) 6
+D) 9
+Javob: A
+
+4. 72 : 8 = ?
+A) 11
+B) 8
+C) 9
+D) 10
+Javob: C
+
+5. 16 : 8 = ?
+A) 3
+B) 2
+C) 1
+D) 4
+Javob: B
+
+6. 72 : 9 = ?
+A) 7
+B) 8
+C) 18
+D) 9
+Javob: B
+
+7. 81 : 9 = ?
+A) 10
+B) 9
+C) 8
+D) 19
+Javob: B
+
+8. 54 : 9 = ?
+A) 4
+B) 7
+C) 6
+D) 5
+Javob: C
+
+9. 32 : 8 = ?
+A) 3
+B) 5
+C) 4
+D) 2
+Javob: C
+
+10. 45 : 9 = ?
+A) 4
+B) 6
+C) 3
+D) 5
+Javob: D
+
+11. 18 : 9 = ?
+A) 3
+B) 0
+C) 2
+D) 1
+Javob: C
+
+12. 24 : 8 = ?
+A) 4
+B) 2
+C) 3
+D) 5
+Javob: C
+
+13. 27 : 9 = ?
+A) 4
+B) 2
+C) 13
+D) 3
+Javob: D
+
+14. 63 : 9 = ?
+A) 7
+B) 6
+C) 5
+D) 8
+Javob: A
+
+15. 48 : 8 = ?
+A) 7
+B) 6
+C) 5
+D) 16
+Javob: B

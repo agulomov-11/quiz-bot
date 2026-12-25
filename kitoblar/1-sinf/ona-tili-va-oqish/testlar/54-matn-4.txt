@@ -1,0 +1,92 @@
+Mavzu: 54. Tabiat va fasllar
+Bo'lim: Matnni tushunish
+
+1. Kuz keldi. Barglar sarg'ayib, yerga to'kildi. Dehqonlar paxta va sholini yig'ib oldi. Turnalar saf tortib, issiq tomonga uchib ketdi. Qaysi fasl keldi?
+A) Yoz
+B) Kuz
+C) Bahor
+Javob: B
+
+2. Kuz keldi. Barglar sarg'ayib, yerga to'kildi. Dehqonlar paxta va sholini yig'ib oldi. Turnalar saf tortib, issiq tomonga uchib ketdi. Barglar qanday bo'ldi?
+A) Gulladi
+B) Yashillandi
+C) Sarg'aydi
+Javob: C
+
+3. Kuz keldi. Barglar sarg'ayib, yerga to'kildi. Dehqonlar paxta va sholini yig'ib oldi. Turnalar saf tortib, issiq tomonga uchib ketdi. Dehqonlar nima yig'di?
+A) Qulupnay
+B) Gul
+C) Paxta va sholi
+Javob: C
+
+4. Kuz keldi. Barglar sarg'ayib, yerga to'kildi. Dehqonlar paxta va sholini yig'ib oldi. Turnalar saf tortib, issiq tomonga uchib ketdi. Turnalar qayerga uchdi?
+A) Shimolga
+B) Issiq tomonga
+C) Tog'ga
+Javob: B
+
+5. Kuz keldi. Barglar sarg'ayib, yerga to'kildi. Dehqonlar paxta va sholini yig'ib oldi. Turnalar saf tortib, issiq tomonga uchib ketdi. «Saf tortib» nima degani?
+A) Qatorga tizilib
+B) Yashirinib
+C) Sakrab
+Javob: A
+
+6. Yomg'irdan keyin quyosh chiqdi. Osmonda yetti rangli kamalak paydo bo'ldi. Bolalar uni sanab, qizildan binafshagacha hamma rangni aytishdi. Kamalak qachon paydo bo'ldi?
+A) Tunda
+B) Qor yog'ganda
+C) Yomg'irdan keyin
+Javob: C
+
+7. Yomg'irdan keyin quyosh chiqdi. Osmonda yetti rangli kamalak paydo bo'ldi. Bolalar uni sanab, qizildan binafshagacha hamma rangni aytishdi. Kamalakda nechta rang bor?
+A) Beshta
+B) Yettita
+C) Uchta
+Javob: B
+
+8. Yomg'irdan keyin quyosh chiqdi. Osmonda yetti rangli kamalak paydo bo'ldi. Bolalar uni sanab, qizildan binafshagacha hamma rangni aytishdi. Bolalar nimani sanashdi?
+A) Qushlarni
+B) Bulutlarni
+C) Ranglarni
+Javob: C
+
+9. Yomg'irdan keyin quyosh chiqdi. Osmonda yetti rangli kamalak paydo bo'ldi. Bolalar uni sanab, qizildan binafshagacha hamma rangni aytishdi. Matnda qaysi rang aytilgan?
+A) Qora
+B) Oq
+C) Qizil
+Javob: C
+
+10. Yomg'irdan keyin quyosh chiqdi. Osmonda yetti rangli kamalak paydo bo'ldi. Bolalar uni sanab, qizildan binafshagacha hamma rangni aytishdi. Kamalak uchun nimalar kerak?
+A) Yomg'ir va quyosh
+B) Qor va shamol
+C) Oy va yulduz
+Javob: A
+
+11. Daryo tog'dan boshlanadi. U yo'lda kichik soylarni qo'shib, kattalashadi. Dalalarga suv beradi va oxiri ko'lga quyiladi. Daryo qayerdan boshlanadi?
+A) Daladan
+B) Ko'ldan
+C) Tog'dan
+Javob: C
+
+12. Daryo tog'dan boshlanadi. U yo'lda kichik soylarni qo'shib, kattalashadi. Dalalarga suv beradi va oxiri ko'lga quyiladi. U nega kattalashadi?
+A) Tez oqadi
+B) Soylar qo'shiladi
+C) Muzlaydi
+Javob: B
+
+13. Daryo tog'dan boshlanadi. U yo'lda kichik soylarni qo'shib, kattalashadi. Dalalarga suv beradi va oxiri ko'lga quyiladi. Daryo dalalarga nima beradi?
+A) Tosh
+B) Qum
+C) Suv
+Javob: C
+
+14. Daryo tog'dan boshlanadi. U yo'lda kichik soylarni qo'shib, kattalashadi. Dalalarga suv beradi va oxiri ko'lga quyiladi. Daryo oxiri qayerga quyiladi?
+A) Quduqqa
+B) Tog'ga
+C) Ko'lga
+Javob: C
+
+15. Daryo tog'dan boshlanadi. U yo'lda kichik soylarni qo'shib, kattalashadi. Dalalarga suv beradi va oxiri ko'lga quyiladi. Avval nima bo'ladi?
+A) Ko'lga quyiladi
+B) Dalaga suv beradi
+C) Tog'dan boshlanadi
+Javob: C

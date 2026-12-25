@@ -1,0 +1,92 @@
+Mavzu: 41. Raqamlar bilan hisob
+Bo'lim: 2-sinf: Hello again!
+
+1. three + one = ?
+A) six
+B) four
+C) one
+Javob: B
+
+2. eight − four = ?
+A) four
+B) six
+C) seven
+Javob: A
+
+3. seven − five = ?
+A) four
+B) three
+C) two
+Javob: C
+
+4. six + three = ?
+A) nine
+B) two
+C) three
+Javob: A
+
+5. ten − six = ?
+A) ten
+B) four
+C) nine
+Javob: B
+
+6. six − one = ?
+A) four
+B) five
+C) six
+Javob: B
+
+7. seven + one = ?
+A) ten
+B) two
+C) eight
+Javob: C
+
+8. ten − one = ?
+A) one
+B) nine
+C) eight
+Javob: B
+
+9. two + four = ?
+A) nine
+B) six
+C) four
+Javob: B
+
+10. eight − two = ?
+A) six
+B) nine
+C) eight
+Javob: A
+
+11. one + six = ?
+A) seven
+B) five
+C) two
+Javob: A
+
+12. two + three = ?
+A) four
+B) six
+C) five
+Javob: C
+
+13. nine − one = ?
+A) one
+B) eight
+C) seven
+Javob: B
+
+14. two + two = ?
+A) ten
+B) three
+C) four
+Javob: C
+
+15. six + two = ?
+A) three
+B) ten
+C) eight
+Javob: C

@@ -211,6 +211,7 @@ $T = ['test' => $t['id']];
 foreach ([
     ['test', $T], ['save', $T + ['title' => 'x', 'questions' => $t['questions']]], ['publish', $T + ['on' => false]], ['delete', $T], ['announce', $T],
     ['results', $T], ['start', $T], ['class', ['class' => $A]], ['class_rename', ['class' => $A, 'name' => 'x']], ['child', ['class' => $A, 'child' => 1]],
+    ['offers', ['class' => $A, 'to' => $B]], ['offers', ['class' => $B, 'to' => $A]], ['offer', ['class' => $A, 'to' => $B, 'child' => 1, 'on' => true]],
     ['child', ['class' => $B, 'child' => 1]], ['mistakes', ['attempt' => $c['attempts'][1]['id']]], ['block', ['class' => $A, 'child' => 1, 'on' => true]],
     ['import', ['class' => $A] + $doc('a.txt', "1. X?\nA) p\nB) q")], ['ai', ['class' => $A, 'topic' => 'x', 'grade' => 1, 'count' => 5, 'language' => 'uz']],
 ] as [$action, $in]) {
@@ -511,7 +512,69 @@ $row = fn($id, $s, $at, $sub) => ['test_id' => $id, 'score' => $s, 'total' => 15
 $wk  = Report::week([$row(1, 3, '2026-12-20 23:59:59', 'matematika'), $row(5, 5, '2026-12-21 00:00:00', 'matematika'), $row(6, 2, '2026-12-22 10:00:00', 'ingliz-tili'), $row(6, 14, '2026-12-27 23:00:00', 'ingliz-tili'), $row(7, 1, '2026-12-28 00:00:00', null)], [], '2026-12-21');
 check('hafta: chegarasi, fanlar, takrorlash kerak', $wk['tests'] === 3 && $wk['active'] === 3 && $wk['to'] === '2026-12-27' && array_column($wk['subjects'], 'percent', 'id') === ['matematika' => 33, 'ingliz-tili' => 53] && array_column($wk['weak'], 'title') === ['5. Test 5'], $wk);
 check('hafta: ismsiz va begona ko\'rmaydi', $do3(77, 'week')['ok'] === false);
-unset($db3, $api3);
+
+// ---------- Tezlik o'yini va «Eshitib top» ----------
+$sg = $do3(2, 'drill', ['kind' => 'tez']);
+$kq = $key($sg['attempt']);
+$truth = fn(array $q) => $calc(str_replace(' = ?', '', $q['q']));
+check('tezlik: 80 ta oddiy misol, javobsiz', count($sg['questions']) === 80 && $sg['seconds'] === 60 && array_filter($sg['questions'], fn($q) => isset($q['c']) || !preg_match('/^\d+ [+−] \d+ = \?$/u', $q['q'])) === [] && array_filter($kq, fn($q) => $truth($q) !== (int) $q['o'][$q['c']]) === [], $sg['questions'][0]);
+$rs = fn(int $n, int $bad) => array_map(fn($q, $i) => $i < $bad ? ($q['c'] + 1) % count($q['o']) : $q['c'], array_slice($kq, 0, $n), range(0, $n - 1));
+check('tezlik: noto\'g\'ri so\'rovlar', !$do3(1, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => [0]])['ok'] && !$do3(2, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => ['x']])['ok'] && !$do3(2, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => 'x'])['ok'] && !$do3(2, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => [9]])['ok'] && !$do3(2, 'drill_answer', ['attempt' => $sg['attempt'], 'n' => 0, 'option' => 0])['ok']);
+$before = [$do3(2, 'load')['points'], $do3(2, 'load')['wrong']];
+$se = $do3(2, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => $rs(12, 2)]);
+check('tezlik: server o\'zi sanaydi, rekord, ball va xatolarga ta\'sir qilmaydi', $se['score'] === 10 && $se['best'] === 10 && $se['class'] === 10 && $do3(1, 'load')['speed'] === ['best' => 0, 'class' => 10] && [$do3(2, 'load')['points'], $do3(2, 'load')['wrong']] === $before && !$do3(2, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => []])['ok'], $se);
+$sg = $do3(2, 'drill', ['kind' => 'tez']);
+(new PDO("sqlite:{$tmp}/drill.sqlite"))->exec("UPDATE drills SET started_at = '" . date('Y-m-d H:i:s', time() - 300) . "' WHERE id = {$sg['attempt']}");
+check('tezlik: vaqti o\'tgani hisoblanmaydi, yangisi ochiladi', !$do3(2, 'speed_end', ['attempt' => $sg['attempt'], 'picks' => [0]])['ok'] && $do3(2, 'drill', ['kind' => 'tez'])['questions'] !== $sg['questions'] && $do3(2, 'load')['speed']['best'] === 10);
+$lg = $do3(2, 'drill', ['kind' => 'tingla']);
+if ($lg['ok']) { // ovoz fayllari GitHub'da yo'q
+    check('eshitib top: rasmlar har xil, so\'z matnda ko\'rinmaydi', count($lg['questions']) === 10 && array_filter($lg['questions'], fn($q) => count(array_unique($q['o'])) !== 4 || !is_string($q['s']) || !$q['pics'] || isset($q['c']) || preg_match('/[a-z]/i', implode('', $q['o']))) === [], $lg['questions'][0]);
+    $le = $do3(2, 'drill_answer', ['attempt' => $lg['attempt'], 'n' => 0, 'option' => 0]);
+    check('eshitib top: javobdan keyin so\'z chiqadi', is_string($le['word']) && PageApi::sound($le['word']) === $lg['questions'][0]['s'], $le);
+}
+check('sinf maqsadi', PageApi::teamGoal(0) === 300 && PageApi::teamGoal(1000) === 1100 && PageApi::teamGoal(1001) === 1150 && $do3(1, 'load')['contest']['team'] === ['points' => $do3(1, 'load')['points'] + $do3(2, 'load')['points'], 'goal' => 300], $do3(1, 'load')['contest']);
+
+// ---------- Kuchli bolani boshqa sinfga taklif ----------
+$c4 = $do3(900, 'class_add', ['name' => '2-sinf'])['class'];
+$db3->addReady($c4['id'], array_intersect_key($ready, array_flip(['2-sinf/ingliz-tili/ingliz-01', '2-sinf/ingliz-tili/01-ingliz-01'])));
+foreach ($db3->tests($c4['id']) as $x) $db3->publish((int) $x['id'], true);
+$of = ['class' => $c3['id'], 'to' => $c4['id']];
+$l4 = $do3(900, 'offers', $of)['rows'];
+check('taklif: ro\'yxat', array_column($l4, 'state', 'id') === [1 => ''] && $l4[0]['advised'], $l4);
+check('taklif: noto\'g\'ri so\'rovlar', !$do3(900, 'offers', ['class' => $c3['id'], 'to' => $c3['id']])['ok'] && !$do3(900, 'offer', $of + ['child' => 77, 'on' => true])['ok'] && !$do3(1, 'offer', $of + ['child' => 1, 'on' => true])['ok'] && !$do3(1, 'offer_accept', ['class' => $c4['id']])['ok']);
+$l4 = $do3(900, 'offer', $of + ['child' => 1, 'on' => true])['rows'];
+$do3(900, 'offer', $of + ['child' => 1, 'on' => true]);
+$j4 = $db3->takeJob();
+check('taklif: bitta xabar, bolaga ko\'rinadi', $l4[0]['state'] === 'offered' && $j4['kind'] === 'offer' && $j4['params'] === ['class' => $c4['id'], 'child' => 1] && $db3->takeJob() === null && $do3(1, 'load')['offers'] === [['class' => $c4['id'], 'name' => '2-sinf', 'tests' => 1]] && $do3(2, 'load')['offers'] === []);
+$do3(900, 'offer', $of + ['child' => 1, 'on' => false]);
+check('taklif: qaytarib olinsa, qabul qilib bo\'lmaydi', $do3(1, 'load')['offers'] === [] && !$do3(1, 'offer_accept', ['class' => $c4['id']])['ok']);
+$do3(900, 'offer', $of + ['child' => 1, 'on' => true]);
+$was = $do3(1, 'load');
+$h4  = $do3(1, 'offer_accept', ['class' => $c4['id']]);
+check('taklif: qabul qilsa, ikkala sinf ham, ball joyida', array_column($h4['classes'], 'name') === ['Mening sinfim', '2-sinf'] && count($h4['tests']) === count($was['tests']) + 1 && $h4['points'] === $was['points'] && $h4['offers'] === [] && array_column($h4['contests'], 'class') === [$c3['id'], $c4['id']] && $h4['contest'] === $h4['contests'][0] && $h4['contests'][1]['place'] === null, $h4['classes']);
+check('taklif: qo\'shilgani belgilanadi, 1-sinf reytingi aralashmaydi', $do3(900, 'offers', $of)['rows'][0]['state'] === 'in' && $do3(1, 'rating', ['class' => $c4['id']])['rows'] === [] && !$db3->offer($c4['id'], 1));
+
+// ---------- Eslatma ----------
+$rem = new class extends Telegram {
+    public array $to = [];
+    public function __construct() {}
+    public function sendMessage(int $chatId, string $text, ?array $markup = null): array { $this->to[] = $chatId; return []; }
+};
+$rdb2 = new Database("{$tmp}/remind.sqlite");
+$rdb2->ensureTeacher(900, 'E'); $rc = $rdb2->classes(900)[0];
+foreach ([1, 2, 3, 4, 5, 900] as $id) { $rdb2->join($id, $rc['code']); $rdb2->savePlayer($id, "Bola {$id}", null); }
+$rdb2->blockChild((int) $rc['id'], 5, true);
+$rq = new PDO("sqlite:{$tmp}/remind.sqlite");
+$at = strtotime('2026-12-25 18:30:00');
+$rq->exec("UPDATE players SET created_at = '2026-11-01 10:00:00'");
+foreach ([1 => '2026-12-21 10:00:00', 2 => '2026-12-24 10:00:00', 3 => '2026-12-01 10:00:00', 5 => '2026-12-21 10:00:00', 900 => '2026-12-21 10:00:00'] as $id => $when) $rq->exec("INSERT INTO drills (user_id, class_id, kind, day, questions, total, started_at, finished_at) VALUES ({$id}, 1, 'misol', 'x', '[]', 1, '{$when}', '{$when}')");
+$rq->exec("UPDATE players SET created_at = '2026-12-20 10:00:00' WHERE user_id = 4"); // kirgan, lekin hali boshlamagan
+$go = fn(string $time, array $c = []) => QuizBot::remind($rem, $rdb2, $c, 'https://x.example/', strtotime($time));
+check('eslatma: faqat kechqurun va yoqilgan bo\'lsa', $go('2026-12-25 16:59:00') === 0 && $go('2026-12-25 20:00:00') === 0 && $go('2026-12-25 18:30:00', ['reminders' => false]) === 0 && $rem->to === []);
+check('eslatma: 3–14 kun kirmaganlarga, bir marta', $go('2026-12-25 18:30:00') === 2 && $rem->to === [1, 4] && $go('2026-12-25 18:40:00') === 0 && $go('2026-12-26 18:30:00') === 0, $rem->to);
+$rq->exec("UPDATE drills SET finished_at = '2026-12-26 10:00:00' WHERE user_id = 1");
+check('eslatma: qaytib kelib yana yo\'qolsa, yana bitta', $go('2026-12-30 18:30:00') === 2 && $rem->to === [1, 4, 1, 2], $rem->to);
+$rq = null; unset($rdb2);unset($db3, $api3);
 
 // ---------- Qayta yechganda yangi savollar ----------
 $faults = [];
@@ -600,6 +663,7 @@ check('ko\'rish: oxirgi sinf, kodsiz', $hv['class']['id'] === $cv['id'] && $hv['
 foreach ([
     ['save', ['test' => $tv, 'title' => 'x', 'questions' => []]], ['publish', ['test' => $tv, 'on' => false]], ['delete', ['test' => $tv]], ['announce', ['test' => $tv]],
     ['class_rename', ['class' => $cv['id'], 'name' => 'x']], ['block', ['class' => $cv['id'], 'child' => 1, 'on' => true]], ['library', ['class' => $cv['id']]], ['library_add', ['class' => $cv['id'], 'keys' => $keys]],
+    ['offers', ['class' => $cv['id'], 'to' => $dov(901, 'class_add', ['name' => 'Oz'])['class']['id']]],
     ['import', ['class' => $cv['id']] + $doc('a.txt', "1. X?\nA) p\nB) q")], ['ai', ['class' => $cv['id'], 'topic' => 'x', 'grade' => 1, 'count' => 5, 'language' => 'uz']],
 ] as [$action, $in]) {
     check("faqat ko'radi: {$action}", !$dov(901, $action, $in)['ok']);

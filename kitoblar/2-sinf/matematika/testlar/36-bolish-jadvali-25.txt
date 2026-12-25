@@ -1,0 +1,107 @@
+Mavzu: 114. Bo'luvchilar va karralilar
+Bo'lim: Bo'lish jadvali
+
+1. 20 soni qaysi songa qoldiqsiz bo'linadi?
+A) 9
+B) 7
+C) 12
+D) 5
+Javob: D
+
+2. Qaysi son 9 ga karrali?
+A) 75
+B) 74
+C) 19
+D) 81
+Javob: D
+
+3. 6 ning 7-karralisi qaysi son? (6, 12, 18 ...)
+A) 42
+B) 52
+C) 48
+D) 36
+Javob: A
+
+4. 24 soni qaysi songa qoldiqsiz bo'linadi?
+A) 10
+B) 9
+C) 3
+D) 11
+Javob: C
+
+5. Qaysi son 3 ga karrali?
+A) 7
+B) 20
+C) 27
+D) 19
+Javob: C
+
+6. 3 ning 8-karralisi qaysi son? (3, 6, 9 ...)
+A) 24
+B) 26
+C) 27
+D) 21
+Javob: A
+
+7. 12 soni qaysi songa qoldiqsiz bo'linadi?
+A) 7
+B) 11
+C) 5
+D) 3
+Javob: D
+
+8. Qaysi son 5 ga karrali?
+A) 27
+B) 31
+C) 33
+D) 40
+Javob: D
+
+9. 4 ning 5-karralisi qaysi son? (4, 8, 12 ...)
+A) 16
+B) 20
+C) 19
+D) 24
+Javob: B
+
+10. 63 soni qaysi songa qoldiqsiz bo'linadi?
+A) 2
+B) 12
+C) 9
+D) 10
+Javob: C
+
+11. Qaysi son 4 ga karrali?
+A) 15
+B) 21
+C) 28
+D) 18
+Javob: C
+
+12. 3 ning 4-karralisi qaysi son? (3, 6, 9 ...)
+A) 22
+B) 15
+C) 12
+D) 9
+Javob: C
+
+13. 27 soni qaysi songa qoldiqsiz bo'linadi?
+A) 10
+B) 12
+C) 2
+D) 9
+Javob: D
+
+14. Qaysi son 7 ga karrali?
+A) 24
+B) 63
+C) 23
+D) 64
+Javob: B
+
+15. 9 ning 6-karralisi qaysi son? (9, 18, 27 ...)
+A) 45
+B) 54
+C) 64
+D) 63
+Javob: B

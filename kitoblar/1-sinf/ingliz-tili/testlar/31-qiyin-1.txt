@@ -1,0 +1,92 @@
+Mavzu: 31. Tushib qolgan harf
+Bo'lim: Qiyin savollar
+
+1. Qaysi harf tushib qolgan? d_or (eshik)
+A) e
+B) o
+C) i
+Javob: B
+
+2. Qaysi harf tushib qolgan? m_uth (og'iz)
+A) o
+B) i
+C) a
+Javob: A
+
+3. Qaysi harf tushib qolgan? hous_ (uy)
+A) e
+B) i
+C) a
+Javob: A
+
+4. Qaysi harf tushib qolgan? wat_r (suv)
+A) e
+B) a
+C) i
+Javob: A
+
+5. Qaysi harf tushib qolgan? rabbi_ (quyon)
+A) k
+B) t
+C) s
+Javob: B
+
+6. Qaysi harf tushib qolgan? bre_d (non)
+A) a
+B) e
+C) i
+Javob: A
+
+7. Qaysi harf tushib qolgan? doo_ (eshik)
+A) t
+B) n
+C) r
+Javob: C
+
+8. Qaysi harf tushib qolgan? do_r (eshik)
+A) o
+B) i
+C) u
+Javob: A
+
+9. Qaysi harf tushib qolgan? b_rd (qush)
+A) i
+B) o
+C) a
+Javob: A
+
+10. Qaysi harf tushib qolgan? h_rse (ot)
+A) e
+B) o
+C) i
+Javob: B
+
+11. Qaysi harf tushib qolgan? bo_k (kitob)
+A) o
+B) a
+C) i
+Javob: A
+
+12. Qaysi harf tushib qolgan? ca_ (mushuk)
+A) s
+B) t
+C) l
+Javob: B
+
+13. Qaysi harf tushib qolgan? app_e (olma)
+A) l
+B) t
+C) s
+Javob: A
+
+14. Qaysi harf tushib qolgan? nos_ (burun)
+A) a
+B) i
+C) e
+Javob: C
+
+15. Qaysi harf tushib qolgan? ho_se (ot)
+A) t
+B) s
+C) r
+Javob: C

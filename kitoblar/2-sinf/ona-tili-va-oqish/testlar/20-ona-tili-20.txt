@@ -1,0 +1,92 @@
+Mavzu: 76. O'qiymiz: tabiatni asraymiz
+Bo'lim: 2-sinf: gap va matn
+
+1. Tomchilab turgan jo'mrakdan bir kunda bir chelakdan ko'p suv isrof bo'ladi. Dilnoza buni bilib, jo'mrakni mahkam yopdi va dugonalariga ham aytdi. Nima isrof bo'lyapti?
+A) Non
+B) Gaz
+C) Suv
+Javob: C
+
+2. Tomchilab turgan jo'mrakdan bir kunda bir chelakdan ko'p suv isrof bo'ladi. Dilnoza buni bilib, jo'mrakni mahkam yopdi va dugonalariga ham aytdi. Bir kunda qancha suv oqadi?
+A) Bir qoshiq
+B) Bir chelakdan ko'p
+C) Bir tomchi
+Javob: B
+
+3. Tomchilab turgan jo'mrakdan bir kunda bir chelakdan ko'p suv isrof bo'ladi. Dilnoza buni bilib, jo'mrakni mahkam yopdi va dugonalariga ham aytdi. Dilnoza nima qildi?
+A) Suv ichdi
+B) Jo'mrakni yopdi
+C) Chelak oldi
+Javob: B
+
+4. Tomchilab turgan jo'mrakdan bir kunda bir chelakdan ko'p suv isrof bo'ladi. Dilnoza buni bilib, jo'mrakni mahkam yopdi va dugonalariga ham aytdi. «Isrof» nima degani?
+A) Tejash
+B) Yig'ish
+C) Bekorga ketish
+Javob: C
+
+5. Tomchilab turgan jo'mrakdan bir kunda bir chelakdan ko'p suv isrof bo'ladi. Dilnoza buni bilib, jo'mrakni mahkam yopdi va dugonalariga ham aytdi. Matn nimaga o'rgatadi?
+A) Suvni tejashga
+B) Ko'p yuvinishga
+C) Chelak yasashga
+Javob: A
+
+6. Qizil kitobga yo'qolib borayotgan hayvon va o'simliklar yoziladi. Qor qoploni ham shu kitobda. Uni ovlash mumkin emas. Qizil kitobga nimalar yoziladi?
+A) Ertaklar
+B) Telefon raqamlari
+C) Yo'qolib borayotgan jonzotlar
+Javob: C
+
+7. Qizil kitobga yo'qolib borayotgan hayvon va o'simliklar yoziladi. Qor qoploni ham shu kitobda. Uni ovlash mumkin emas. Matnda qaysi hayvon aytilgan?
+A) Fil
+B) Tulki
+C) Qor qoploni
+Javob: C
+
+8. Qizil kitobga yo'qolib borayotgan hayvon va o'simliklar yoziladi. Qor qoploni ham shu kitobda. Uni ovlash mumkin emas. Qor qoplonini nima qilish mumkin emas?
+A) Rasmga olish
+B) Himoya qilish
+C) Ovlash
+Javob: C
+
+9. Qizil kitobga yo'qolib borayotgan hayvon va o'simliklar yoziladi. Qor qoploni ham shu kitobda. Uni ovlash mumkin emas. Kitob nega kerak?
+A) O'yin uchun
+B) Hisob o'rganish uchun
+C) Tabiatni asrash uchun
+Javob: C
+
+10. Qizil kitobga yo'qolib borayotgan hayvon va o'simliklar yoziladi. Qor qoploni ham shu kitobda. Uni ovlash mumkin emas. «Yo'qolib borayotgan» nima degani?
+A) Tobora ko'payayotgan
+B) Adashgan
+C) Tobora kamayayotgan
+Javob: C
+
+11. Sinfimiz maktab hovlisiga o'nta ko'chat ekdi. Har bir ko'chatga ikki bola javobgar. Biz ularni haftada uch marta sug'oramiz. Uch yildan keyin ular soya beradi. Nechta ko'chat ekildi?
+A) Uchta
+B) O'nta
+C) Ikkita
+Javob: B
+
+12. Sinfimiz maktab hovlisiga o'nta ko'chat ekdi. Har bir ko'chatga ikki bola javobgar. Biz ularni haftada uch marta sug'oramiz. Uch yildan keyin ular soya beradi. Jami nechta bola javobgar?
+A) Yigirmata
+B) O'nta
+C) O'n ikkita
+Javob: A
+
+13. Sinfimiz maktab hovlisiga o'nta ko'chat ekdi. Har bir ko'chatga ikki bola javobgar. Biz ularni haftada uch marta sug'oramiz. Uch yildan keyin ular soya beradi. Ko'chatlar haftada necha marta sug'oriladi?
+A) O'n marta
+B) Uch marta
+C) Ikki marta
+Javob: B
+
+14. Sinfimiz maktab hovlisiga o'nta ko'chat ekdi. Har bir ko'chatga ikki bola javobgar. Biz ularni haftada uch marta sug'oramiz. Uch yildan keyin ular soya beradi. Uch yildan keyin nima bo'ladi?
+A) Quriydi
+B) Ko'chiriladi
+C) Soya beradi
+Javob: C
+
+15. Sinfimiz maktab hovlisiga o'nta ko'chat ekdi. Har bir ko'chatga ikki bola javobgar. Biz ularni haftada uch marta sug'oramiz. Uch yildan keyin ular soya beradi. Bolalar qayerga ko'chat ekdi?
+A) Tog'ga
+B) Ko'l bo'yiga
+C) Maktab hovlisiga
+Javob: C

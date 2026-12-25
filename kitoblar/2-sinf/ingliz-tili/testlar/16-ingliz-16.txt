@@ -1,0 +1,92 @@
+Mavzu: 56. The park is behind the school
+Bo'lim: 2-sinf: 7. In town
+
+1. «The park is behind the school.» Bog' qayerda?
+A) Maktab oldida
+B) Maktab orqasida
+C) Maktab yonida
+Javob: B
+
+2. «The cinema is next to the park.» Kinoteatr qayerda?
+A) Bog' yonida
+B) Bog' orqasida
+C) Bog' ichida
+Javob: A
+
+3. «The toy shop is in front of the school.» Do'kon qayerda?
+A) Maktab orqasida
+B) Maktab ichida
+C) Maktab oldida
+Javob: C
+
+4. «between» o'zbekcha nima?
+A) orqasida
+B) ustida
+C) o'rtasida
+Javob: C
+
+5. «behind» o'zbekcha nima?
+A) ichida
+B) oldida
+C) orqasida
+Javob: C
+
+6. «Is there a playground?» Javobni toping
+A) Yes, it is.
+B) Yes, I do.
+C) Yes, there is.
+Javob: C
+
+7. «Is there a cinema?» Yo'q bo'lsa, nima deymiz?
+A) No, it isn't.
+B) No, there isn't.
+C) No, I'm not.
+Javob: B
+
+8. «It's safe now. Let's cross.» o'zbekcha nima?
+A) Xavfli. To'xta.
+B) Endi xavfsiz. O'tamiz.
+C) Tez yugur.
+Javob: B
+
+9. Svetoforda qaysi rangda o'tamiz?
+A) yellow
+B) green
+C) red
+Javob: B
+
+10. Svetoforda qaysi rangda to'xtaymiz?
+A) green
+B) blue
+C) red
+Javob: C
+
+11. Filmni qayerda ko'ramiz?
+A) supermarket
+B) street
+C) cinema
+Javob: C
+
+12. Arg'imchoq qayerda bo'ladi?
+A) book shop
+B) playground
+C) cinema
+Javob: B
+
+13. Yangi futbolkani qayerdan olamiz?
+A) book shop
+B) clothes shop
+C) toy shop
+Javob: B
+
+14. Qo'g'irchoqni qayerdan olamiz?
+A) toy shop
+B) cinema
+C) book shop
+Javob: A
+
+15. Non va sutni qayerdan olamiz?
+A) playground
+B) school
+C) supermarket
+Javob: C

@@ -1,0 +1,92 @@
+Mavzu: 60. J, X va H harflari
+Bo'lim: 2-sinf: tovush va harf
+
+1. Qaysi harf kerak? ...avo (nafas olamiz)
+A) H
+B) J
+C) X
+Javob: A
+
+2. Qaysi harf kerak? ...at (konvertga solamiz)
+A) J
+B) X
+C) H
+Javob: B
+
+3. Qaysi harf kerak? ...o'ja (tovuqning bolasi)
+A) X
+B) H
+C) J
+Javob: C
+
+4. Qaysi harf kerak? ba...or (fasl)
+A) h
+B) x
+C) j
+Javob: A
+
+5. Qaysi harf kerak? ta...ta (yog'ochdan)
+A) x
+B) h
+C) j
+Javob: A
+
+6. Qaysi harf kerak? sha...ar (Toshkent)
+A) x
+B) j
+C) h
+Javob: C
+
+7. Qaysi harf kerak? ya...shi
+A) h
+B) j
+C) x
+Javob: C
+
+8. Qaysi harf kerak? ...ayvon
+A) H
+B) X
+C) J
+Javob: A
+
+9. Qaysi harf kerak? ...alq
+A) J
+B) X
+C) H
+Javob: B
+
+10. Qaysi harf kerak? ti...orat (savdo)
+A) j
+B) x
+C) h
+Javob: A
+
+11. Qaysi so'z to'g'ri yozilgan?
+A) mejmon
+B) mexmon
+C) mehmon
+Javob: C
+
+12. Qaysi so'z to'g'ri yozilgan: xona, jona yoki hona?
+A) xona
+B) jona
+C) hona
+Javob: A
+
+13. Qaysi so'z to'g'ri yozilgan: raxmat, rahmad yoki rahmat?
+A) raxmat
+B) rahmad
+C) rahmat
+Javob: C
+
+14. Qaysi so'z to'g'ri yozilgan: baxt, bajt yoki baht?
+A) baxt
+B) bajt
+C) baht
+Javob: A
+
+15. Qaysi so'zda X va H ikkalasi ham bor?
+A) xabar
+B) rahmat
+C) xohish
+Javob: C

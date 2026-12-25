@@ -1,0 +1,107 @@
+Mavzu: 116. 0 va 1 ning sirlari
+Bo'lim: Amallar tartibi
+
+1. 19 × 0 = ?
+A) 19
+B) 0
+C) 2
+D) 1
+Javob: B
+
+2. 2 × 1 = ?
+A) 0
+B) 2
+C) 3
+D) 1
+Javob: B
+
+3. 0 : 5 = ?
+A) 10
+B) 1
+C) 5
+D) 0
+Javob: D
+
+4. 7 : 1 = ?
+A) 1
+B) 7
+C) 0
+D) 5
+Javob: B
+
+5. 3 : 3 = ?
+A) 3
+B) 2
+C) 0
+D) 1
+Javob: D
+
+6. 51 + 0 × 5 = ?
+A) 0
+B) 51
+C) 53
+D) 56
+Javob: B
+
+7. 1 × 97 − 0 = ?
+A) 98
+B) 96
+C) 0
+D) 97
+Javob: D
+
+8. 83 × 0 = ?
+A) 83
+B) 1
+C) 0
+D) 10
+Javob: C
+
+9. 83 × 1 = ?
+A) 84
+B) 1
+C) 93
+D) 83
+Javob: D
+
+10. 0 : 4 = ?
+A) 2
+B) 0
+C) 4
+D) 1
+Javob: B
+
+11. 67 : 1 = ?
+A) 67
+B) 66
+C) 1
+D) 0
+Javob: A
+
+12. 5 : 5 = ?
+A) 5
+B) 0
+C) 11
+D) 1
+Javob: D
+
+13. 64 + 0 × 2 = ?
+A) 0
+B) 62
+C) 64
+D) 66
+Javob: C
+
+14. 1 × 83 − 0 = ?
+A) 82
+B) 0
+C) 83
+D) 93
+Javob: C
+
+15. 12 × 0 = ?
+A) 12
+B) 2
+C) 1
+D) 0
+Javob: D

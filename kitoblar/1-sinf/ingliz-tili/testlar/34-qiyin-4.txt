@@ -1,0 +1,107 @@
+Mavzu: 34. Ortiqcha so'zni top
+Bo'lim: Qiyin savollar
+
+1. Qaysi so'z ortiqcha? red, blue, dog, green
+A) green
+B) red
+C) dog
+D) blue
+Javob: C
+
+2. Qaysi so'z ortiqcha? apple, banana, chair, egg
+A) apple
+B) banana
+C) chair
+D) egg
+Javob: C
+
+3. Qaysi so'z ortiqcha? mother, sister, brother, pencil
+A) sister
+B) brother
+C) pencil
+D) mother
+Javob: C
+
+4. Qaysi so'z ortiqcha? one, five, table, seven
+A) table
+B) five
+C) seven
+D) one
+Javob: A
+
+5. Qaysi so'z ortiqcha? run, jump, swim, nose
+A) swim
+B) jump
+C) nose
+D) run
+Javob: C
+
+6. Qaysi so'z ortiqcha? eye, ear, kitchen, mouth
+A) ear
+B) kitchen
+C) mouth
+D) eye
+Javob: B
+
+7. Qaysi so'z ortiqcha? bedroom, bathroom, kitchen, monkey
+A) kitchen
+B) bathroom
+C) monkey
+D) bedroom
+Javob: C
+
+8. Qaysi so'z ortiqcha? cat, cow, car, horse
+A) cat
+B) horse
+C) cow
+D) car
+Javob: D
+
+9. Qaysi so'z ortiqcha? milk, water, juice, bread (uchtasini ichamiz)
+A) bread
+B) water
+C) juice
+D) milk
+Javob: A
+
+10. Qaysi so'z ortiqcha? circle, square, triangle, teacher
+A) teacher
+B) triangle
+C) square
+D) circle
+Javob: A
+
+11. Qaysi so'z ortiqcha? fish, bird, plane, spider (uchtasi jonivor)
+A) plane
+B) fish
+C) bird
+D) spider
+Javob: A
+
+12. Qaysi so'z ortiqcha? father, uncle, brother, aunt (uchtasi erkak)
+A) uncle
+B) father
+C) brother
+D) aunt
+Javob: D
+
+13. Qaysi so'z ortiqcha? doll, kite, ball, desk
+A) kite
+B) ball
+C) doll
+D) desk
+Javob: D
+
+14. Qaysi so'z ortiqcha? pen, ruler, rubber, cheese
+A) ruler
+B) cheese
+C) pen
+D) rubber
+Javob: B
+
+15. Qaysi so'z ortiqcha? two, four, six, seven (uchtasi juft son)
+A) four
+B) six
+C) seven
+D) two
+Javob: C

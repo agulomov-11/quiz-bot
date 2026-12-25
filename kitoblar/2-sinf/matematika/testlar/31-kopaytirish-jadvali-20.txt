@@ -1,0 +1,107 @@
+Mavzu: 109. Bir necha marta orttirish va kamaytirish
+Bo'lim: Ko'paytirish jadvali
+
+1. 4 sonini 4 marta orttirsak, nechta bo'ladi?
+A) 16
+B) 20
+C) 8
+D) 14
+Javob: A
+
+2. 45 sonini 5 marta kamaytirsak, nechta bo'ladi?
+A) 40
+B) 11
+C) 10
+D) 9
+Javob: D
+
+3. 7 dan 5 marta katta son qaysi?
+A) 35
+B) 28
+C) 12
+D) 34
+Javob: A
+
+4. 24 soni 8 dan necha marta katta?
+A) 16
+B) 5
+C) 4
+D) 3
+Javob: D
+
+5. 8 sonini 7 marta orttirsak, nechta bo'ladi?
+A) 58
+B) 15
+C) 64
+D) 56
+Javob: D
+
+6. 6 sonini 2 marta kamaytirsak, nechta bo'ladi?
+A) 3
+B) 4
+C) 2
+D) 13
+Javob: A
+
+7. 4 dan 5 marta katta son qaysi?
+A) 9
+B) 20
+C) 16
+D) 21
+Javob: B
+
+8. 16 soni 8 dan necha marta katta?
+A) 0
+B) 3
+C) 8
+D) 2
+Javob: D
+
+9. 7 sonini 2 marta orttirsak, nechta bo'ladi?
+A) 9
+B) 12
+C) 14
+D) 21
+Javob: C
+
+10. 64 sonini 8 marta kamaytirsak, nechta bo'ladi?
+A) 9
+B) 56
+C) 10
+D) 8
+Javob: D
+
+11. 8 dan 5 marta katta son qaysi?
+A) 40
+B) 13
+C) 32
+D) 38
+Javob: A
+
+12. 32 soni 4 dan necha marta katta?
+A) 9
+B) 6
+C) 28
+D) 8
+Javob: D
+
+13. 7 sonini 7 marta orttirsak, nechta bo'ladi?
+A) 56
+B) 49
+C) 14
+D) 48
+Javob: B
+
+14. 4 sonini 2 marta kamaytirsak, nechta bo'ladi?
+A) 4
+B) 0
+C) 3
+D) 2
+Javob: D
+
+15. 3 dan 8 marta katta son qaysi?
+A) 34
+B) 11
+C) 21
+D) 24
+Javob: D

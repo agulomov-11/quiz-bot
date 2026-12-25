@@ -1,6 +1,6 @@
 <?php
 /**
- * Uzoq ishlar: AI test tuzishi va bolalarga xabar. bot.php o'zi yoqadi, qo'lda yoqish shart emas.
+ * Uzoq ishlar: AI test tuzishi, bolalarga xabar va kechki eslatma. bot.php o'zi yoqadi, qo'lda yoqish shart emas.
  * Alohida jarayon: AI javobini kutayotganda bot ham, sahifa ham to'xtab qolmaydi.
  */
 require __DIR__ . '/src/load.php';
@@ -21,7 +21,16 @@ $alive = function () use ($data, $run): bool {
     return @file_get_contents($file) === $run && time() - (int) @filemtime($file) < 180;
 };
 
+$checked = 0;
 while ($alive()) {
+    if (time() - $checked >= 600) {
+        $checked = time();
+        try {
+            QuizBot::remind($tg, $db, $config, QuizBot::pageUrl($config, $data));
+        } catch (Throwable $e) {
+            echo "XATO (eslatma): {$e->getMessage()}\n";
+        }
+    }
     $job = $db->takeJob();
     if ($job === null) {
         sleep(1);
@@ -39,6 +48,12 @@ while ($alive()) {
             require_once __DIR__ . '/vendor/autoload.php';
             $made = (new AiMaker($config))->make($p, $p['path'] === null ? null : file_get_contents($p['path']));
             $test = $db->addTest($p['class'], $made['title'], $made['questions'], $p['subject'] ?? null);
+        } elseif ($job['kind'] === 'offer') {
+            // Taklif shu orada qaytarib olingan bo'lsa, xabar ketmaydi
+            if (in_array($p['child'], $db->offered($p['class']), true)) {
+                $tg->sendMessage($p['child'], '🎓 Barakalla! Seni yaxshi natijalaring uchun <b>' . htmlspecialchars($db->classById($p['class'])['name']) . "</b> testlariga taklif qilishdi.\n\nSahifani ochib, «Qabul qilaman» ni bos.",
+                    QuizBot::openButton($url, '🎓 Ochish'));
+            }
         } else {
             $t = $db->test($p['test']);
             foreach ($t !== null && $t['published'] ? $db->children((int) $t['class_id']) : [] as $child) {

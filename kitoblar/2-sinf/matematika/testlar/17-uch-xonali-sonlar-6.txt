@@ -1,0 +1,95 @@
+Mavzu: 95. Uch xonali sonlarni taqqoslash
+Bo'lim: Uch xonali sonlar
+
+1. Qaysi belgi to'g'ri? 369 □ 175
+A) <
+B) =
+C) >
+Javob: C
+
+2. Qaysi belgi to'g'ri? 791 □ 791
+A) <
+B) =
+C) >
+Javob: B
+
+3. Qaysi belgi to'g'ri? 445 □ 535
+A) <
+B) =
+C) >
+Javob: A
+
+4. Qaysi son eng katta? 296, 285, 305, 397
+A) 397
+B) 285
+C) 296
+D) 407
+Javob: A
+
+5. Qaysi belgi to'g'ri? 961 □ 871
+A) <
+B) =
+C) >
+Javob: C
+
+6. Qaysi belgi to'g'ri? 518 □ 428
+A) <
+B) =
+C) >
+Javob: C
+
+7. Qaysi belgi to'g'ri? 752 □ 828
+A) <
+B) =
+C) >
+Javob: A
+
+8. Qaysi son eng katta? 273, 374, 282, 262
+A) 273
+B) 374
+C) 282
+D) 372
+Javob: B
+
+9. Qaysi belgi to'g'ri? 899 □ 900
+A) <
+B) =
+C) >
+Javob: A
+
+10. Qaysi belgi to'g'ri? 177 □ 336
+A) <
+B) =
+C) >
+Javob: A
+
+11. Qaysi belgi to'g'ri? 215 □ 305
+A) <
+B) =
+C) >
+Javob: A
+
+12. Qaysi son eng katta? 240, 231, 220, 332
+A) 240
+B) 342
+C) 231
+D) 332
+Javob: D
+
+13. Qaysi belgi to'g'ri? 789 □ 298
+A) <
+B) =
+C) >
+Javob: C
+
+14. Qaysi belgi to'g'ri? 763 □ 772
+A) <
+B) =
+C) >
+Javob: A
+
+15. Qaysi belgi to'g'ri? 275 □ 284
+A) <
+B) =
+C) >
+Javob: A

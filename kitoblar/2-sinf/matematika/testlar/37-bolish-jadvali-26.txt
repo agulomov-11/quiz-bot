@@ -1,0 +1,107 @@
+Mavzu: 115. Bo'lishga masalalar
+Bo'lim: Bo'lish jadvali
+
+1. 18 ta olmani 3 ta bolaga teng bo'lishdi. Har biriga nechtadan tegdi?
+A) 4
+B) 7
+C) 15
+D) 6
+Javob: D
+
+2. 48 ta kitobni 8 tadan qutilarga solishdi. Nechta quti kerak bo'ldi?
+A) 7
+B) 16
+C) 40
+D) 6
+Javob: D
+
+3. Boburda 12 ta tugma bor. Alida undan 4 marta kam. Alida nechta tugma bor?
+A) 4
+B) 3
+C) 5
+D) 8
+Javob: B
+
+4. 48 ta sharni 8 ta bolaga teng bo'lishdi. Har biriga nechtadan tegdi?
+A) 7
+B) 6
+C) 40
+D) 16
+Javob: B
+
+5. 72 ta tugmani 9 tadan qutilarga solishdi. Nechta quti kerak bo'ldi?
+A) 8
+B) 6
+C) 9
+D) 63
+Javob: A
+
+6. Madinada 40 ta daftar bor. Zilolada undan 5 marta kam. Zilolada nechta daftar bor?
+A) 10
+B) 6
+C) 35
+D) 8
+Javob: D
+
+7. 42 ta sharni 7 ta bolaga teng bo'lishdi. Har biriga nechtadan tegdi?
+A) 5
+B) 6
+C) 35
+D) 7
+Javob: B
+
+8. 42 ta kitobni 6 tadan qutilarga solishdi. Nechta quti kerak bo'ldi?
+A) 36
+B) 8
+C) 5
+D) 7
+Javob: D
+
+9. Boburda 30 ta daftar bor. Nodirada undan 6 marta kam. Nodirada nechta daftar bor?
+A) 6
+B) 7
+C) 24
+D) 5
+Javob: D
+
+10. 72 ta kitobni 8 ta bolaga teng bo'lishdi. Har biriga nechtadan tegdi?
+A) 10
+B) 11
+C) 9
+D) 64
+Javob: C
+
+11. 15 ta qalamni 3 tadan qutilarga solishdi. Nechta quti kerak bo'ldi?
+A) 6
+B) 5
+C) 12
+D) 7
+Javob: B
+
+12. Nodirada 28 ta shar bor. Zilolada undan 4 marta kam. Zilolada nechta shar bor?
+A) 9
+B) 24
+C) 7
+D) 5
+Javob: C
+
+13. 18 ta tugmani 6 ta bolaga teng bo'lishdi. Har biriga nechtadan tegdi?
+A) 12
+B) 4
+C) 3
+D) 13
+Javob: C
+
+14. 18 ta yong'oqni 3 tadan qutilarga solishdi. Nechta quti kerak bo'ldi?
+A) 8
+B) 7
+C) 6
+D) 15
+Javob: C
+
+15. Boburda 45 ta daftar bor. Madinada undan 5 marta kam. Madinada nechta daftar bor?
+A) 11
+B) 10
+C) 9
+D) 40
+Javob: C

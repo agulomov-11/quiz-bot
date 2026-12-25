@@ -1,0 +1,92 @@
+Mavzu: 46. It's beautiful. Is it small?
+Bo'lim: 2-sinf: 2. Pets
+
+1. «It's beautiful.» o'zbekcha nima?
+A) U xunuk.
+B) U chiroyli.
+C) U kichkina.
+Javob: B
+
+2. «It's ugly.» o'zbekcha nima?
+A) U katta.
+B) U chiroyli.
+C) U xunuk.
+Javob: C
+
+3. «They're old.» o'zbekcha nima?
+A) Ular kichkina.
+B) Ular qari.
+C) Ular yosh.
+Javob: B
+
+4. «They're young.» o'zbekcha nima?
+A) Ular yosh.
+B) Ular katta.
+C) Ular qari.
+Javob: A
+
+5. «big» so'zining qarama-qarshisi qaysi?
+A) small
+B) long
+C) tall
+Javob: A
+
+6. «old» so'zining qarama-qarshisi qaysi?
+A) ugly
+B) big
+C) young
+Javob: C
+
+7. «beautiful» so'zining qarama-qarshisi qaysi?
+A) small
+B) old
+C) ugly
+Javob: C
+
+8. «Is it a frog?» 🐸 Javobni toping
+A) No, it isn't.
+B) Yes, I can.
+C) Yes, it is.
+Javob: C
+
+9. «Is it a mouse?» 🐶 Javobni toping
+A) Yes, it is.
+B) No, I can't.
+C) No, it isn't.
+Javob: C
+
+10. Yordam bermoqchi bo'lsak, nima deymiz?
+A) I'm hungry.
+B) Can I help?
+C) Goodbye!
+Javob: B
+
+11. «Can I help?» o'zbekcha nima?
+A) Yordam beraymi?
+B) Yordam bering!
+C) Kim keldi?
+Javob: A
+
+12. Bittadan ko'p bo'lsa: one man, two ...
+A) men
+B) boy
+C) man
+Javob: A
+
+13. Bittadan ko'p bo'lsa: one mouse, two ...
+A) mice
+B) mouse
+C) cats
+Javob: A
+
+14. Bittadan ko'p bo'lsa: one woman, three ...
+A) girls
+B) woman
+C) women
+Javob: C
+
+15. Bittadan ko'p bo'lsa: one baby, two ...
+A) baby
+B) boys
+C) babies
+Javob: C

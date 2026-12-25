@@ -1,0 +1,92 @@
+Mavzu: 43. Transport: so'zlar
+Bo'lim: 2-sinf: 1. Transport
+
+1. «train» o'zbekcha nima?
+A) yuk mashinasi
+B) avtobus
+C) poyezd
+Javob: C
+
+2. 🚜 Bu inglizcha nima?
+A) tractor
+B) plane
+C) train
+Javob: A
+
+3. Inglizcha ayting: poyezd
+A) tractor
+B) train
+C) boat
+Javob: B
+
+4. Qaysi harf tushib qolgan? mot_rbike (mototsikl)
+A) e
+B) a
+C) o
+Javob: C
+
+5. «motorbike» o'zbekcha nima?
+A) yengil mashina
+B) avtobus
+C) mototsikl
+Javob: C
+
+6. 🚗 Bu inglizcha nima?
+A) car
+B) boat
+C) bus
+Javob: A
+
+7. Inglizcha ayting: avtobus
+A) bus
+B) boat
+C) helicopter
+Javob: A
+
+8. Qaysi harf tushib qolgan? motorbi_e (mototsikl)
+A) k
+B) n
+C) t
+Javob: A
+
+9. «plane» o'zbekcha nima?
+A) samolyot
+B) yuk mashinasi
+C) vertolyot
+Javob: A
+
+10. 🚌 Bu inglizcha nima?
+A) plane
+B) motorbike
+C) bus
+Javob: C
+
+11. «helicopter» o'zbekcha nima?
+A) yuk mashinasi
+B) vertolyot
+C) traktor
+Javob: B
+
+12. 🚂 Bu inglizcha nima?
+A) car
+B) plane
+C) train
+Javob: C
+
+13. Inglizcha ayting: samolyot
+A) bus
+B) motorbike
+C) plane
+Javob: C
+
+14. Qaysi harf tushib qolgan? tr_ctor (traktor)
+A) a
+B) u
+C) e
+Javob: A
+
+15. Inglizcha ayting: mototsikl
+A) lorry
+B) boat
+C) motorbike
+Javob: C

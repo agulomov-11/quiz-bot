@@ -1,0 +1,97 @@
+Mavzu: 50. Qiyin savollar: yakuniy test
+Bo'lim: Qiyin savollar
+
+1. Qaysi so'z «suv» so'zidan yasalgan?
+A) Sovuq
+B) Sevgi
+C) Suvchi
+Javob: C
+
+2. Gul solinadigan idish nima deyiladi?
+A) Gulchi
+B) Guldon
+C) Gulzor
+Javob: B
+
+3. Qaysi so'z 2 bo'g'inli?
+A) gul
+B) samolyot
+C) shifokor
+D) gilam
+Javob: D
+
+4. «Novvoy» so'zida nechta tovush bor?
+A) 4 ta
+B) 5 ta
+C) 6 ta
+D) 7 ta
+Javob: C
+
+5. «Dushman» so'zining qarama-qarshisi qaysi?
+A) Do'st
+B) Yov
+C) Qo'rqoq
+Javob: A
+
+6. Mushugimizning laqabi to'g'ri yozilgan gap qaysi?
+A) Bizda momiq bor.
+B) Bizda Momiq bor.
+C) bizda Momiq bor.
+Javob: B
+
+7. Qaysi gapda so'zlar tartibi to'g'ri?
+A) Juda bugun issiq havo.
+B) Issiq juda havo bugun.
+C) Bugun havo juda issiq.
+Javob: C
+
+8. Qaysi gap ma'noli?
+A) Baliq daraxtda suzadi.
+B) Suv baliqda suzadi.
+C) Baliq suvda suzadi.
+Javob: C
+
+9. Qaysi so'z to'g'ri yozilgan? 🍇
+A) uzim
+B) uzm
+C) uzum
+Javob: C
+
+10. «Boshlanish» so'zining qarama-qarshisi qaysi?
+A) Tugash
+B) Davom
+C) Kirish
+Javob: A
+
+11. Maqolni tugating: Daraxt mevasi bilan, odam ... bilan.
+A) kiyimi
+B) mehnati
+C) bo'yi
+Javob: B
+
+12. «Bobom beshta ko'chat ekdi». Gapda sonni bildirgan so'z qaysi?
+A) Ko'chat
+B) Ekdi
+C) Beshta
+Javob: C
+
+13. Qaysi so'z unli tovush bilan boshlanadi?
+A) dala
+B) ayiq
+C) non
+D) samolyot
+Javob: B
+
+14. Qaysi so'z ortiqcha? birinchi, ikkinchi, uchta, to'rtinchi
+A) ikkinchi
+B) birinchi
+C) uchta
+D) to'rtinchi
+Javob: C
+
+15. Alifbo tartibida qaysi so'z birinchi turadi? uzum, dala, quyosh, tarvuz
+A) tarvuz
+B) dala
+C) quyosh
+D) uzum
+Javob: B

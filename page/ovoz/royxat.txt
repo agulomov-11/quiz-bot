@@ -330,3 +330,229 @@ Do you like oranges?
 Can I have milk, please?
 Can you jump?
 Snakes are long.
+table
+I'm big and grey. I've got a trunk.
+I'm small. I can fly. I can sing.
+I'm black and white. I can run.
+I'm very tall. I've got a long neck.
+I can swim. I can't walk.
+I'm long. I've got no legs.
+I'm yellow. Monkeys like me.
+I'm white. You can drink me.
+I've got two wheels. You can ride me.
+You can read me.
+You can sit on me.
+I'm orange. Rabbits like me.
+You sleep in this room.
+You cook in this room.
+I've got three sides.
+Do you like cheese?
+Have you got a bike?
+books
+toys
+Dogs can fly.
+Birds can fly.
+A square has got four sides.
+A triangle has got five sides.
+Milk is black.
+Spiders have got eight legs.
+Elephants are small.
+A car has got four wheels.
+We see with our ears.
+We smell with our nose.
+Two and three is six.
+Bananas are yellow.
+Fish can read books.
+We sleep in the bedroom.
+A cat has got two legs.
+I'm Tom. I'm eight. I've got a red bike.
+This is my cat. It's black. It's in the kitchen.
+I like apples and milk. I don't like fish.
+I've got two brothers and one sister.
+I can run and jump. I can't swim.
+Five birds are in the tree. Two birds fly away.
+Lola has got four apples. Ali has got five apples.
+My name's Anna.
+C-A-T
+B-A-G
+D-O-G
+How do you spell cat?
+P-E-N
+How do you spell dog?
+How do you spell pen?
+How do you spell your name?
+I'm eight.
+Nice to meet you.
+Hello again!
+tractor
+boat
+motorbike
+bus
+helicopter
+lorry
+I've got a tractor.
+He's got a helicopter.
+She's got a train.
+He's got a train.
+Yes, he has.
+Has he got a plane?
+No, he hasn't.
+No, she hasn't.
+Has she got a car?
+Yes, she has.
+Have you got a boat?
+Go away!
+Can I have a turn, please?
+woman
+man
+frog
+mouse
+girl
+boy
+It's beautiful.
+It's ugly.
+They're old.
+They're young.
+ugly
+young
+old
+beautiful
+Is it a frog?
+Is it a mouse?
+Can I help?
+men
+mice
+cats
+girls
+women
+boys
+babies
+socks
+trousers
+T-shirt
+jacket
+skirt
+shoes
+shirt
+dress
+What are you wearing?
+I'm wearing a red dress.
+I'm wearing blue jeans.
+Yes, I am.
+Are you wearing a jacket?
+No, I'm not.
+Are you wearing socks?
+lamp
+eating
+reading
+wearing
+Where are my shoes?
+Put on your shoes.
+wardrobe
+mirror
+clock
+cupboard
+bookcase
+TV
+sofa
+There's a lamp in the bedroom.
+There are two sofas.
+How many clocks are there?
+There's
+There are
+They are
+It's
+Let's tidy up!
+phone
+The phone is on the table.
+The ball is under the sofa.
+peas
+potatoes
+beans
+rice
+cereal
+toast
+carrots
+meat
+sausages
+lunch
+breakfast
+dinner
+Tom likes rice for lunch.
+Anna doesn't like meat.
+Yes, he can.
+Yes, he does.
+Does he like fish?
+No, she doesn't.
+No, he doesn't.
+Does she like beans?
+Yes, please.
+Would you like a sausage?
+No, thank you.
+Would you like some peas?
+Would you like some toast?
+likes
+like
+liking
+rollerskate
+ride a horse
+play baseball
+play tennis
+play hockey
+fly a kite
+play basketball
+take photos
+I like playing tennis.
+I don't like flying a kite.
+Do you like taking photos?
+Do you like riding a horse?
+plays
+play
+playing
+flying
+riding
+taking
+That's not fair!
+café
+park
+cinema
+toy shop
+street
+clothes shop
+book shop
+playground
+supermarket
+The park is behind the school.
+The cinema is next to the park.
+The toy shop is in front of the school.
+between
+behind
+Yes, there is.
+Is there a playground?
+No, there isn't.
+Is there a cinema?
+It's safe now. Let's cross.
+pond
+sheep
+barn
+donkey
+goat
+field
+The duck is swimming.
+The horse is running.
+The cat is sleeping.
+The goat is eating.
+What's the sheep doing?
+Is the cow sleeping?
+swimming
+running
+Anna has got a plane. Ben has got a tractor.
+Sam is wearing a jacket and blue trousers. It's cold.
+There's a sofa and a TV. There are two lamps.
+Tom likes toast for breakfast and rice for lunch.
+I like playing hockey, but I don't like playing tennis.
+The book shop is between the school and the park.
+The café is behind the cinema.
+Three ducks are swimming. One duck is sleeping.
+It's small. It's green. It can jump and swim.
+You can see films here.

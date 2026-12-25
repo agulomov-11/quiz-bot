@@ -1,0 +1,107 @@
+Mavzu: 124. Ikki amalli masalalar
+Bo'lim: 2-sinf masalalari
+
+1. 4 ta qutida 8 tadan kitob bor, yana 5 tasi stolda turibdi. Jami nechta kitob bor?
+A) 17
+B) 37
+C) 32
+D) 39
+Javob: B
+
+2. Jasur 7 ta qutidan 9 tadan konfet oldi va 7 tasini Lolaga berdi. Jasurda nechta konfet qoldi?
+A) 63
+B) 56
+C) 55
+D) 70
+Javob: B
+
+3. Nodirada 39 ta yong'oq bor, Alida undan 10 ta ko'p. Ikkovida jami nechta yong'oq bor?
+A) 78
+B) 49
+C) 88
+D) 98
+Javob: C
+
+4. Zilolada 36 ta olma bor, Valida undan 13 ta kam. Ikkovida jami nechta olma bor?
+A) 49
+B) 59
+C) 61
+D) 23
+Javob: B
+
+5. Bitta daftar 6 ming so'm, bitta kitob 20 ming so'm. 6 ta daftar va 1 ta kitob necha ming so'm turadi?
+A) 66
+B) 26
+C) 56
+D) 36
+Javob: C
+
+6. Jami 25 ta qalam bor edi. 5 tasi sotildi, qolganini 4 ta savatga teng bo'lishdi. Har savatda nechta qalam bor?
+A) 7
+B) 5
+C) 6
+D) 20
+Javob: B
+
+7. 6 ta qutida 8 tadan konfet bor, yana 5 tasi stolda turibdi. Jami nechta konfet bor?
+A) 53
+B) 48
+C) 19
+D) 54
+Javob: A
+
+8. Bobur 4 ta qutidan 5 tadan qalam oldi va 4 tasini Aliga berdi. Boburda nechta qalam qoldi?
+A) 20
+B) 15
+C) 24
+D) 16
+Javob: D
+
+9. Jasurda 25 ta tugma bor, Sardorda undan 12 ta ko'p. Ikkovida jami nechta tugma bor?
+A) 72
+B) 50
+C) 37
+D) 62
+Javob: D
+
+10. Nodirada 27 ta tugma bor, Sevarada undan 6 ta kam. Ikkovida jami nechta tugma bor?
+A) 21
+B) 48
+C) 49
+D) 33
+Javob: B
+
+11. Bitta daftar 8 ming so'm, bitta kitob 8 ming so'm. 8 ta daftar va 1 ta kitob necha ming so'm turadi?
+A) 74
+B) 64
+C) 16
+D) 72
+Javob: D
+
+12. Jami 29 ta gilos bor edi. 8 tasi sotildi, qolganini 7 ta savatga teng bo'lishdi. Har savatda nechta gilos bor?
+A) 13
+B) 3
+C) 21
+D) 5
+Javob: B
+
+13. 8 ta qutida 7 tadan marka bor, yana 14 tasi stolda turibdi. Jami nechta marka bor?
+A) 69
+B) 29
+C) 70
+D) 56
+Javob: C
+
+14. Bobur 4 ta qutidan 4 tadan yong'oq oldi va 8 tasini Nodiraga berdi. Boburda nechta yong'oq qoldi?
+A) 24
+B) 8
+C) 6
+D) 16
+Javob: B
+
+15. Jasurda 39 ta kitob bor, Nodirada undan 9 ta ko'p. Ikkovida jami nechta kitob bor?
+A) 48
+B) 88
+C) 78
+D) 87
+Javob: D

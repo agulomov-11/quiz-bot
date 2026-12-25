@@ -1,0 +1,92 @@
+Mavzu: 53. Oila va mehnat
+Bo'lim: Matnni tushunish
+
+1. Yakshanba kuni oilamiz hovlini tozaladi. Otam daraxtlarni oqladi, akam suv sepdi, men barglarni yig'dim. Oyim esa hammamizga choy damladi. Bu qaysi kuni bo'ldi?
+A) Juma
+B) Yakshanba
+C) Dushanba
+Javob: B
+
+2. Yakshanba kuni oilamiz hovlini tozaladi. Otam daraxtlarni oqladi, akam suv sepdi, men barglarni yig'dim. Oyim esa hammamizga choy damladi. Suvni kim sepdi?
+A) Akam
+B) Otam
+C) Men
+Javob: A
+
+3. Yakshanba kuni oilamiz hovlini tozaladi. Otam daraxtlarni oqladi, akam suv sepdi, men barglarni yig'dim. Oyim esa hammamizga choy damladi. Barglarni kim yig'di?
+A) Matnni aytgan bola
+B) Akasi
+C) Buvisi
+Javob: A
+
+4. Yakshanba kuni oilamiz hovlini tozaladi. Otam daraxtlarni oqladi, akam suv sepdi, men barglarni yig'dim. Oyim esa hammamizga choy damladi. Oyim nima qildi?
+A) Daraxt oqladi
+B) Kitob o'qidi
+C) Choy damladi
+Javob: C
+
+5. Yakshanba kuni oilamiz hovlini tozaladi. Otam daraxtlarni oqladi, akam suv sepdi, men barglarni yig'dim. Oyim esa hammamizga choy damladi. Matnda nechta kishi haqida aytilgan?
+A) To'rtta
+B) Uchta
+C) Beshta
+Javob: A
+
+6. Buvim har kuni erta turadi va non yopadi. Issiq non hidi butun hovliga tarqaladi. Men birinchi nonni qo'shnimiz Hoji buvaga olib boraman. Buvim ertalab nima qiladi?
+A) Non yopadi
+B) Gul ekadi
+C) Kiyim tikadi
+Javob: A
+
+7. Buvim har kuni erta turadi va non yopadi. Issiq non hidi butun hovliga tarqaladi. Men birinchi nonni qo'shnimiz Hoji buvaga olib boraman. Hovliga nima tarqaladi?
+A) Non hidi
+B) Tutun
+C) Musiqa
+Javob: A
+
+8. Buvim har kuni erta turadi va non yopadi. Issiq non hidi butun hovliga tarqaladi. Men birinchi nonni qo'shnimiz Hoji buvaga olib boraman. Birinchi non kimga beriladi?
+A) Otamga
+B) Do'stimga
+C) Hoji buvaga
+Javob: C
+
+9. Buvim har kuni erta turadi va non yopadi. Issiq non hidi butun hovliga tarqaladi. Men birinchi nonni qo'shnimiz Hoji buvaga olib boraman. Hoji buva kim?
+A) Shifokor
+B) Qo'shni
+C) Ustoz
+Javob: B
+
+10. Buvim har kuni erta turadi va non yopadi. Issiq non hidi butun hovliga tarqaladi. Men birinchi nonni qo'shnimiz Hoji buvaga olib boraman. Matn bizni nimaga o'rgatadi?
+A) Tez yurishga
+B) Ko'p uxlashga
+C) Kattalarni hurmat qilishga
+Javob: C
+
+11. Jamshid pul yig'ib, onasiga sovg'a olmoqchi bo'ldi. Bir oy davomida muzqaymoq olmadi. Bayram kuni onasiga ro'mol berdi. Onasining ko'zlari quvonchdan yoshlandi. Jamshid nima uchun pul yig'di?
+A) Velosiped uchun
+B) Onasiga sovg'a uchun
+C) O'yinchoq uchun
+Javob: B
+
+12. Jamshid pul yig'ib, onasiga sovg'a olmoqchi bo'ldi. Bir oy davomida muzqaymoq olmadi. Bayram kuni onasiga ro'mol berdi. Onasining ko'zlari quvonchdan yoshlandi. U qancha vaqt pul yig'di?
+A) Bir oy
+B) Bir yil
+C) Bir kun
+Javob: A
+
+13. Jamshid pul yig'ib, onasiga sovg'a olmoqchi bo'ldi. Bir oy davomida muzqaymoq olmadi. Bayram kuni onasiga ro'mol berdi. Onasining ko'zlari quvonchdan yoshlandi. U nimadan voz kechdi?
+A) Suvdan
+B) Kitobdan
+C) Muzqaymoqdan
+Javob: C
+
+14. Jamshid pul yig'ib, onasiga sovg'a olmoqchi bo'ldi. Bir oy davomida muzqaymoq olmadi. Bayram kuni onasiga ro'mol berdi. Onasining ko'zlari quvonchdan yoshlandi. Onasiga nima sovg'a qildi?
+A) Guldasta
+B) Soat
+C) Ro'mol
+Javob: C
+
+15. Jamshid pul yig'ib, onasiga sovg'a olmoqchi bo'ldi. Bir oy davomida muzqaymoq olmadi. Bayram kuni onasiga ro'mol berdi. Onasining ko'zlari quvonchdan yoshlandi. Onasining ko'zlari nega yoshlandi?
+A) Quvongani uchun
+B) Xafa bo'lgani uchun
+C) Piyoz to'g'ragani uchun
+Javob: A

@@ -1,0 +1,97 @@
+Mavzu: 63. Bo'g'in va so'zni ko'chirish
+Bo'lim: 2-sinf: imlo
+
+1. «Kursi» so'zida nechta bo'g'in bor?
+A) 3 ta
+B) 4 ta
+C) 2 ta
+D) 1 ta
+Javob: C
+
+2. Qaysi so'z 1 bo'g'inli?
+A) qaldirg'och
+B) sabzi
+C) choy
+D) shakar
+Javob: C
+
+3. «Gilam» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 2 ta
+C) 4 ta
+D) 3 ta
+Javob: B
+
+4. Qaysi so'z 2 bo'g'inli?
+A) kapalak
+B) osh
+C) bahor
+D) gul
+Javob: C
+
+5. «Somsa» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 3 ta
+C) 4 ta
+D) 2 ta
+Javob: D
+
+6. «Maktab» so'zi qanday bo'g'inlarga bo'linadi?
+A) ma-ktab
+B) mak-tab
+C) makt-ab
+Javob: B
+
+7. «Daftar» so'zi qanday bo'g'inlarga bo'linadi?
+A) daft-ar
+B) daf-tar
+C) da-ftar
+Javob: B
+
+8. «Kapalak» so'zi qanday bo'g'inlarga bo'linadi?
+A) ka-pal-ak
+B) ka-pa-lak
+C) kap-al-ak
+Javob: B
+
+9. «Olma» so'zi qanday bo'g'inlarga bo'linadi?
+A) o-lma
+B) ol-ma
+C) olm-a
+Javob: B
+
+10. Qaysi so'zni keyingi satrga ko'chirib bo'lmaydi?
+A) daftar
+B) non
+C) kitob
+Javob: B
+
+11. Qaysi so'zni ko'chirib bo'lmaydi (bitta harf yolg'iz qolmaydi)?
+A) bahor
+B) maktab
+C) opa
+Javob: C
+
+12. «Kitobxon» so'zini qanday ko'chiramiz?
+A) kitob-xon
+B) kito-bxon
+C) kitobx-on
+Javob: A
+
+13. «Pishiriq» so'zini qanday ko'chirsa to'g'ri?
+A) pishir-iq
+B) pishi-riq
+C) pis-hiriq
+Javob: B
+
+14. Bo'g'inlar soni nimaga teng?
+A) Undoshlar soniga
+B) Harflar soniga
+C) Unlilar soniga
+Javob: C
+
+15. Bo'g'inlardan so'z tuzing: rat, su
+A) sutra
+B) surat
+C) ratsu
+Javob: B

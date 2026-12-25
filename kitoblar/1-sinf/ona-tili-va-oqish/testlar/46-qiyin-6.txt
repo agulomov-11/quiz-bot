@@ -1,0 +1,92 @@
+Mavzu: 46. Xatoni top
+Bo'lim: Qiyin savollar
+
+1. Qaysi gap to'g'ri yozilgan?
+A) bizning maktab katta.
+B) Bizning maktab katta
+C) Bizning maktab katta.
+Javob: C
+
+2. Qaysi gapda ism to'g'ri yozilgan?
+A) Dugonam Malika keldi.
+B) dugonam Malika keldi.
+C) Dugonam malika keldi.
+Javob: A
+
+3. Qaysi so'z to'g'ri yozilgan?
+A) daraxd
+B) daraxt
+C) daraht
+Javob: B
+
+4. Qaysi so'z to'g'ri yozilgan? 🍉
+A) tarvuz
+B) tarvus
+C) tarbuz
+Javob: A
+
+5. Qaysi so'z to'g'ri yozilgan? 🥕
+A) savzi
+B) sabsi
+C) sabzi
+Javob: C
+
+6. Qaysi so'z to'g'ri yozilgan? 📖
+A) kitop
+B) kitab
+C) kitob
+Javob: C
+
+7. Qaysi so'z to'g'ri yozilgan? 🏫
+A) maktob
+B) maktap
+C) maktab
+Javob: C
+
+8. Qaysi so'z to'g'ri yozilgan? 🍇
+A) uzim
+B) uzm
+C) uzum
+Javob: C
+
+9. Qaysi so'z to'g'ri yozilgan? 🐦
+A) kush
+B) qus
+C) qush
+Javob: C
+
+10. Qaysi so'z XATO yozilgan?
+A) non
+B) shahar
+C) baxor
+Javob: C
+
+11. Qaysi so'z XATO yozilgan: o'qtuvchi, shifokor yoki o'quvchi?
+A) o'qtuvchi
+B) shifokor
+C) o'quvchi
+Javob: A
+
+12. Qaysi so'z XATO yozilgan: bugun, ertaga yoki kelajag?
+A) bugun
+B) ertaga
+C) kelajag
+Javob: C
+
+13. Qaysi joy nomi to'g'ri yozilgan?
+A) samarqand shahri
+B) samarqand Shahri
+C) Samarqand shahri
+Javob: C
+
+14. Qaysi gapda belgi noto'g'ri qo'yilgan?
+A) Men uydaman.
+B) Sen qayerdasan.
+C) Oh, qanday chiroyli!
+Javob: B
+
+15. Mushugimizning laqabi to'g'ri yozilgan gap qaysi?
+A) Bizda momiq bor.
+B) Bizda Momiq bor.
+C) bizda Momiq bor.
+Javob: B

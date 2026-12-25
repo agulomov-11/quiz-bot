@@ -1,0 +1,107 @@
+Mavzu: 122. Ming
+Bo'lim: Katta sonlar
+
+1. 1000 da 10 ta yuzlik bor. Undan 2 tasini olsak, nechta yuzlik qoladi?
+A) 98
+B) 8
+C) 18
+D) 2
+Javob: B
+
+2. 1000 − 800 = ?
+A) 200
+B) 100
+C) 210
+D) 300
+Javob: A
+
+3. 800 + 200 = ?
+A) 1010
+B) 990
+C) 1000
+D) 900
+Javob: C
+
+4. 1 kg da 1000 gramm bor. 400 gramm guruchga yana necha gramm qo'shsak, 1 kg bo'ladi?
+A) 590
+B) 600
+C) 400
+D) 700
+Javob: B
+
+5. 997 dan keyin qaysi son keladi?
+A) 998
+B) 993
+C) 1008
+D) 996
+Javob: A
+
+6. 1000 da 10 ta yuzlik bor. Undan 3 tasini olsak, nechta yuzlik qoladi?
+A) 97
+B) 6
+C) 7
+D) 3
+Javob: C
+
+7. 1000 − 400 = ?
+A) 700
+B) 500
+C) 590
+D) 600
+Javob: D
+
+8. 600 + 400 = ?
+A) 1010
+B) 1100
+C) 900
+D) 1000
+Javob: D
+
+9. 1 kg da 1000 gramm bor. 700 gramm guruchga yana necha gramm qo'shsak, 1 kg bo'ladi?
+A) 300
+B) 290
+C) 400
+D) 700
+Javob: A
+
+10. 995 dan keyin qaysi son keladi?
+A) 995
+B) 997
+C) 996
+D) 994
+Javob: C
+
+11. 1000 da 10 ta yuzlik bor. Undan 4 tasini olsak, nechta yuzlik qoladi?
+A) 6
+B) 4
+C) 16
+D) 96
+Javob: A
+
+12. 1000 − 700 = ?
+A) 200
+B) 300
+C) 400
+D) 290
+Javob: B
+
+13. 200 + 800 = ?
+A) 1000
+B) 900
+C) 1010
+D) 990
+Javob: A
+
+14. 1 kg da 1000 gramm bor. 600 gramm guruchga yana necha gramm qo'shsak, 1 kg bo'ladi?
+A) 600
+B) 500
+C) 410
+D) 400
+Javob: D
+
+15. 993 dan keyin qaysi son keladi?
+A) 992
+B) 994
+C) 996
+D) 997
+Javob: B

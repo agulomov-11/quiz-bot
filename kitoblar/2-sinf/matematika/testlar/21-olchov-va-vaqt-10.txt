@@ -1,0 +1,107 @@
+Mavzu: 99. Metr, detsimetr, santimetr
+Bo'lim: O'lchov va vaqt
+
+1. 2 m necha detsimetr?
+A) 2
+B) 20
+C) 200
+D) 19
+Javob: B
+
+2. 8 m necha santimetr?
+A) 8
+B) 810
+C) 800
+D) 80
+Javob: C
+
+3. 7 dm 2 sm necha santimetr?
+A) 71
+B) 9
+C) 702
+D) 72
+Javob: D
+
+4. 8 m 2 dm necha detsimetr?
+A) 82
+B) 84
+C) 802
+D) 10
+Javob: A
+
+5. 40 sm necha detsimetr?
+A) 14
+B) 4
+C) 400
+D) 40
+Javob: B
+
+6. 200 sm necha metr?
+A) 2
+B) 1
+C) 200
+D) 20
+Javob: A
+
+7. Lenta 1 m edi. Undan 90 sm qirqib olindi. Necha santimetr qoldi?
+A) 90
+B) 20
+C) 9
+D) 10
+Javob: D
+
+8. 6 m necha detsimetr?
+A) 6
+B) 60
+C) 61
+D) 600
+Javob: B
+
+9. 7 m necha santimetr?
+A) 690
+B) 7
+C) 70
+D) 700
+Javob: D
+
+10. 2 dm 6 sm necha santimetr?
+A) 8
+B) 206
+C) 26
+D) 24
+Javob: C
+
+11. 7 m 1 dm necha detsimetr?
+A) 8
+B) 71
+C) 69
+D) 701
+Javob: B
+
+12. 90 sm necha detsimetr?
+A) 7
+B) 900
+C) 90
+D) 9
+Javob: D
+
+13. 600 sm necha metr?
+A) 7
+B) 60
+C) 600
+D) 6
+Javob: D
+
+14. Lenta 1 m edi. Undan 50 sm qirqib olindi. Necha santimetr qoldi?
+A) 50
+B) 52
+C) 48
+D) 60
+Javob: A
+
+15. 8 m necha detsimetr?
+A) 79
+B) 8
+C) 800
+D) 80
+Javob: D

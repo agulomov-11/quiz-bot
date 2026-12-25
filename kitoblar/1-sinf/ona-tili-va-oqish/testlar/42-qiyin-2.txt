@@ -1,0 +1,107 @@
+Mavzu: 42. Bo'g'in va alifbo
+Bo'lim: Qiyin savollar
+
+1. Qaysi so'z 3 bo'g'inli?
+A) tarvuz
+B) doska
+C) qovun
+D) kapalak
+Javob: D
+
+2. Alifbo tartibida qaysi so'z oxirgi turadi? quyon, samolyot, gul, telefon
+A) gul
+B) telefon
+C) samolyot
+D) quyon
+Javob: B
+
+3. «Behi» so'zida nechta bo'g'in bor?
+A) 4 ta
+B) 1 ta
+C) 2 ta
+D) 3 ta
+Javob: C
+
+4. «Laylak» so'zida nechta bo'g'in bor?
+A) 4 ta
+B) 1 ta
+C) 3 ta
+D) 2 ta
+Javob: D
+
+5. Alifbo tartibida qaysi so'z birinchi turadi? parta, non, doska, anor
+A) anor
+B) parta
+C) doska
+D) non
+Javob: A
+
+6. Qaysi so'z 4 bo'g'inli?
+A) velosiped
+B) o'quvchi
+C) shamol
+D) anor
+Javob: A
+
+7. «Tulki» so'zida nechta bo'g'in bor?
+A) 1 ta
+B) 4 ta
+C) 3 ta
+D) 2 ta
+Javob: D
+
+8. Alifbo tartibida qaysi so'z birinchi turadi? tulki, eshik, stol, kitob
+A) kitob
+B) tulki
+C) eshik
+D) stol
+Javob: C
+
+9. «Doska» so'zida nechta bo'g'in bor?
+A) 3 ta
+B) 2 ta
+C) 1 ta
+D) 4 ta
+Javob: B
+
+10. «Piyoz» so'zida nechta bo'g'in bor?
+A) 2 ta
+B) 3 ta
+C) 4 ta
+D) 1 ta
+Javob: A
+
+11. Alifbo tartibida qaysi so'z birinchi turadi? uzum, dala, quyosh, tarvuz
+A) tarvuz
+B) dala
+C) quyosh
+D) uzum
+Javob: B
+
+12. Qaysi so'z 2 bo'g'inli?
+A) gul
+B) samolyot
+C) shifokor
+D) gilam
+Javob: D
+
+13. Alifbo tartibida qaysi so'z birinchi turadi? tog', samolyot, osh, daftar
+A) tog'
+B) daftar
+C) osh
+D) samolyot
+Javob: B
+
+14. «Olma» so'zida nechta bo'g'in bor?
+A) 3 ta
+B) 4 ta
+C) 2 ta
+D) 1 ta
+Javob: C
+
+15. «Palov» so'zida nechta bo'g'in bor?
+A) 4 ta
+B) 2 ta
+C) 1 ta
+D) 3 ta
+Javob: B

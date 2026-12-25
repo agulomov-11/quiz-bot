@@ -1,0 +1,92 @@
+Mavzu: 59. Jarangli va jarangsiz undoshlar
+Bo'lim: 2-sinf: tovush va harf
+
+1. Qaysi undosh jarangli?
+A) B
+B) T
+C) P
+Javob: A
+
+2. Qaysi undosh jarangsiz?
+A) D
+B) Z
+C) S
+Javob: C
+
+3. B tovushining jarangsiz jufti qaysi?
+A) K
+B) T
+C) P
+Javob: C
+
+4. D tovushining jarangsiz jufti qaysi?
+A) P
+B) S
+C) T
+Javob: C
+
+5. Z tovushining jarangsiz jufti qaysi?
+A) K
+B) Sh
+C) S
+Javob: C
+
+6. G tovushining jarangsiz jufti qaysi?
+A) X
+B) Q
+C) K
+Javob: C
+
+7. K tovushining jarangli jufti qaysi?
+A) D
+B) G
+C) B
+Javob: B
+
+8. V tovushining jarangsiz jufti qaysi?
+A) F
+B) S
+C) P
+Javob: A
+
+9. Qaysi juftlik jarangli va jarangsiz undosh?
+A) D – T
+B) L – R
+C) M – N
+Javob: A
+
+10. Qaysi so'z oxirida P eshitilsa ham, B yoziladi?
+A) top
+B) qop
+C) kitob
+Javob: C
+
+11. Qaysi so'z oxirida T eshitilsa ham, D yoziladi?
+A) it
+B) obod
+C) ot
+Javob: B
+
+12. Qaysi so'zning birinchi tovushi jarangli?
+A) daraxt
+B) tosh
+C) kitob
+Javob: A
+
+13. Qaysi so'zning birinchi tovushi jarangsiz?
+A) gul
+B) piyola
+C) bola
+Javob: B
+
+14. Qaysi so'z to'g'ri yozilgan?
+A) maktab
+B) makdab
+C) maktap
+Javob: A
+
+15. Qaysi qatorda faqat jarangsiz undoshlar bor?
+A) B, T, K
+B) P, T, K
+C) P, D, K
+Javob: B

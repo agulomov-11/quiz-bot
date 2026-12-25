@@ -20,6 +20,30 @@ class QuizBot
         return $url === '' ? null : ['inline_keyboard' => [[['text' => $text, 'web_app' => ['url' => $url . $query]]]]];
     }
 
+    /**
+     * 3 kundan beri kirmagan bolaga kechqurun bitta eslatma. Shundan keyin ham kirmasa, boshqa yozilmaydi: bezor qilmaymiz.
+     * 14 kundan ko'p kirmaganlarga yuborilmaydi. O'chirish: config.php da 'reminders' => false.
+     * @return int nechta bolaga yuborildi
+     */
+    public static function remind(Telegram $tg, Database $db, array $config, string $url, ?int $now = null): int
+    {
+        $now ??= time();
+        $hour = (int) date('G', $now);
+        if (!($config['reminders'] ?? true) || $hour < 17 || $hour > 19 || $url === '') {
+            return 0;
+        }
+        $day  = fn(int $ago) => date('Y-m-d H:i:s', $now - $ago * 86400);
+        $list = $db->absent($day(14), $day(3));
+        foreach ($list as $child) {
+            $db->reminded((int) $child['user_id'], date('Y-m-d H:i:s', $now)); // avval belgilaymiz: bot qayta yoqilsa ham ikki marta ketmasin
+            $name = htmlspecialchars(explode(' ', $child['name'])[0]);
+            $tg->sendMessage((int) $child['user_id'], "👋 Salom, {$name}! Bir necha kundan beri ko'rinmading.\n\nBugungi topshiriq tayyor: 10 ta savol, 5 daqiqa. Yangi o'yinlar ham bor ⏱🎧",
+                self::openButton($url, '🎯 Boshlash'));
+            usleep(50_000);
+        }
+        return count($list);
+    }
+
     public function handleUpdate(array $update): void
     {
         $m = $update['message'] ?? null;

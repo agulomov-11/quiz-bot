@@ -14,8 +14,10 @@
  * players:  bolalarning ismi.
  * attempts: testni bir marta yechish. Savollarning o'sha paytdagi nusxasi saqlanadi,
  *           test keyin o'zgarsa ham eski natija buzilmaydi.
- * drills:   mashqlar: kunlik topshiriq, o'zi tuzgan misollar, xatolar ustida ishlash (PageApi::drill). Savolda f: fani.
+ * drills:   mashqlar: kunlik topshiriq, o'zi tuzgan misollar, xatolar, tezlik o'yini (tez), eshitib topish (tingla). Savolda f: fani, v: aytiladigan so'z.
  * winners:  haftalik musobaqa g'oliblari. week: dushanba sanasi. place: 1–3-o'rin, 0: eng tirishqoq (points: necha kun mashq qilgani).
+ * offers:   kuchli bolani boshqa sinfga taklif. Bola rozi bo'lsa members ga o'tadi, taklif o'chadi.
+ * reminders: ko'p kundan beri kirmagan bolaga oxirgi eslatma qachon yuborilgan.
  * jobs:     navbatdagi ishlar (AI test, bolalarga xabar), worker.php bajaradi.
  */
 class Database
@@ -72,6 +74,8 @@ class Database
                 class_id INTEGER NOT NULL, week TEXT NOT NULL, user_id INTEGER NOT NULL, place INTEGER NOT NULL, points INTEGER NOT NULL,
                 PRIMARY KEY (class_id, week, user_id, place)
             );
+            CREATE TABLE IF NOT EXISTS offers (class_id INTEGER NOT NULL, user_id INTEGER NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (class_id, user_id));
+            CREATE TABLE IF NOT EXISTS reminders (user_id INTEGER PRIMARY KEY, sent_at TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS jobs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL,
                 params TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', test_id INTEGER, error TEXT,
@@ -370,10 +374,10 @@ class Database
         return $class;
     }
 
-    /** Bolaning sinflari: ['class_id' => ..., 'blocked' => ...] */
+    /** Bolaning sinflari, birinchi kirgani oldinda: ['class_id' => ..., 'blocked' => ...] */
     public function memberships(int $userId): array
     {
-        return $this->all('SELECT class_id, blocked FROM members WHERE user_id = ?', [$userId]);
+        return $this->all('SELECT class_id, blocked FROM members WHERE user_id = ? ORDER BY rowid', [$userId]);
     }
 
     /** Ismini yozgan bolalar */
@@ -388,6 +392,71 @@ class Database
     public function blockChild(int $classId, int $userId, bool $on): void
     {
         $this->run('UPDATE members SET blocked = ? WHERE class_id = ? AND user_id = ?', [(int) $on, $classId, $userId]);
+    }
+
+    // ---------- Boshqa sinfga taklif ----------
+
+    /** Yangi taklif bo'lsa true. Bola u sinfda bo'lsa (chiqarilgan bo'lsa ham) taklif yozilmaydi */
+    public function offer(int $classId, int $userId): bool
+    {
+        return $this->run('INSERT OR IGNORE INTO offers (class_id, user_id, created_at) SELECT :c, :u, :t WHERE NOT EXISTS (SELECT 1 FROM members WHERE class_id = :c AND user_id = :u)',
+            ['c' => $classId, 'u' => $userId, 't' => date('Y-m-d H:i:s')])->rowCount() > 0;
+    }
+
+    public function withdrawOffer(int $classId, int $userId): void
+    {
+        $this->run('DELETE FROM offers WHERE class_id = ? AND user_id = ?', [$classId, $userId]);
+    }
+
+    /** Taklif qilingan bolalar ID si */
+    public function offered(int $classId): array
+    {
+        return array_column($this->all('SELECT user_id FROM offers WHERE class_id = ?', [$classId]), 'user_id');
+    }
+
+    /** Bolaga kelgan takliflar */
+    public function offersFor(int $userId): array
+    {
+        return $this->all('
+            SELECT c.id, c.name, (SELECT COUNT(*) FROM tests t WHERE t.class_id = c.id AND t.published = 1 AND t.deleted = 0) AS tests
+            FROM offers o JOIN classes c ON c.id = o.class_id WHERE o.user_id = ? ORDER BY c.id
+        ', [$userId]);
+    }
+
+    public function acceptOffer(int $classId, int $userId): bool
+    {
+        return $this->locked(function () use ($classId, $userId) {
+            if ($this->run('DELETE FROM offers WHERE class_id = ? AND user_id = ?', [$classId, $userId])->rowCount() === 0) {
+                return false;
+            }
+            $this->run('INSERT OR IGNORE INTO members (class_id, user_id) VALUES (?, ?)', [$classId, $userId]);
+            return true;
+        });
+    }
+
+    // ---------- Eslatma ----------
+
+    /**
+     * Oxirgi marta $from dan keyin, $to gacha mashq qilgan (yoki kirgan) va shundan beri eslatma olmagan bolalar.
+     * O'qituvchilar va sinfdan chiqarilganlar kirmaydi.
+     */
+    public function absent(string $from, string $to): array
+    {
+        return $this->all('
+            SELECT * FROM (
+                SELECT p.user_id, p.name, MAX(p.created_at, COALESCE((SELECT MAX(COALESCE(finished_at, started_at)) FROM attempts WHERE user_id = p.user_id), p.created_at),
+                    COALESCE((SELECT MAX(COALESCE(finished_at, started_at)) FROM drills WHERE user_id = p.user_id), p.created_at)) AS last
+                FROM players p
+                WHERE p.user_id IN (SELECT user_id FROM members WHERE blocked = 0) AND p.user_id NOT IN (SELECT user_id FROM teachers)
+            ) x
+            WHERE last >= ? AND last < ? AND NOT EXISTS (SELECT 1 FROM reminders r WHERE r.user_id = x.user_id AND r.sent_at > x.last)
+            ORDER BY user_id
+        ', [$from, $to]);
+    }
+
+    public function reminded(int $userId, string $at): void
+    {
+        $this->run('INSERT OR REPLACE INTO reminders (user_id, sent_at) VALUES (?, ?)', [$userId, $at]);
     }
 
     /** Sinflar yo'q paytdagi testlar va bolalarni shu sinfga o'tkazadi. Ikkinchi marta chaqirilsa, hech narsa qilmaydi. */
@@ -419,7 +488,7 @@ class Database
     {
         $order = array_keys($q['o']);
         shuffle($order);
-        return ['q' => $q['q'], 'o' => array_map(fn($i) => $q['o'][$i], $order), 'c' => array_search($q['c'], $order, true)] + (isset($q['f']) ? ['f' => $q['f']] : []);
+        return ['q' => $q['q'], 'o' => array_map(fn($i) => $q['o'][$i], $order), 'c' => array_search($q['c'], $order, true)] + array_intersect_key($q, ['f' => 1, 'v' => 1]);
     }
 
     /**
@@ -455,7 +524,7 @@ class Database
         $table = $drill ? 'drills' : 'attempts';
         return $this->locked(function () use ($attemptId, $userId, $n, $option, $table) {
             $a = self::decodeAttempt($this->one("SELECT * FROM {$table} WHERE id = ? AND user_id = ?", [$attemptId, $userId]));
-            if ($a === null || $n < 0 || $n > count($a['answers']) || !isset($a['questions'][$n]['o'][$option])) {
+            if ($a === null || ($a['kind'] ?? '') === 'tez' || $n < 0 || $n > count($a['answers']) || !isset($a['questions'][$n]['o'][$option])) {
                 return null;
             }
             if ($n === count($a['answers'])) {
@@ -548,9 +617,12 @@ class Database
     public function startDrill(int $userId, int $classId, string $kind, string $topic, int $level, string $day, callable $make): ?array
     {
         return $this->locked(function () use ($userId, $classId, $kind, $topic, $level, $day, $make) {
-            $open = $this->one("SELECT * FROM drills WHERE user_id = ? AND kind = ? AND topic = ? AND day = ? AND (finished_at IS NULL OR kind = 'kunlik') ORDER BY id DESC", [$userId, $kind, $topic, $day]);
+            $open = $this->one("SELECT * FROM drills WHERE user_id = ? AND kind = ? AND topic = ? AND day = ? AND kind <> 'tez' AND (finished_at IS NULL OR kind = 'kunlik') ORDER BY id DESC", [$userId, $kind, $topic, $day]);
             if ($open !== null) {
                 return self::decodeAttempt($open);
+            }
+            if ($kind === 'tez') { // tashlab ketilgan o'yin davom etmaydi: vaqti o'tgan
+                $this->run("DELETE FROM drills WHERE user_id = ? AND kind = 'tez' AND finished_at IS NULL", [$userId]);
             }
             $questions = array_map(self::shuffled(...), $make());
             if ($questions === []) {
@@ -560,6 +632,40 @@ class Database
                 [$userId, $classId, $kind, $topic, $level, $day, self::json($questions), count($questions), date('Y-m-d H:i:s')]);
             return self::decodeAttempt($this->one('SELECT * FROM drills WHERE id = ?', [$this->pdo->lastInsertId()]));
         });
+    }
+
+    /**
+     * Tezlik o'yini tugadi: hamma javob birdan keladi, to'g'risini shu yer sanaydi.
+     * @return ?int to'g'ri javoblar. Vaqti o'tgan yoki noto'g'ri so'rov bo'lsa null
+     */
+    public function finishSpeed(int $id, int $userId, array $picks, int $seconds): ?int
+    {
+        return $this->locked(function () use ($id, $userId, $picks, $seconds) {
+            $a = self::decodeAttempt($this->one("SELECT * FROM drills WHERE id = ? AND user_id = ? AND kind = 'tez' AND finished_at IS NULL", [$id, $userId]));
+            if ($a === null || !array_is_list($picks) || count($picks) > count($a['questions']) || time() - strtotime($a['started_at']) > $seconds) {
+                return null;
+            }
+            $score = 0;
+            foreach ($picks as $n => $option) {
+                if (!is_int($option) || !isset($a['questions'][$n]['o'][$option])) {
+                    return null;
+                }
+                $score += (int) ($option === $a['questions'][$n]['c']);
+            }
+            if ($picks === []) {
+                $this->run('DELETE FROM drills WHERE id = ?', [$id]);
+            } else {
+                $this->run('UPDATE drills SET questions = ?, answers = ?, score = ?, total = ?, finished_at = ? WHERE id = ?',
+                    [self::json(array_slice($a['questions'], 0, count($picks))), self::json($picks), $score, count($picks), date('Y-m-d H:i:s'), $id]);
+            }
+            return $score;
+        });
+    }
+
+    /** Tezlik o'yinida sinfning rekordi */
+    public function speedRecord(int $classId): int
+    {
+        return (int) $this->one("SELECT MAX(d.score) AS n FROM drills d JOIN members m ON m.user_id = d.user_id AND m.class_id = ? AND m.blocked = 0 WHERE d.kind = 'tez' AND d.finished_at IS NOT NULL", [$classId])['n'];
     }
 
     /** Bolaning mashqlari, savollarsiz. answered: nechta savolga javob bergan */
@@ -593,13 +699,13 @@ class Database
     /** Oxirgi javobi xato bo'lgan savollar, yangisi oldinda. Keyin to'g'ri yechilsa, ro'yxatdan chiqadi. */
     public function wrong(int $userId): array
     {
-        $rows = $this->all('
+        $rows = $this->all("
             SELECT a.questions, a.answers, a.finished_at AS at, t.subject, a.id AS n FROM attempts a JOIN tests t ON t.id = a.test_id AND t.deleted = 0
             WHERE a.user_id = :u AND a.finished_at IS NOT NULL
             UNION ALL
-            SELECT questions, answers, COALESCE(finished_at, started_at), NULL, id FROM drills WHERE user_id = :u
+            SELECT questions, answers, COALESCE(finished_at, started_at), NULL, id FROM drills WHERE user_id = :u AND kind NOT IN ('tez', 'tingla')
             ORDER BY at, n
-        ', ['u' => $userId]);
+        ", ['u' => $userId]);
         $wrong = [];
         foreach ($rows as $row) {
             $questions = json_decode($row['questions'], true);

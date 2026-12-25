@@ -1,0 +1,92 @@
+Mavzu: 55. Aqlli hikoyalar
+Bo'lim: Matnni tushunish
+
+1. Qarg'a juda chanqadi. Ko'zada suv ozgina edi, tumshug'i yetmadi. U ko'zaga bittadan tosh tashladi. Suv ko'tarildi va qarg'a maza qilib ichdi. Qarg'a nima istadi?
+A) Suv ichishni
+B) Uchishni
+C) Uxlashni
+Javob: A
+
+2. Qarg'a juda chanqadi. Ko'zada suv ozgina edi, tumshug'i yetmadi. U ko'zaga bittadan tosh tashladi. Suv ko'tarildi va qarg'a maza qilib ichdi. Nega birdan icha olmadi?
+A) Ko'za yopiq edi
+B) Suv issiq edi
+C) Suv oz edi
+Javob: C
+
+3. Qarg'a juda chanqadi. Ko'zada suv ozgina edi, tumshug'i yetmadi. U ko'zaga bittadan tosh tashladi. Suv ko'tarildi va qarg'a maza qilib ichdi. Ko'zaga nima tashladi?
+A) Tosh
+B) Non
+C) Barg
+Javob: A
+
+4. Qarg'a juda chanqadi. Ko'zada suv ozgina edi, tumshug'i yetmadi. U ko'zaga bittadan tosh tashladi. Suv ko'tarildi va qarg'a maza qilib ichdi. Tosh tashlaganda nima bo'ldi?
+A) Suv tugadi
+B) Ko'za sindi
+C) Suv ko'tarildi
+Javob: C
+
+5. Qarg'a juda chanqadi. Ko'zada suv ozgina edi, tumshug'i yetmadi. U ko'zaga bittadan tosh tashladi. Suv ko'tarildi va qarg'a maza qilib ichdi. Qarg'a qanday ekan?
+A) Qo'rqoq
+B) Dangasa
+C) Aqlli
+Javob: C
+
+6. Bir bola har kuni «Bo'ri keldi!» deb aldardi. Odamlar yugurib kelib, bo'rini ko'rmasdi. Bir kuni bo'ri rostdan keldi, lekin bolaga hech kim ishonmadi. Bola nima deb aldardi?
+A) Yong'in
+B) Qor yog'di
+C) Bo'ri keldi
+Javob: C
+
+7. Bir bola har kuni «Bo'ri keldi!» deb aldardi. Odamlar yugurib kelib, bo'rini ko'rmasdi. Bir kuni bo'ri rostdan keldi, lekin bolaga hech kim ishonmadi. Odamlar avval nima qilishdi?
+A) Yordamga kelishdi
+B) Uxlashdi
+C) Kulishdi
+Javob: A
+
+8. Bir bola har kuni «Bo'ri keldi!» deb aldardi. Odamlar yugurib kelib, bo'rini ko'rmasdi. Bir kuni bo'ri rostdan keldi, lekin bolaga hech kim ishonmadi. Oxirida nima bo'ldi?
+A) Bo'ri rostdan keldi
+B) Bola uyga ketdi
+C) Bo'ri qochdi
+Javob: A
+
+9. Bir bola har kuni «Bo'ri keldi!» deb aldardi. Odamlar yugurib kelib, bo'rini ko'rmasdi. Bir kuni bo'ri rostdan keldi, lekin bolaga hech kim ishonmadi. Nega hech kim ishonmadi?
+A) Kech bo'lgani uchun
+B) Bola ko'p aldagani uchun
+C) Uzoqda bo'lgani uchun
+Javob: B
+
+10. Bir bola har kuni «Bo'ri keldi!» deb aldardi. Odamlar yugurib kelib, bo'rini ko'rmasdi. Bir kuni bo'ri rostdan keldi, lekin bolaga hech kim ishonmadi. Hikoya nimaga o'rgatadi?
+A) Tez yugurishga
+B) Rostgo'y bo'lishga
+C) Qo'y boqishga
+Javob: B
+
+11. Ota o'g'illariga bitta cho'p berdi, ular oson sindirishdi. Keyin bir bog' cho'p berdi, hech kim sindira olmadi. Ota: «Birga bo'lsangiz, sizni ham hech kim yengolmaydi», dedi. Bitta cho'p nima bo'ldi?
+A) Sindi
+B) Yo'qoldi
+C) Yondi
+Javob: A
+
+12. Ota o'g'illariga bitta cho'p berdi, ular oson sindirishdi. Keyin bir bog' cho'p berdi, hech kim sindira olmadi. Ota: «Birga bo'lsangiz, sizni ham hech kim yengolmaydi», dedi. Keyin ota nima berdi?
+A) Non
+B) Bir bog' cho'p
+C) Bitta tosh
+Javob: B
+
+13. Ota o'g'illariga bitta cho'p berdi, ular oson sindirishdi. Keyin bir bog' cho'p berdi, hech kim sindira olmadi. Ota: «Birga bo'lsangiz, sizni ham hech kim yengolmaydi», dedi. Bir bog' cho'pni kim sindirdi?
+A) Katta o'g'li
+B) Hech kim
+C) Kichik o'g'li
+Javob: B
+
+14. Ota o'g'illariga bitta cho'p berdi, ular oson sindirishdi. Keyin bir bog' cho'p berdi, hech kim sindira olmadi. Ota: «Birga bo'lsangiz, sizni ham hech kim yengolmaydi», dedi. Ota nimani o'rgatmoqchi?
+A) Cho'p terishni
+B) O't yoqishni
+C) Ahil bo'lishni
+Javob: C
+
+15. Ota o'g'illariga bitta cho'p berdi, ular oson sindirishdi. Keyin bir bog' cho'p berdi, hech kim sindira olmadi. Ota: «Birga bo'lsangiz, sizni ham hech kim yengolmaydi», dedi. Qaysi maqol mos?
+A) Vaqting ketdi, naqding ketdi
+B) Yetti o'lchab, bir kes
+C) Birlashgan o'zar
+Javob: C

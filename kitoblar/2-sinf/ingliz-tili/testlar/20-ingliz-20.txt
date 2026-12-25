@@ -1,0 +1,92 @@
+Mavzu: 60. 2-sinf ingliz tili: katta yakuniy test
+Bo'lim: 2-sinf: 2-sinf yakuniy
+
+1. «Is it a frog?» 🐸 Javobni toping
+A) No, it isn't.
+B) Yes, I can.
+C) Yes, it is.
+Javob: C
+
+2. «Are you wearing socks?» Yo'q bo'lsa, nima deymiz?
+A) No, it isn't.
+B) No, I'm not.
+C) No, I can't.
+Javob: B
+
+3. «Would you like some toast?» o'zbekcha nima?
+A) Non xohlaysizmi?
+B) Non bormi?
+C) Non issiqmi?
+Javob: A
+
+4. Inglizcha ayting: beysbol o'ynash
+A) play baseball
+B) play tennis
+C) rollerskate
+Javob: A
+
+5. «Does she like beans?» Yo'q bo'lsa, qanday aytamiz?
+A) No, she doesn't.
+B) No, he doesn't.
+C) No, I don't.
+Javob: A
+
+6. «Is the cow sleeping?» Javobni toping
+A) Yes, it is.
+B) Yes, he has.
+C) Yes, I am.
+Javob: A
+
+7. Sovuqda ustimizga nima kiyamiz?
+A) jacket
+B) socks
+C) T-shirt
+Javob: A
+
+8. «Can I have a turn, please?» o'zbekcha nima?
+A) Men ketdim
+B) Menga ham navbat bering
+C) Bu meniki
+Javob: B
+
+9. Og'ir yukni qaysi biri tashiydi?
+A) bike
+B) motorbike
+C) lorry
+Javob: C
+
+10. «What's this?» 📖 Javobni toping
+A) It's a pen.
+B) It's a ball.
+C) It's a book.
+Javob: C
+
+11. «It's ugly.» o'zbekcha nima?
+A) U katta.
+B) U chiroyli.
+C) U xunuk.
+Javob: C
+
+12. «The park is behind the school.» Bog' qayerda?
+A) Maktab oldida
+B) Maktab orqasida
+C) Maktab yonida
+Javob: B
+
+13. Inglizcha ayting: molxona
+A) barn
+B) donkey
+C) pond
+Javob: A
+
+14. «What are you wearing?» o'zbekcha nima?
+A) Nima yeyapsan?
+B) Nima kiygansan?
+C) Qayerdasan?
+Javob: B
+
+15. Inglizcha ayting: guruch
+A) rice
+B) peas
+C) beans
+Javob: A

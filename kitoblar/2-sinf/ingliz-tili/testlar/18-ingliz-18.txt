@@ -1,0 +1,92 @@
+Mavzu: 58. What's the duck doing?
+Bo'lim: 2-sinf: 8. On the farm
+
+1. «The duck is swimming.» O'rdak nima qilyapti?
+A) Uchyapti
+B) Suzyapti
+C) Uxlayapti
+Javob: B
+
+2. «The horse is running.» Ot nima qilyapti?
+A) Yuguryapti
+B) Yeyapti
+C) Suzyapti
+Javob: A
+
+3. «The cat is sleeping.» Mushuk nima qilyapti?
+A) Yuguryapti
+B) Sakrayapti
+C) Uxlayapti
+Javob: C
+
+4. «The goat is eating.» Echki nima qilyapti?
+A) Yeyapti
+B) Uchyapti
+C) Uxlayapti
+Javob: A
+
+5. «What's the sheep doing?» o'zbekcha nima?
+A) Qo'y qayerda?
+B) Qo'y nima qilyapti?
+C) Qo'y kattami?
+Javob: B
+
+6. «Is the cow sleeping?» Javobni toping
+A) Yes, it is.
+B) Yes, he has.
+C) Yes, I am.
+Javob: A
+
+7. Bo'sh joyni to'ldiring: The bird is ... 🐦
+A) flying
+B) swimming
+C) reading
+Javob: A
+
+8. Bo'sh joyni to'ldiring: The fish is ... 🐟
+A) running
+B) flying
+C) swimming
+Javob: C
+
+9. Bizga sut beradigan hayvon qaysi?
+A) cow
+B) horse
+C) duck
+Javob: A
+
+10. Bizga jun beradigan hayvon qaysi?
+A) duck
+B) donkey
+C) sheep
+Javob: C
+
+11. O'rdak qayerda suzadi?
+A) barn
+B) field
+C) pond
+Javob: C
+
+12. Sigir kechasi qayerda uxlaydi?
+A) street
+B) pond
+C) barn
+Javob: C
+
+13. Bug'doy qayerda o'sadi?
+A) barn
+B) pond
+C) field
+Javob: C
+
+14. Uzun quloqli, yuk tashiydigan hayvon qaysi?
+A) duck
+B) donkey
+C) goat
+Javob: B
+
+15. Qaysi biri ferma hayvoni emas?
+A) goat
+B) lion
+C) sheep
+Javob: B

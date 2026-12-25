@@ -1,0 +1,92 @@
+Mavzu: 33. Inglizcha hisoblaymiz
+Bo'lim: Qiyin savollar
+
+1. nine + one = ?
+A) eight
+B) three
+C) ten
+Javob: C
+
+2. ten − six = ?
+A) six
+B) ten
+C) four
+Javob: C
+
+3. eight + two = ?
+A) seven
+B) ten
+C) nine
+Javob: B
+
+4. ten − two = ?
+A) one
+B) eight
+C) two
+Javob: B
+
+5. six + one = ?
+A) seven
+B) ten
+C) three
+Javob: A
+
+6. ten − four = ?
+A) ten
+B) six
+C) five
+Javob: B
+
+7. nine − one = ?
+A) eight
+B) six
+C) one
+Javob: A
+
+8. seven + one = ?
+A) two
+B) eight
+C) six
+Javob: B
+
+9. ten − three = ?
+A) six
+B) seven
+C) five
+Javob: B
+
+10. two + six = ?
+A) nine
+B) eight
+C) four
+Javob: B
+
+11. ten − one = ?
+A) nine
+B) five
+C) eight
+Javob: A
+
+12. seven + two = ?
+A) one
+B) nine
+C) five
+Javob: B
+
+13. ten − five = ?
+A) one
+B) five
+C) four
+Javob: B
+
+14. eight + one = ?
+A) ten
+B) seven
+C) nine
+Javob: C
+
+15. eight − one = ?
+A) five
+B) seven
+C) six
+Javob: B

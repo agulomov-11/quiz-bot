@@ -1,0 +1,107 @@
+Mavzu: 47. Ortiqcha so'zni top
+Bo'lim: Qiyin savollar
+
+1. Qaysi so'z ortiqcha? keldi, o'qidi, yozdi, daftar
+A) daftar
+B) yozdi
+C) o'qidi
+D) keldi
+Javob: A
+
+2. Qaysi so'z ortiqcha? shirin, achchiq, nordon, yugurdi
+A) shirin
+B) nordon
+C) yugurdi
+D) achchiq
+Javob: C
+
+3. Qaysi so'z ortiqcha? Anvar, Malika, Toshkent, Bobur
+A) Bobur
+B) Toshkent
+C) Anvar
+D) Malika
+Javob: B
+
+4. Qaysi so'z ortiqcha? Buxoro, Xiva, Zarafshon, Samarqand (uchtasi shahar)
+A) Xiva
+B) Buxoro
+C) Zarafshon
+D) Samarqand
+Javob: C
+
+5. Qaysi so'z ortiqcha? shifokor, novvoy, bog'bon, kasalxona
+A) novvoy
+B) bog'bon
+C) shifokor
+D) kasalxona
+Javob: D
+
+6. Qaysi so'z ortiqcha? birinchi, ikkinchi, uchta, to'rtinchi
+A) ikkinchi
+B) birinchi
+C) uchta
+D) to'rtinchi
+Javob: C
+
+7. Qaysi so'z ortiqcha? olmalar, kitoblar, bola, gullar
+A) olmalar
+B) gullar
+C) kitoblar
+D) bola
+Javob: D
+
+8. Qaysi so'z ortiqcha? tog'lar, daryo, dalalar, o'rmonlar
+A) dalalar
+B) o'rmonlar
+C) tog'lar
+D) daryo
+Javob: D
+
+9. Qaysi so'z ortiqcha? baland, keng, uzun, daraxt
+A) baland
+B) daraxt
+C) keng
+D) uzun
+Javob: B
+
+10. Qaysi so'z ortiqcha? xursand, shod, quvnoq, g'amgin
+A) quvnoq
+B) g'amgin
+C) shod
+D) xursand
+Javob: B
+
+11. Qaysi harf ortiqcha? A, O, B, U
+A) O
+B) B
+C) A
+D) U
+Javob: B
+
+12. Qaysi harf ortiqcha? K, T, I, S
+A) S
+B) T
+C) I
+D) K
+Javob: C
+
+13. Qaysi so'z ortiqcha? Hammasi bitta harf bilan boshlanadi, bittasi yo'q: bola, bahor, baliq, daryo
+A) bola
+B) bahor
+C) baliq
+D) daryo
+Javob: D
+
+14. Qaysi so'z ortiqcha? kecha, bugun, ertaga, maktab
+A) maktab
+B) ertaga
+C) bugun
+D) kecha
+Javob: A
+
+15. Qaysi so'z ortiqcha? bilakuzuk, uzuk, sirg'a, etik
+A) etik
+B) bilakuzuk
+C) uzuk
+D) sirg'a
+Javob: A

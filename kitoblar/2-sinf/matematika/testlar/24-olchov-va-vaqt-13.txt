@@ -1,0 +1,107 @@
+Mavzu: 102. Soat va minut
+Bo'lim: O'lchov va vaqt
+
+1. 4 soat 25 minut necha minut?
+A) 29
+B) 425
+C) 265
+D) 267
+Javob: C
+
+2. 85 minut bu 1 soat va necha minut?
+A) 26
+B) 35
+C) 24
+D) 25
+Javob: D
+
+3. Dars 45 minut, undan keyingi tanaffus 15 minut. Birga necha minut?
+A) 60
+B) 59
+C) 30
+D) 50
+Javob: A
+
+4. Soat 10 dan 10 minut o'tdi. Keyingi soatgacha necha minut qoldi?
+A) 90
+B) 52
+C) 10
+D) 50
+Javob: D
+
+5. Film 4 soat davom etadi. 35 minuti o'tdi. Yana necha minut qoldi?
+A) 205
+B) 203
+C) 365
+D) 240
+Javob: A
+
+6. 4 soat necha minut?
+A) 96
+B) 240
+C) 400
+D) 140
+Javob: B
+
+7. 1 soat 5 minut necha minut?
+A) 105
+B) 6
+C) 64
+D) 65
+Javob: D
+
+8. 115 minut bu 1 soat va necha minut?
+A) 53
+B) 55
+C) 65
+D) 5
+Javob: B
+
+9. Dars 45 minut, undan keyingi tanaffus 20 minut. Birga necha minut?
+A) 25
+B) 65
+C) 75
+D) 55
+Javob: B
+
+10. Soat 9 dan 30 minut o'tdi. Keyingi soatgacha necha minut qoldi?
+A) 32
+B) 30
+C) 29
+D) 70
+Javob: B
+
+11. Film 4 soat davom etadi. 20 minuti o'tdi. Yana necha minut qoldi?
+A) 380
+B) 240
+C) 220
+D) 120
+Javob: C
+
+12. 2 soat necha minut?
+A) 200
+B) 120
+C) 130
+D) 48
+Javob: B
+
+13. 3 soat 15 minut necha minut?
+A) 18
+B) 315
+C) 195
+D) 205
+Javob: C
+
+14. 90 minut bu 1 soat va necha minut?
+A) 40
+B) 32
+C) 28
+D) 30
+Javob: D
+
+15. Dars 45 minut, undan keyingi tanaffus 10 minut. Birga necha minut?
+A) 53
+B) 35
+C) 45
+D) 55
+Javob: D

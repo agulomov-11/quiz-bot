@@ -1,0 +1,92 @@
+Mavzu: 51. Do'stlik haqida
+Bo'lim: Matnni tushunish
+
+1. Sardor yangi velosiped oldi. Do'sti Karim ham minib ko'rmoqchi edi, lekin so'rashga uyaldi. Sardor buni sezib qoldi va velosipedini o'zi berdi. Yangi velosiped kimniki?
+A) Sardorniki
+B) Otasiniki
+C) Karimniki
+Javob: A
+
+2. Sardor yangi velosiped oldi. Do'sti Karim ham minib ko'rmoqchi edi, lekin so'rashga uyaldi. Sardor buni sezib qoldi va velosipedini o'zi berdi. Karim nega jim turdi?
+A) Kasal edi
+B) Uyaldi
+C) Uxlab qoldi
+Javob: B
+
+3. Sardor yangi velosiped oldi. Do'sti Karim ham minib ko'rmoqchi edi, lekin so'rashga uyaldi. Sardor buni sezib qoldi va velosipedini o'zi berdi. Sardor nima qildi?
+A) Velosipedini berdi
+B) Karimni urishdi
+C) Uyiga ketdi
+Javob: A
+
+4. Sardor yangi velosiped oldi. Do'sti Karim ham minib ko'rmoqchi edi, lekin so'rashga uyaldi. Sardor buni sezib qoldi va velosipedini o'zi berdi. Sardor qanday bola?
+A) Mehribon
+B) Qizg'anchiq
+C) Yolg'onchi
+Javob: A
+
+5. Sardor yangi velosiped oldi. Do'sti Karim ham minib ko'rmoqchi edi, lekin so'rashga uyaldi. Sardor buni sezib qoldi va velosipedini o'zi berdi. Matnga qaysi sarlavha mos?
+A) Yangi maktab
+B) Haqiqiy do'st
+C) Qishki kun
+Javob: B
+
+6. Zilola daftarini uyda unutdi. Partadoshi Nigora o'z daftaridan ikki varaq yirtib berdi. Ertasi kuni Zilola unga chiroyli xatcho'p yasab keldi. Zilola nimani unutdi?
+A) Sumkasini
+B) Daftarini
+C) Kitobini
+Javob: B
+
+7. Zilola daftarini uyda unutdi. Partadoshi Nigora o'z daftaridan ikki varaq yirtib berdi. Ertasi kuni Zilola unga chiroyli xatcho'p yasab keldi. Nigora nechta varaq berdi?
+A) Ikkita
+B) Bitta
+C) Uchta
+Javob: A
+
+8. Zilola daftarini uyda unutdi. Partadoshi Nigora o'z daftaridan ikki varaq yirtib berdi. Ertasi kuni Zilola unga chiroyli xatcho'p yasab keldi. Xatcho'pni kim yasadi?
+A) Ustoz
+B) Zilola
+C) Nigora
+Javob: B
+
+9. Zilola daftarini uyda unutdi. Partadoshi Nigora o'z daftaridan ikki varaq yirtib berdi. Ertasi kuni Zilola unga chiroyli xatcho'p yasab keldi. Xatcho'p qachon berildi?
+A) Bir haftadan keyin
+B) O'sha kuni
+C) Ertasi kuni
+Javob: C
+
+10. Zilola daftarini uyda unutdi. Partadoshi Nigora o'z daftaridan ikki varaq yirtib berdi. Ertasi kuni Zilola unga chiroyli xatcho'p yasab keldi. Zilola nega sovg'a berdi?
+A) Ustoz aytgani uchun
+B) Rahmat aytish uchun
+C) Tug'ilgan kun uchun
+Javob: B
+
+11. Ikki do'st tog'ga chiqdi. Yo'lda birining oyog'i toyib ketdi. Ikkinchisi uni suyab, sekin pastga olib tushdi. Shundan beri ular yanada qalin bo'lib qolishdi. Do'stlar qayerga chiqishdi?
+A) Bozorga
+B) Daryoga
+C) Tog'ga
+Javob: C
+
+12. Ikki do'st tog'ga chiqdi. Yo'lda birining oyog'i toyib ketdi. Ikkinchisi uni suyab, sekin pastga olib tushdi. Shundan beri ular yanada qalin bo'lib qolishdi. Yo'lda nima bo'ldi?
+A) Adashib qolishdi
+B) Yomg'ir yog'di
+C) Birining oyog'i toydi
+Javob: C
+
+13. Ikki do'st tog'ga chiqdi. Yo'lda birining oyog'i toyib ketdi. Ikkinchisi uni suyab, sekin pastga olib tushdi. Shundan beri ular yanada qalin bo'lib qolishdi. Ikkinchi do'st nima qildi?
+A) Tashlab ketdi
+B) Yordam berdi
+C) Kulib turdi
+Javob: B
+
+14. Ikki do'st tog'ga chiqdi. Yo'lda birining oyog'i toyib ketdi. Ikkinchisi uni suyab, sekin pastga olib tushdi. Shundan beri ular yanada qalin bo'lib qolishdi. «Qalin do'st» nima degani?
+A) Semiz do'st
+B) Yangi do'st
+C) Yaqin do'st
+Javob: C
+
+15. Ikki do'st tog'ga chiqdi. Yo'lda birining oyog'i toyib ketdi. Ikkinchisi uni suyab, sekin pastga olib tushdi. Shundan beri ular yanada qalin bo'lib qolishdi. Matndagi asosiy fikr qaysi?
+A) Tog' juda baland
+B) Tez yugurish kerak
+C) Do'st qiyinda bilinadi
+Javob: C

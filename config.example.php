@@ -18,6 +18,9 @@ return [
     'ai_per_day'     => 20, // hamma o'qituvchi birga
     'ai_per_teacher' => 5,  // taklif qilingan bitta o'qituvchi
 
+    // 3 kundan beri kirmagan bolaga kechqurun (17:00-20:00) bitta eslatma. O'chirish: false
+    'reminders' => true,
+
     // Faqat serverda: sahifaning doimiy manzili (https://...). Kompyuterda bo'sh qolsin, tunnel o'zi topadi.
     'webapp_url' => '',
 

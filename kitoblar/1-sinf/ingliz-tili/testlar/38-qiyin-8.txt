@@ -1,0 +1,77 @@
+Mavzu: 38. To'g'ri yoki noto'g'ri
+Bo'lim: Qiyin savollar
+
+1. «Dogs can fly.» Bu gap to'g'rimi?
+A) Noto'g'ri
+B) To'g'ri
+Javob: A
+
+2. «Birds can fly.» Bu gap to'g'rimi?
+A) Noto'g'ri
+B) To'g'ri
+Javob: B
+
+3. «A square has got four sides.» Bu gap to'g'rimi?
+A) Noto'g'ri
+B) To'g'ri
+Javob: B
+
+4. «A triangle has got five sides.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+5. «Milk is black.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+6. «Spiders have got eight legs.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: A
+
+7. «Elephants are small.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+8. «A car has got four wheels.» Bu gap to'g'rimi?
+A) Noto'g'ri
+B) To'g'ri
+Javob: B
+
+9. «We see with our ears.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+10. «We smell with our nose.» Bu gap to'g'rimi?
+A) Noto'g'ri
+B) To'g'ri
+Javob: B
+
+11. «Two and three is six.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+12. «Bananas are yellow.» Bu gap to'g'rimi?
+A) Noto'g'ri
+B) To'g'ri
+Javob: B
+
+13. «Fish can read books.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B
+
+14. «We sleep in the bedroom.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: A
+
+15. «A cat has got two legs.» Bu gap to'g'rimi?
+A) To'g'ri
+B) Noto'g'ri
+Javob: B

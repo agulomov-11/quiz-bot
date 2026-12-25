@@ -28,5 +28,7 @@ kitoblar/
 
 1-sinf ingliz tili testlari "Guess What! 1" darsligi (Cambridge, 2021) mundarijasi bo'yicha: Hello! va 8 ta unit. Savollar o'zimizniki, tartib nomdagi raqam bo'yicha. Yangi inglizcha matn qo'shilsa, `page/ovoz/royxat.txt` ga ham yozing.
 
+2-sinf testlari shu yilgi darsliklar mundarijasi bo'yicha: Matematika (4 qism, 2026), Ona tili va O'qish savodxonligi, "Guess What! 2" (Cambridge). Savollar o'zimizniki, 1-sinfdagidan qiyinroq. Ular alohida «2-sinf» sinfiga qo'shiladi, kuchli bolalar Statistika sahifasidan taklif qilinadi.
+
 Alifbodagi harflar soni
 so'ralmaydi: 2027-yil 22-apreldan yangi alifbo (Ö, Ğ, Ş, Ç) kuchga kiradi.

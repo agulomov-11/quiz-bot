@@ -1,0 +1,107 @@
+Mavzu: 86. Bir xil sonlarni qo'shamiz
+Bo'lim: 2-sinfga tayyorgarlik
+
+1. 2 + 2 + 2 + 2 = ?
+A) 6
+B) 18
+C) 10
+D) 8
+Javob: D
+
+2. 4 + 4 + 4 + 4 = ?
+A) 20
+B) 16
+C) 15
+D) 12
+Javob: B
+
+3. 4 ta likopchada 6 tadan olma bor. Jami nechta olma bor?
+A) 30
+B) 10
+C) 22
+D) 24
+Javob: D
+
+4. 7 + 7 + 7 = ?
+A) 28
+B) 21
+C) 14
+D) 20
+Javob: B
+
+5. 5 + 5 + 5 + 5 = ?
+A) 15
+B) 18
+C) 20
+D) 25
+Javob: C
+
+6. 4 ta likopchada 9 tadan olma bor. Jami nechta olma bor?
+A) 45
+B) 36
+C) 13
+D) 38
+Javob: B
+
+7. 9 + 9 + 9 = ?
+A) 26
+B) 36
+C) 27
+D) 18
+Javob: C
+
+8. 3 + 3 + 3 + 3 = ?
+A) 12
+B) 15
+C) 9
+D) 10
+Javob: A
+
+9. 5 ta likopchada 8 tadan olma bor. Jami nechta olma bor?
+A) 38
+B) 13
+C) 40
+D) 48
+Javob: C
+
+10. 6 + 6 + 6 + 6 + 6 = ?
+A) 24
+B) 36
+C) 40
+D) 30
+Javob: D
+
+11. 9 + 9 + 9 + 9 + 9 = ?
+A) 45
+B) 47
+C) 36
+D) 54
+Javob: A
+
+12. 2 ta likopchada 8 tadan olma bor. Jami nechta olma bor?
+A) 10
+B) 24
+C) 18
+D) 16
+Javob: D
+
+13. 3 + 3 + 3 = ?
+A) 9
+B) 6
+C) 12
+D) 8
+Javob: A
+
+14. 2 + 2 + 2 + 2 + 2 + 2 = ?
+A) 14
+B) 12
+C) 22
+D) 10
+Javob: B
+
+15. 2 ta likopchada 6 tadan olma bor. Jami nechta olma bor?
+A) 8
+B) 11
+C) 12
+D) 18
+Javob: C

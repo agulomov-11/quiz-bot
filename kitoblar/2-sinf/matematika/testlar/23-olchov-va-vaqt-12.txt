@@ -1,0 +1,107 @@
+Mavzu: 101. Siniq chiziq va perimetr
+Bo'lim: O'lchov va vaqt
+
+1. Kvadratning tomoni 3 sm. Perimetri necha santimetr?
+A) 12
+B) 6
+C) 14
+D) 9
+Javob: A
+
+2. To'g'ri to'rtburchakning tomonlari 2 sm va 8 sm. Perimetri necha santimetr?
+A) 10
+B) 16
+C) 20
+D) 22
+Javob: C
+
+3. Siniq chiziq 11 sm, 7 sm va 10 sm li bo'laklardan iborat. Uzunligi necha santimetr?
+A) 21
+B) 38
+C) 18
+D) 28
+Javob: D
+
+4. Kvadratning perimetri 44 sm. Tomoni necha santimetr?
+A) 40
+B) 9
+C) 11
+D) 22
+Javob: C
+
+5. Uchburchakning hamma tomoni 10 sm dan. Perimetri necha santimetr?
+A) 29
+B) 40
+C) 13
+D) 30
+Javob: D
+
+6. Kvadratning tomoni 10 sm. Perimetri necha santimetr?
+A) 39
+B) 40
+C) 20
+D) 100
+Javob: B
+
+7. To'g'ri to'rtburchakning tomonlari 8 sm va 4 sm. Perimetri necha santimetr?
+A) 26
+B) 24
+C) 12
+D) 32
+Javob: B
+
+8. Siniq chiziq 4 sm, 2 sm va 10 sm li bo'laklardan iborat. Uzunligi necha santimetr?
+A) 14
+B) 6
+C) 16
+D) 26
+Javob: C
+
+9. Kvadratning perimetri 40 sm. Tomoni necha santimetr?
+A) 9
+B) 20
+C) 36
+D) 10
+Javob: D
+
+10. Uchburchakning hamma tomoni 12 sm dan. Perimetri necha santimetr?
+A) 15
+B) 36
+C) 48
+D) 38
+Javob: B
+
+11. Kvadratning tomoni 5 sm. Perimetri necha santimetr?
+A) 25
+B) 20
+C) 10
+D) 30
+Javob: B
+
+12. To'g'ri to'rtburchakning tomonlari 4 sm va 5 sm. Perimetri necha santimetr?
+A) 28
+B) 9
+C) 18
+D) 20
+Javob: C
+
+13. Siniq chiziq 8 sm, 2 sm va 6 sm li bo'laklardan iborat. Uzunligi necha santimetr?
+A) 10
+B) 16
+C) 17
+D) 14
+Javob: B
+
+14. Kvadratning perimetri 28 sm. Tomoni necha santimetr?
+A) 7
+B) 24
+C) 14
+D) 9
+Javob: A
+
+15. Uchburchakning hamma tomoni 9 sm dan. Perimetri necha santimetr?
+A) 27
+B) 12
+C) 37
+D) 36
+Javob: A

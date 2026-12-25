@@ -1,0 +1,107 @@
+Mavzu: 127. Boshlar va oyoqlar
+Bo'lim: Olimpiada
+
+1. Hovlida 2 ta tovuq va 3 ta quyon bor. Ularning jami nechta oyog'i bor?
+A) 5
+B) 14
+C) 16
+D) 20
+Javob: C
+
+2. Hovlida o'rdaklar va qo'ylar bor. Ularning 7 ta boshi va 20 ta oyog'i bor. Nechta qo'y bor?
+A) 4
+B) 5
+C) 3
+D) 7
+Javob: C
+
+3. Hovlida 2 ta g'oz va 6 ta echki bor. Ularning jami nechta oyog'i bor?
+A) 8
+B) 27
+C) 28
+D) 32
+Javob: C
+
+4. Hovlida tovuqlar va quyonlar bor. Ularning 5 ta boshi va 14 ta oyog'i bor. Nechta quyon bor?
+A) 3
+B) 5
+C) 4
+D) 2
+Javob: D
+
+5. Hovlida 3 ta o'rdak va 3 ta qo'y bor. Ularning jami nechta oyog'i bor?
+A) 20
+B) 18
+C) 24
+D) 6
+Javob: B
+
+6. Hovlida g'ozlar va echkilar bor. Ularning 4 ta boshi va 12 ta oyog'i bor. Nechta echki bor?
+A) 4
+B) 2
+C) 12
+D) 3
+Javob: B
+
+7. Hovlida 6 ta tovuq va 3 ta quyon bor. Ularning jami nechta oyog'i bor?
+A) 25
+B) 36
+C) 9
+D) 24
+Javob: D
+
+8. Hovlida o'rdaklar va qo'ylar bor. Ularning 8 ta boshi va 24 ta oyog'i bor. Nechta qo'y bor?
+A) 4
+B) 8
+C) 5
+D) 2
+Javob: A
+
+9. Hovlida 3 ta g'oz va 4 ta echki bor. Ularning jami nechta oyog'i bor?
+A) 28
+B) 22
+C) 7
+D) 23
+Javob: B
+
+10. Hovlida tovuqlar va quyonlar bor. Ularning 9 ta boshi va 26 ta oyog'i bor. Nechta quyon bor?
+A) 9
+B) 4
+C) 5
+D) 3
+Javob: B
+
+11. Hovlida 6 ta o'rdak va 2 ta qo'y bor. Ularning jami nechta oyog'i bor?
+A) 32
+B) 20
+C) 19
+D) 8
+Javob: B
+
+12. Hovlida g'ozlar va echkilar bor. Ularning 8 ta boshi va 28 ta oyog'i bor. Nechta echki bor?
+A) 6
+B) 8
+C) 2
+D) 5
+Javob: A
+
+13. Hovlida 5 ta tovuq va 3 ta quyon bor. Ularning jami nechta oyog'i bor?
+A) 22
+B) 8
+C) 32
+D) 20
+Javob: A
+
+14. Hovlida o'rdaklar va qo'ylar bor. Ularning 7 ta boshi va 24 ta oyog'i bor. Nechta qo'y bor?
+A) 7
+B) 4
+C) 5
+D) 2
+Javob: C
+
+15. Hovlida 7 ta g'oz va 6 ta echki bor. Ularning jami nechta oyog'i bor?
+A) 13
+B) 38
+C) 52
+D) 48
+Javob: B
